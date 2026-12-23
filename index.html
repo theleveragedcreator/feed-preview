@@ -136,6 +136,9 @@
   .stArrow { text-align:center; color:var(--muted); font-size:14px; line-height:1; padding:4px 0 4px 14px; width:40px; }
 
   .privacy { margin-top:8px; padding:8px 10px; border-radius:8px; background:var(--soft); font-size:11.5px; color:var(--muted); line-height:1.45; }
+  .kbd { display:inline-block; font:600 11.5px/1 -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; padding:3px 7px; margin:0 1px; border-radius:6px; background:#FDE7F1; color:#A1185A; border:1px solid #F7B5D2; box-shadow:0 1px 0 #F7B5D2; white-space:nowrap; }
+  body.dark .kbd { background:#3d1a2b; color:#f5a9cb; border-color:#6b2a4a; }
+  .pfSteps { margin:6px 0 8px; padding-left:20px; font-size:12.5px; line-height:1.7; }
   .pfAuto { margin-top:8px; padding:10px; border-radius:8px; background:var(--soft); } .pfAuto .row { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; } .pfAuto .row .btn { flex:0 1 auto; font-size:12px; padding:6px 12px; }
   .prof { margin-top:10px; border:1px solid var(--line); border-radius:10px; padding:6px 10px; }
   .prof summary { cursor:pointer; font-weight:700; font-size:12.5px; padding:2px 0; }
@@ -1136,12 +1139,12 @@ function drawFeedback(list){
   posts.forEach(p=>{ const t=view==='grid'?grid.querySelector('.tile[data-id="'+CSS.escape(p.id)+'"]'):null; if(!t) return;
     const its=tileNotes.filter(it=>it.pid===p.id).map(it=>({...it, src:it.kind}));
     if(its.length) t.insertAdjacentHTML('beforeend', wideMode() ? dotSvg(its) : pinSvg(its));
-    const a=autoOn&&autoCache[p.id]; if(a && a.photo) t.insertAdjacentHTML('beforeend','<div class="cchip na" title="Text over a photo: check this post with the contrast checker or the AI feedback">Photo · not measured</div>'); if(a && a.contrast){ const c=a.contrast, cls=c>=4.5?'ok':c>=3?'mid':'bad'; t.insertAdjacentHTML('beforeend','<div class="cchip '+cls+'" title="Lowest contrast between a colour on this post and its background">'+(cls==='ok'?'✓ ':cls==='mid'?'':'✕ ')+c+':1'+(cls==='mid'?' · big text only':'')+'</div>'); } });
+    const a=autoOn&&autoCache[p.id]; if(a && a.contrast){ const c=a.contrast, cls=c>=4.5?'ok':c>=3?'mid':'bad'; t.insertAdjacentHTML('beforeend','<div class="cchip '+cls+'" title="Lowest contrast between a colour on this post and its background">'+(cls==='ok'?'✓ ':cls==='mid'?'':'✕ ')+c+':1'+(cls==='mid'?' · big text only':'')+'</div>'); } });
   const row=document.getElementById('gridRow'); const wide=wideMode() && view==='grid' && tileNotes.length>0;
   row.classList.toggle('wide', wide); document.getElementById('notesL').innerHTML=''; document.getElementById('notesR').innerHTML=''; document.getElementById('fbLines').innerHTML='';
   if(wide) placeNotes(tileNotes);
   const photoN=autoOn?posts.filter(p=>autoCache[p.id]&&autoCache[p.id].photo).length:0, plainN=autoOn?posts.filter(p=>autoCache[p.id]&&!autoCache[p.id].photo).length:0;
-  const photoMsg=photoN?'<div class="photoNote"><b>'+(photoN===posts.length?'None of your posts could be measured.':photoN+' of '+posts.length+' posts could not be measured.')+'</b> They have text over a photo, and the tool can\'t tell the text from the picture. For these posts, use the <b>contrast checker in My brand kit</b> (pick the colours straight from your post) and the <b>AI feedback</b>.</div>':'';
+  const photoMsg=photoN?'<div class="photoNote">'+(photoN===posts.length?'Your posts have text over photos, so the automatic check has nothing it can measure reliably.':photoN+' of '+posts.length+' posts have text over a photo and were skipped.')+' Use <b>✨ AI feedback</b> for these, or the <b>contrast checker</b> in My brand kit.</div>':'';
   if(!all.length){ el.innerHTML = autoOn ? photoMsg+(plainN?'<div class="fbKey">✓ No measurable problems on the '+plainN+' post'+(plainN>1?'s':'')+' with a plain background: nothing too close to the edges, cut off or low in contrast.</div>':'') : ''; return; }
   // summary without a score
   const autoOpen=all.filter(i=>i.kind==='auto'&&i.status==='open').length, aiAll=all.filter(i=>i.kind==='ai');
@@ -1532,7 +1535,8 @@ function parseProfile(text){
   const out={}; const lines=text.replace(/\r/g,'').split('\n');
   // 1. the fixed format from the AI prompt
   let cur=null; for(const raw of lines){ const m=raw.trim().match(/^\**(ABOUT|AUDIENCE|OFFER|PILLARS|VOICE|COLOU?RS AND FONTS)\**\s*:\s*(.*)$/i); if(m){ cur=PF_FIXED[m[1].toUpperCase().replace('COLORS','COLOURS')]; out[cur]=m[2].trim(); } else if(cur && raw.trim()) out[cur]+=' '+raw.trim(); else if(!raw.trim()) cur=null; }
-  Object.keys(out).forEach(k=>{ if(/^(missing|n\/a|-|—)$/i.test(out[k])) delete out[k]; });
+  Object.keys(out).forEach(k=>{ if(/^(missing|n\/a|-|—)$/i.test(out[k]) || /^(what your account is about|who you want to attract|what you sell or will sell|your content pillars, separated|how you write, in one|your colour names with hex)/i.test(out[k])) delete out[k]; });
+  if(Object.keys(out).length===0 && /ABOUT:\s*what your account is about/i.test(text)) return {_template:true};
   if(Object.keys(out).length>=3) return out;
   // 2. a page copied from Notion: find the labels and take the text after them
   const found={}, rank={}; for(let i=0;i<lines.length;i++){ const L=labelOf(lines[i]); if(!L) continue; const [k,ri,rest]=L; if(found[k] && rank[k]<=ri) continue; let v=rest.trim(); if(!v){ const buf=[]; for(let j=i+1;j<lines.length && buf.length<8;j++){ const t=lines[j].trim(); if(!t){ if(buf.length) break; else continue; } if(labelOf(t)||isStop(t)) break; buf.push(t); } v=buf.join(' '); } v=v.replace(/\s+/g,' ').trim(); v=v.replace(/^(short version|deeper version)\s*:\s*/i,''); if(v.length>3){ found[k]=v.slice(0,600); rank[k]=ri; } }
@@ -1557,7 +1561,7 @@ Rules: use my own words from the Blueprint, invent nothing, and write "missing" 
 MY BRAND BLUEPRINT:
 [paste your Brand Blueprint here]`;
 function fillProfile(){
-  const ta=document.getElementById('pfPaste'); const res=parseProfile(ta.value||''); const keys=Object.keys(res);
+  const ta=document.getElementById('pfPaste'); const res=parseProfile(ta.value||''); if(res._template){ const m0=document.getElementById('pfMsg'); m0.classList.remove('green'); m0.textContent='This is still the empty example box. Fill in the six lines in your Brand Blueprint first, then copy it again.'; return; } const keys=Object.keys(res);
   const m=document.getElementById('pfMsg');
   if(!keys.length){ m.textContent="I couldn't find any profile details in that text. Paste your whole Brand Blueprint page, or use the AI prompt and paste its six lines."; m.classList.remove('green'); return; }
   const changing=keys.filter(k=>(profile[k]||'').trim() && profile[k].trim()!==res[k]);
@@ -1569,9 +1573,9 @@ function fillProfile(){
 }
 const _renderProfile0=renderProfile;
 renderProfile=function(){ _renderProfile0(); const el=document.getElementById('profFields');
-  el.insertAdjacentHTML('afterbegin','<div class="pfAuto"><b>Fill in automatically</b><div class="fhint">In Notion, open your Brand Blueprint, press Cmd+A then Cmd+C (Ctrl+A, Ctrl+C on Windows) and paste it here. The tool finds your audience, offer, pillars, voice, colours and fonts.</div><textarea id="pfPaste" rows="3" placeholder="Paste your Brand Blueprint here"></textarea><div class="row"><button class="btn primary" id="pfFill">Fill in my profile</button><button class="btn" id="pfAI">Copy AI prompt instead</button></div><div class="msg" id="pfMsg"></div></div><div class="tagLab" style="margin-top:12px">Or type it yourself</div>');
+  el.insertAdjacentHTML('afterbegin','<div class="pfAuto"><b>Fill in automatically</b><ol class="pfSteps"><li>In Notion, open your <b>Brand Blueprint</b> and scroll to the grey box <b>My Brand Blueprint for the feed preview</b> at the bottom.</li><li>Hover over the box and click <span class="kbd">Copy</span> in its top right corner.</li><li>Click in the field below and paste: <span class="kbd">⌘ Cmd</span> + <span class="kbd">V</span> on a Mac, <span class="kbd">Ctrl</span> + <span class="kbd">V</span> on Windows.</li><li>Press <b>Fill in my profile</b>.</li></ol><textarea id="pfPaste" rows="3" placeholder="Paste here with ⌘ Cmd + V (Ctrl + V on Windows)"></textarea><div class="row"><button class="btn primary" id="pfFill">Fill in my profile</button><button class="btn" id="pfAI">No box yet? Copy an AI prompt</button></div><div class="msg" id="pfMsg"></div></div><div class="tagLab" style="margin-top:12px">Or type it yourself</div>');
   document.getElementById('pfFill').onclick=fillProfile;
-  document.getElementById('pfAI').onclick=async()=>{ let ok=false; try{ await navigator.clipboard.writeText(PROFILE_PROMPT); ok=true; }catch(_){ } const m=document.getElementById('pfMsg'); m.classList.add('green'); m.textContent= ok?'Prompt copied. Paste it into ChatGPT or Claude together with your Brand Blueprint, then paste the six lines it gives you into the box above.':'Your browser blocked copying here. Open the tool full screen and try again.'; };
+  document.getElementById('pfAI').onclick=async()=>{ let ok=false; try{ await navigator.clipboard.writeText(PROFILE_PROMPT); ok=true; }catch(_){ } const m=document.getElementById('pfMsg'); m.classList.add('green'); m.textContent= ok?'Prompt copied. Paste it into ChatGPT or Claude (⌘ Cmd + V or Ctrl + V), add your Brand Blueprint text, then paste the six lines it gives you into the field above.':'Your browser blocked copying here. Open the tool full screen and try again.'; };
 };
 
 
