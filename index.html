@@ -185,6 +185,15 @@
   @media (max-width:640px){ .fgrid { grid-template-columns:1fr; } }
   .fwrap { position:relative; }
   .fwrap.moving { cursor:crosshair; outline:2px dashed #F32383; outline-offset:3px; }
+.replyBox{ border:1.5px solid #F32383; border-radius:10px; padding:14px 16px; margin:4px 0 14px 34px; background:#FFF5F9; font-size:14px; }
+.replyBox .rtitle{ font-weight:700; margin-bottom:8px; }
+.replyBox .rstep{ margin:10px 0 6px; line-height:1.45; }
+.replyBox textarea{ width:100%; box-sizing:border-box; font:inherit; padding:8px; border:1px solid #ccc; border-radius:6px; background:#fff; }
+.replyBox .rrow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.replyBox .rCode{ position:relative; background:#F3F3F1; border:1px solid #ddd; border-radius:8px; }
+.replyBox .rMsg{ margin:0; padding:36px 12px 12px; white-space:pre-wrap; font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace; max-height:220px; overflow:auto; }
+.replyBox .rCopy{ position:absolute; top:6px; right:6px; font:600 13px Arial,sans-serif; padding:5px 10px; border-radius:6px; border:1px solid #ccc; background:#fff; cursor:pointer; }
+.replyBox .rImgMsg,.replyBox .rUpdMsg{ font-size:13px; }
   .fimg { width:100%; aspect-ratio:3/4; background:var(--soft) center/cover no-repeat; border-radius:6px; }
   .fwrap .pins { position:absolute; inset:0; }
   .fhint { font-size:11.5px; color:var(--muted); padding-top:6px; line-height:1.45; }
@@ -426,7 +435,7 @@
         <li><b>Copy the prompt</b>, then open ChatGPT or Claude, add the snapshot and paste the prompt.
           <div class="row"><button class="btn" id="promptCp">Copy prompt</button></div>
           <textarea id="aiPrompt" readonly></textarea></li>
-        <li><b>Paste your AI's whole answer here</b> and press Show on my grid.
+        <li><b>Paste your AI's answer here</b> and press Show on my grid. Your AI puts its answer in a grey code box: click <span class="kbd">Copy</span> on that box, then paste here with <span class="kbd">⌘ Cmd</span> + <span class="kbd">V</span> (<span class="kbd">Ctrl</span> + <span class="kbd">V</span> on Windows).
           <textarea id="aiAnswer" placeholder="[Tile 1 | x=20 | y=30 | Recommended | Layout] …"></textarea>
           <div class="row"><button class="btn primary" id="aiShow">Show on my grid</button></div>
           <div class="msg" id="aiMsg"></div></li>
@@ -1017,7 +1026,7 @@ Answer in exactly this format, one point per line, so my feed preview tool can d
 x and y mark the spot you mean, in percent from the left and from the top of that tile (0 to 100).
 For a point about the whole grid, write:
 [Grid] Your suggestion.
-Write nothing before or after the list.`;
+Put the whole list inside ONE code block (between two lines of three backticks), so I can copy it with a single click. Write nothing before or after the code block.`;
 }
 function parseAnswer(txt, map){
   const items=[], gridItems=[]; let bad=0;
@@ -1229,7 +1238,7 @@ const FORMAT = `ANSWER FORMAT (my feed preview tool turns every line into an arr
 - Category, one of: Readability, Layout, Colour, Brand, Message, Audience, Offer.
 For a point about the whole grid or profile, leave out the tile and position:
 [Grid | Recommended | Audience] Your point.
-Write one point per line. Write nothing before or after the list.`;
+Write one point per line. Put the whole list inside ONE code block (between two lines of three backticks), so I can copy it with a single click. Write nothing before or after the code block.`;
 const RULES = `RULES
 - Only point out what you can actually see. If something already works, say so with Keep instead of inventing a problem.
 - Be specific and practical, for example "move the headline about 40 px in from the left" (on a 1080 px wide post).
@@ -1242,7 +1251,7 @@ function buildPromptMode(mode, list){
   if(mode==='audience') return `${intro(n)}\n\n${P}\n\nTASK: AUDIENCE AND OFFER REVIEW\nLook at my grid like a stranger who has never heard of me, then like my ideal follower.\n1. First impression: in 3 seconds, what does this account seem to be about? Start that point with "First impression:".\n2. What does this account seem to sell or lead to? Start with "Seems to sell:". Compare it with my offer if I gave one.\n3. Ideal follower: which kind of person would follow this, and why? Compare it with the audience I want. Start with "Ideal follower:".\n4. For each tile: does it speak to my audience's desire and lead towards my offer? Point at the headline.\n5. Which posts attract people who will never buy, and how could they be reframed?\n\n${RULES}\n\n${FORMAT}`;
   if(mode==='second'){ const b=brandAI(); const prev=b.ai.filter(a=>(a.pr||'').toLowerCase()!=='keep'); const lines=prev.map(a=>{ const p=postById(a.pid); const ti=list.indexOf(p)+1; return ti>0?'- Tile '+ti+(p&&p.ver>(a.ver||0)?' (updated since)':'')+': '+a.t:null; }).filter(Boolean);
     return `${intro(n)}\n\n${P}\n\nTASK: SECOND REVIEW\nI worked on your earlier feedback. Here it is:\n${lines.join('\n')||'- (no earlier feedback saved)'}\n\nFor each earlier point, check the current snapshot: is it solved, partly solved or not solved? Start each point with "Solved:", "Partly solved:" or "Not solved:", and mark solved ones Keep. Then add up to 3 new points if you see something important.\n\n${RULES}\n\n${FORMAT}`; }
-  return `${intro(n)}\n\n${P}\n\nTASK: DESIGN REVIEW\nReview each tile and my grid as a whole:\n1. Is each headline readable at thumbnail size? On a phone a tile is only about ${SPECS.tilePx} px wide.\n2. Does the text have enough breathing room, about ${Math.round(SPECS.designMargin*100)}% of the width free on each side?\n3. Is the contrast between text and background strong enough?\n4. Are colours and fonts consistent across the grid, and do they fit my brand?\n5. Is important information inside the visible area?\n6. Does each post communicate one clear message? Is the headline clearly the most important element?\n7. Does the grid look balanced and recognisable, with enough variety?\n8. Stopping power: for every tile, give one point that starts with "Stopping power: strong", "Stopping power: medium" or "Stopping power: weak", followed by why and one concrete improvement. Point it at the headline.\nThen give up to 8 other points, most important first.\n\n${RULES}\n\n${FORMAT}`;
+  return `${intro(n)}\n\n${visualProfile()}\n\nTASK: DESIGN REVIEW\nJudge how each post looks and reads, and how the grid looks as a whole. Stay with design: do not give feedback on my audience, my offer, my positioning or which topics I should post about. That belongs to a separate review.\n1. Is each headline readable at thumbnail size? On a phone a tile is only about ${SPECS.tilePx} px wide.\n2. Does the text have enough breathing room, about ${Math.round(SPECS.designMargin*100)}% of the width free on each side?\n3. Is the contrast between text and background strong enough?\n4. Are colours and fonts consistent across the grid, and do they fit my visual brand?\n5. Is important information inside the visible area?\n6. Is the headline clearly the most important element? Is there too much text on the cover?\n7. Does the grid look balanced and recognisable, with enough variety?\n8. Visual stopping power: for every tile, give one point that starts with "Stopping power: strong", "Stopping power: medium" or "Stopping power: weak", judged on the design (size, contrast, hierarchy, layout), followed by one concrete design improvement. Point it at the headline.\nThen give up to 8 other design points, most important first.\n\n${RULES}\n\n${FORMAT.replace('Readability, Layout, Colour, Brand, Message, Audience, Offer','Readability, Layout, Colour, Font, Contrast, Brand')}`;
 }
 function curMode(){ const s=document.getElementById('aiMode'); return s?s.value:'design'; }
 function refreshPrompt(){ const ta=document.getElementById('aiPrompt'); if(!ta || aiPanel.hidden) return; ta.value=buildPromptMode(curMode(), snapList()); }
@@ -1347,7 +1356,7 @@ function renderMix(){
 function tagLines(list){ const lines=list.map((p,i)=>{ const it=INTENTS.find(x=>x[0]===p.intent); return (p.pillar||it)?'- Tile '+(i+1)+': '+(p.pillar?'pillar "'+p.pillar+'"':'no pillar')+(it?', intention '+it[1]+' ('+it[2]+')':''):null; }).filter(Boolean);
   return lines.length?'\n\nMY TAGS (what I planned each post for; tell me if a post does not fit its tag):\n'+lines.join('\n'):''; }
 const _bpm=buildPromptMode;
-buildPromptMode=function(mode,list){ const s=_bpm(mode,list); const t=tagLines(list); if(!t) return s; return s.replace(/\n\nTASK:/, t+'\n\nTASK:'); };
+buildPromptMode=function(mode,list){ const s=_bpm(mode,list); const t=(mode==='design'||mode==='visual')?'':tagLines(list); if(!t) return s; return s.replace(/\n\nTASK:/, t+'\n\nTASK:'); };
 document.getElementById('showTags').onchange=e=>{ showTags=e.target.checked; render(); };
 
 
@@ -1412,7 +1421,7 @@ const _bpm2=buildPromptMode;
 buildPromptMode=function(mode,list){
   if(mode!=='carousel') return _bpm2(mode,list);
   const p=carouselPost(); const n=p?Math.min(10,allSlides(p).length):0; const it=p&&INTENTS.find(x=>x[0]===p.intent);
-  return `You are an experienced Instagram designer and content strategist. I'm sharing the slides of one Instagram carousel, labelled Slide 1 to Slide ${n}, in order. Slide 1 is the cover that shows in my profile grid.\n\n${profileBlock()}${p&&(p.pillar||it)?'\n\nThis carousel is planned for: '+(p.pillar?'pillar "'+p.pillar+'"':'')+(it?(p.pillar?', ':'')+'intention '+it[1]+' ('+it[2]+')':''):''}\n\nTASK: CAROUSEL REVIEW\n1. Cover: does slide 1 make someone want to swipe? Start that point with "Stopping power: strong", "medium" or "weak".\n2. Story flow: does each slide lead to the next, with one idea per slide? Point out slides that repeat, jump or could be cut.\n3. Readability and consistency: same fonts, colours, margins and text size on every slide?\n4. Ending: does the last slide finish the thought and give one clear next step that fits my offer?\n5. Mark 1 or 2 things that already work with Keep.\n\n${RULES}\n\nANSWER FORMAT (my feed preview tool turns every line into an arrow on that slide):\n[Slide 3 | x=20 | y=15 | Recommended | Message] Your point in one or two short sentences.\n- x and y: the spot you mean, in percent from the left and from the top of that slide (0 to 100).\n- Priority: Essential, Recommended or Optional, or Keep for what works.\n- Category, one of: Readability, Layout, Colour, Brand, Message, Audience, Offer.\nFor a point about the whole carousel, write: [Carousel | Recommended | Message] Your point.\nWrite one point per line. Write nothing before or after the list.`;
+  return `You are an experienced Instagram designer and content strategist. I'm sharing the slides of one Instagram carousel, labelled Slide 1 to Slide ${n}, in order. Slide 1 is the cover that shows in my profile grid.\n\n${profileBlock()}${p&&(p.pillar||it)?'\n\nThis carousel is planned for: '+(p.pillar?'pillar "'+p.pillar+'"':'')+(it?(p.pillar?', ':'')+'intention '+it[1]+' ('+it[2]+')':''):''}\n\nTASK: CAROUSEL REVIEW\n1. Cover: does slide 1 make someone want to swipe? Start that point with "Stopping power: strong", "medium" or "weak".\n2. Story flow: does each slide lead to the next, with one idea per slide? Point out slides that repeat, jump or could be cut.\n3. Readability and consistency: same fonts, colours, margins and text size on every slide?\n4. Ending: does the last slide finish the thought and give one clear next step that fits my offer?\n5. Mark 1 or 2 things that already work with Keep.\n\n${RULES}\n\nANSWER FORMAT (my feed preview tool turns every line into an arrow on that slide):\n[Slide 3 | x=20 | y=15 | Recommended | Message] Your point in one or two short sentences.\n- x and y: the spot you mean, in percent from the left and from the top of that slide (0 to 100).\n- Priority: Essential, Recommended or Optional, or Keep for what works.\n- Category, one of: Readability, Layout, Colour, Brand, Message, Audience, Offer.\nFor a point about the whole carousel, write: [Carousel | Recommended | Message] Your point.\nWrite one point per line. Put the whole list inside ONE code block (between two lines of three backticks), so I can copy it with a single click. Write nothing before or after the code block.`;
 };
 function parseSlides(txt, pid){
   const items=[]; let bad=0; const p=postById(pid);
@@ -1556,12 +1565,12 @@ PILLARS: my content pillars, separated by commas
 VOICE: how I write, in one or two sentences
 COLOURS AND FONTS: my colour names with HEX codes, and my fonts
 
-Rules: use my own words from the Blueprint, invent nothing, and write "missing" if something isn't there. Write nothing before or after the six lines.
+Rules: use my own words from the Blueprint, invent nothing, and write "missing" if something isn't there. Put the six lines inside ONE code block (between two lines of three backticks), so I can copy them with a single click. Write nothing before or after the code block.
 
 MY BRAND BLUEPRINT:
 [paste your Brand Blueprint here]`;
 function fillProfile(){
-  const ta=document.getElementById('pfPaste'); const res=parseProfile(ta.value||''); if(res._template){ const m0=document.getElementById('pfMsg'); m0.classList.remove('green'); m0.textContent='This is still the empty example box. Fill in the six lines in your Brand Blueprint first, then copy it again.'; return; } const keys=Object.keys(res);
+  const ta=document.getElementById('pfPaste'); const res=parseProfile(ta.value||''); if(res._template){ const m0=document.getElementById('pfMsg'); m0.classList.remove('green'); m0.textContent='This is still the empty example box. Fill in the six lines in the box on Step 4 first, then copy it again.'; return; } const keys=Object.keys(res);
   const m=document.getElementById('pfMsg');
   if(!keys.length){ m.textContent="I couldn't find any profile details in that text. Paste your whole Brand Blueprint page, or use the AI prompt and paste its six lines."; m.classList.remove('green'); return; }
   const changing=keys.filter(k=>(profile[k]||'').trim() && profile[k].trim()!==res[k]);
@@ -1573,7 +1582,7 @@ function fillProfile(){
 }
 const _renderProfile0=renderProfile;
 renderProfile=function(){ _renderProfile0(); const el=document.getElementById('profFields');
-  el.insertAdjacentHTML('afterbegin','<div class="pfAuto"><b>Fill in automatically</b><ol class="pfSteps"><li>In Notion, open your <b>Brand Blueprint</b> and scroll to the grey box <b>My Brand Blueprint for the feed preview</b> at the bottom.</li><li>Hover over the box and click <span class="kbd">Copy</span> in its top right corner.</li><li>Click in the field below and paste: <span class="kbd">⌘ Cmd</span> + <span class="kbd">V</span> on a Mac, <span class="kbd">Ctrl</span> + <span class="kbd">V</span> on Windows.</li><li>Press <b>Fill in my profile</b>.</li></ol><textarea id="pfPaste" rows="3" placeholder="Paste here with ⌘ Cmd + V (Ctrl + V on Windows)"></textarea><div class="row"><button class="btn primary" id="pfFill">Fill in my profile</button><button class="btn" id="pfAI">No box yet? Copy an AI prompt</button></div><div class="msg" id="pfMsg"></div></div><div class="tagLab" style="margin-top:12px">Or type it yourself</div>');
+  el.insertAdjacentHTML('afterbegin','<div class="pfAuto"><b>Fill in automatically</b><ol class="pfSteps"><li>In your workbook, open <b>Step 4 · Brand Blueprint &amp; visual branding</b>. Right below this feed preview you’ll find the grey box <b>Brand Blueprint for the feed preview</b>. Fill in its six lines first if you haven’t yet.</li><li>Hover over the box and click <span class="kbd">Copy</span> in its top right corner.</li><li>Click in the field below and paste: <span class="kbd">⌘ Cmd</span> + <span class="kbd">V</span> on a Mac, <span class="kbd">Ctrl</span> + <span class="kbd">V</span> on Windows.</li><li>Press <b>Fill in my profile</b>.</li></ol><textarea id="pfPaste" rows="3" placeholder="Paste here with ⌘ Cmd + V (Ctrl + V on Windows)"></textarea><div class="row"><button class="btn primary" id="pfFill">Fill in my profile</button><button class="btn" id="pfAI">No box yet? Copy an AI prompt</button></div><div class="msg" id="pfMsg"></div></div><div class="tagLab" style="margin-top:12px">Or type it yourself</div>');
   document.getElementById('pfFill').onclick=fillProfile;
   document.getElementById('pfAI').onclick=async()=>{ let ok=false; try{ await navigator.clipboard.writeText(PROFILE_PROMPT); ok=true; }catch(_){ } const m=document.getElementById('pfMsg'); m.classList.add('green'); m.textContent= ok?'Prompt copied. Paste it into ChatGPT or Claude (⌘ Cmd + V or Ctrl + V), add your Brand Blueprint text, then paste the six lines it gives you into the field above.':'Your browser blocked copying here. Open the tool full screen and try again.'; };
 };
@@ -1657,7 +1666,7 @@ ANSWER FORMAT (my feed preview tool turns every line into an arrow on my grid):
 - Category, one of: Colour, Contrast, Font, Layout, Spacing, Brand.
 For a point about the whole grid, leave out the tile and position:
 [Grid | Recommended | Brand] Your point.
-Write one point per line. Write nothing before or after the list.`;
+Write one point per line. Put the whole list inside ONE code block (between two lines of three backticks), so I can copy it with a single click. Write nothing before or after the code block.`;
 };
 // shortcut in My brand kit
 const _renderKit0=renderKit;
@@ -1666,6 +1675,75 @@ renderKit=function(){ _renderKit0(); const el=document.getElementById('kitBody')
   document.getElementById('visualAI').onclick=async()=>{ document.getElementById('aiMode').value='visual'; if(aiPanel.hidden) await document.getElementById('aiBtn').onclick(); else await refreshAI(); aiPanel.scrollIntoView({behavior:'smooth',block:'start'}); };
 };
 load();
+
+// ---- reply to my AI: discuss one note, with the post image ----
+let replyId=null, replyImg=null, replyImgFor=null;
+function findAI(id){ const b=brandAI(); return b.ai.find(x=>x.id===id)||b.aiGrid.find(x=>x.id===id); }
+const _actions=actions;
+actions=function(it,inFocus){ let h=_actions(it,inFocus); if(it.kind==='ai' && it.status==='open'){ const lab=replyId===it.id?'Close reply':'💬 Reply to my AI'; h=h.replace(/<\/span>$/,'<button data-act="reply" data-ai="'+it.id+'"'+(it.pid?' data-pid="'+it.pid+'"':'')+(it.slide!=null?' data-slide="'+it.slide+'"':'')+'>'+lab+'</button></span>'); } return h; };
+const _onAct=onAct;
+onAct=function(e){ const btn=e.target.closest('button[data-act="reply"]'); if(!btn) return _onAct(e); e.stopPropagation();
+  const id=btn.dataset.ai; if(replyId===id){ replyId=null; render(); if(focusId) renderFocus(); return; }
+  replyId=id; replyImg=null; replyImgFor=null;
+  if(btn.dataset.pid && !focusId){ openFocus(btn.dataset.pid); if(btn.dataset.slide && +btn.dataset.slide>=0){ focusSlide=+btn.dataset.slide; renderFocus(); } }
+  else { render(); if(focusId) renderFocus(); } };
+function replyLabel(it){ const p=it.pid?postById(it.pid):null; if(!p) return 'Grid'; const ti=posts.indexOf(p)+1; return it.slide!=null ? (it.slide<0?'Carousel':'Slide '+(it.slide+1)) : 'Tile '+ti; }
+function replyWhere(it){ const p=it.pid?postById(it.pid):null; if(!p) return 'my whole Instagram grid'; const ti=posts.indexOf(p)+1; return it.slide!=null ? (it.slide<0?'my carousel in tile '+ti:'slide '+(it.slide+1)+' of my carousel in tile '+ti) : 'tile '+ti+' of my Instagram grid'; }
+function replyLine(it){ const L=replyLabel(it); const pos=(L.startsWith('Tile')||L.startsWith('Slide'))&&it.x!=null?' | x='+Math.round(it.x)+' | y='+Math.round(it.y):''; return '['+L+pos+' | '+(it.pr||'Recommended')+' | '+(it.cat||'Other')+'] '+it.t; }
+function replyMsg(it){ const L=replyLabel(it); const pos=(L.startsWith('Tile')||L.startsWith('Slide'));
+  return 'Earlier you gave me this feedback on '+replyWhere(it)+'. I attached the image again'+(pos?'; the pink dot shows the spot you pointed at':'')+'.\n\nYOUR FEEDBACK\n'+replyLine(it)+'\n\nMY VIEW\n'+((it.myView||'').trim()||'(write your view in the box)')+'\n\n'
+   +'Please look at the image again and reconsider your point with what I told you. If you still think it is right, explain briefly why. If it no longer applies, say so honestly.\n'
+   +'You may write a short explanation first. Then give your updated point as exactly one line inside ONE code block (between two lines of three backticks), so I can copy it with a single click:\n'
+   +'['+L+(pos?' | x=20 | y=15':'')+' | Priority | Category] your updated point.\n'
+   +'- Priority: Essential, Recommended, Optional, Keep (it already works), or Drop (the point no longer applies).\n'
+   +(pos?'- x and y: the spot you mean, in percent from the left and from the top of the image.\n':'')
+   +'- Category: '+(it.cat||'Readability')+' or another fitting one.'; }
+async function replyImage(it){
+  const p=it.pid?postById(it.pid):null; if(!p) return snapURL || await makeSnapshot();
+  const slide=it.slide!=null&&it.slide>=0 ? allSlides(p)[it.slide] : null; const src=slide?slide.src:p.src; const im=await loadImg(src); if(!im) return null;
+  let W=1080, H=1440, sx=0, sy=0, sw=im.width, sh=im.height;
+  if(slide){ H=Math.round(W*im.height/im.width); } else { const r=im.width/im.height; if(r>0.75){ sw=im.height*0.75; sx=(im.width-sw)/2; } else { sh=im.width/0.75; sy=(im.height-sh)/2; } }
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d'); x.drawImage(im,sx,sy,sw,sh,0,0,W,H);
+  if(it.x!=null && it.slide!==-1){ const X=it.x/100*W, Y=it.y/100*H; x.beginPath(); x.arc(X,Y,30,0,7); x.fillStyle='#F32383'; x.fill(); x.lineWidth=8; x.strokeStyle='#fff'; x.stroke(); x.fillStyle='#fff'; x.font='700 34px Arial, sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText('1',X,Y+1); }
+  return cv.toDataURL('image/png'); }
+function replyPanelHTML(it){
+  return '<div class="replyBox" data-rid="'+it.id+'"><div class="rtitle">💬 Reply to my AI about this note</div>'
+   +'<div class="rstep"><b>1. Write your view.</b> Tell your AI what it got wrong or what it didn’t know, for example: <i>“The pink only highlights two words, it isn’t my headline.”</i></div>'
+   +'<textarea class="rView" rows="3" placeholder="My view…">'+esc(it.myView||'')+'</textarea>'
+   +'<div class="rstep"><b>2. Copy the image</b> and paste it into the same ChatGPT or Claude chat as before.</div>'
+   +'<div class="rrow"><button class="btn rImg">Copy image</button><button class="btn rDl">Download image</button><span class="rImgMsg"></span></div>'
+   +'<div class="rstep"><b>3. Copy your message</b> and paste it below the image, then send.</div>'
+   +'<div class="rCode"><button class="rCopy">⧉ Copy message</button><pre class="rMsg"></pre></div>'
+   +'<div class="rstep"><b>4. Paste your AI’s answer.</b> Click <b>Copy</b> on its grey code box, then paste here with <span class="kbd">⌘ Cmd + V</span> (<span class="kbd">Ctrl + V</span> on Windows).</div>'
+   +'<textarea class="rAns" rows="2" placeholder="Paste your AI’s answer here"></textarea>'
+   +'<div class="rrow"><button class="btn primary rUpd">Update this note</button><span class="rUpdMsg"></span></div></div>'; }
+function rFlash(box,cls,t,ok){ const m=box.querySelector(cls); if(m){ m.textContent=t; m.style.color=ok?'#2E7D32':'#B00020'; } }
+function wireReply(box,it){
+  const pre=box.querySelector('.rMsg'); const upd=()=>{ pre.textContent=replyMsg(it); }; upd();
+  box.querySelector('.rView').oninput=e=>{ it.myView=e.target.value; upd(); clearTimeout(box._t); box._t=setTimeout(save,500); };
+  const getImg=async()=>{ if(replyImgFor!==it.id){ replyImg=await replyImage(it); replyImgFor=it.id; } return replyImg; };
+  box.querySelector('.rImg').onclick=async()=>{ const u=await getImg(); if(!u) return rFlash(box,'.rImgMsg','No image found.'); try{ const blob=await (await fetch(u)).blob(); await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]); rFlash(box,'.rImgMsg','Image copied.',true); }catch(e){ rFlash(box,'.rImgMsg','Your browser blocked copying here. Use Download image instead.'); } };
+  box.querySelector('.rDl').onclick=async()=>{ const u=await getImg(); if(!u) return; const a=document.createElement('a'); a.href=u; a.download=replyLabel(it).replace(/\s+/g,'-').toLowerCase()+'-for-my-ai.png'; document.body.appendChild(a); a.click(); a.remove(); };
+  box.querySelector('.rCopy').onclick=async()=>{ if(!(it.myView||'').trim()){ box.querySelector('.rCopy').textContent='Write your view first (step 1)'; setTimeout(()=>box.querySelector('.rCopy').textContent='⧉ Copy message',1800); return; }
+    try{ await navigator.clipboard.writeText(replyMsg(it)); }catch(e){ const r=document.createRange(); r.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
+    const b=box.querySelector('.rCopy'); b.textContent='✓ Copied'; setTimeout(()=>b.textContent='⧉ Copy message',1500); };
+  box.querySelector('.rUpd').onclick=()=>{ const txt=box.querySelector('.rAns').value; const line=txt.split('\n').map(s=>s.trim()).find(s=>/^\[(tile|slide|grid|carousel)\b[^\]]*\]/i.test(s));
+    if(!line) return rFlash(box,'.rUpdMsg','No answer line found. It should start with ['+replyLabel(it)+' | …].');
+    const m=line.match(/^\[([^\]]*)\]\s*(.*)$/); const parts=m[1].split('|').map(s=>s.trim()); const text=m[2].trim(); let pr=null, cat=null;
+    parts.slice(1).forEach(s=>{ const k=s.match(/^([xy])\s*=\s*([\d.]+)/i); if(k){ const v=Math.max(2,Math.min(98,+k[2])); if(k[1].toLowerCase()==='x') it.x=v; else it.y=v; return; }
+      if(/^(essential|recommended|optional|keep|drop)$/i.test(s)) pr=s[0].toUpperCase()+s.slice(1).toLowerCase(); else if(s) cat=s; });
+    it.hist=(it.hist||[]).concat([{t:it.t, mine:it.myView||''}]); if(text) it.t=text; if(cat) it.cat=cat; it.revised=true; it.myView='';
+    if(pr==='Drop'){ it.status='dismissed'; replyId=null; } else if(pr) it.pr=pr;
+    if(pr!=='Drop') replyId=null; render(); if(focusId) renderFocus(); save();
+    const host=document.querySelector(focusId?'#focusBody':'#fbList'); if(host && pr==='Drop') host.insertAdjacentHTML('afterbegin','<div class="fhint" style="color:#2E7D32">Your AI agreed the point no longer applies, so the note was dismissed. Tick “Show done and dismissed” to see it.</div>'); };
+}
+function injectReply(root){ if(!replyId||!root) return; const it=findAI(replyId); if(!it||it.status!=='open'){ replyId=null; return; }
+  const btn=root.querySelector('button[data-act="reply"][data-ai="'+CSS.escape(replyId)+'"]'); if(!btn) return; const host=btn.closest('.fbItem'); if(!host) return;
+  host.insertAdjacentHTML('afterend', replyPanelHTML(it)); wireReply(host.nextElementSibling, it); }
+const _itemText=itemText; itemText=function(it){ const src=it.kind==='ai'&&it.id?findAI(it.id):null; return _itemText(it)+(src&&src.revised?' <span class="cat">updated after your reply</span>':''); };
+const _renderFocus=renderFocus; renderFocus=function(){ _renderFocus(); injectReply(document.getElementById('focusBody')); };
+const _drawFeedback=drawFeedback; drawFeedback=function(list){ _drawFeedback(list); if(!focusId) injectReply(document.getElementById('fbList')); };
+const _closeFocus=closeFocus; closeFocus=function(){ replyId=null; _closeFocus(); render(); };
 </script>
 </body>
 </html>
