@@ -108,7 +108,9 @@
   #gridRow { position:relative; }
   #gridRow .notes { display:none; }
   #fbLines { display:none; }
-  #gridRow.wide { width:min(1180px, calc(100vw - 24px)); left:50%; transform:translateX(-50%); display:grid; grid-template-columns:1fr 496px 1fr; gap:0 34px; }
+  #gridRow.wide { width:min(1180px, calc(100vw - 24px)); left:50%; transform:translateX(-50%); display:grid; grid-template-columns:1fr 496px 1fr; gap:0 34px; align-items:start; }
+  #gridRow.wide #grid { align-self:start; align-content:start; }
+  #fbLines g { transition:opacity .15s; } #fbLines.hl g { opacity:.12; } #fbLines.hl g.on { opacity:1; } #fbLines g.on line:last-of-type { stroke-width:3.5; }
   #gridRow.wide .notes { display:block; position:relative; }
   #gridRow.wide #fbLines { display:block; position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:5; overflow:visible; }
   .note { position:absolute; width:100%; max-width:250px; display:flex; gap:8px; align-items:flex-start; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:8px 10px; font-size:12px; line-height:1.4; box-shadow:0 2px 8px rgba(0,0,0,.06); cursor:pointer; }
@@ -118,7 +120,12 @@
   .note .n { flex:none; width:20px; height:20px; border-radius:50%; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
   .note.auto .n { background:#2F80ED; } .note.ai .n { background:#F32383; }
   .note small { color:var(--muted); display:block; }
-  .note:hover { box-shadow:0 3px 12px rgba(0,0,0,.14); }
+  .note:hover { box-shadow:0 3px 12px rgba(0,0,0,.14); z-index:6; }
+  .note .ntxt { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .note .ntxt .cat { display:none; }
+  .note:hover .ntxt, .note:focus-within .ntxt { display:block; -webkit-line-clamp:unset; } .note:hover .ntxt .cat { display:inline; }
+  .note .acts { display:none; } .note:hover .acts, .note:focus-within .acts { display:flex; }
+  @media (hover:none){ .note .acts { display:flex; } }
 
   .stages { margin:0 4px 16px; border:1px solid var(--line); border-radius:14px; padding:14px; }
   .stages h3 { margin:0 0 2px; font-size:14px; }
@@ -134,6 +141,7 @@
   .stArrow { text-align:center; color:var(--muted); font-size:14px; line-height:1; padding:4px 0 4px 14px; width:40px; }
 
   .privacy { margin-top:8px; padding:8px 10px; border-radius:8px; background:var(--soft); font-size:11.5px; color:var(--muted); line-height:1.45; }
+  .pfAuto { margin-top:8px; padding:10px; border-radius:8px; background:var(--soft); } .pfAuto .row { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; } .pfAuto .row .btn { flex:0 1 auto; font-size:12px; padding:6px 12px; }
   .prof { margin-top:10px; border:1px solid var(--line); border-radius:10px; padding:6px 10px; }
   .prof summary { cursor:pointer; font-weight:700; font-size:12.5px; padding:2px 0; }
   .prof summary span { font-weight:400; color:var(--muted); margin-left:6px; }
@@ -253,7 +261,21 @@
   .fvl { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px; } .fvl img { width:100%; border-radius:6px; border:1px solid var(--line); }
   .rvr { display:flex; gap:10px; padding:8px 0; border-top:1px solid var(--line); font-size:12.5px; } .rvr img { width:70px; flex:none; border-radius:4px; border:1px solid var(--line); align-self:flex-start; }
   .rvn { margin-top:3px; font-style:italic; }
+
+  .tsels { position:absolute; left:4px; right:4px; bottom:30px; display:none; flex-direction:column; gap:3px; z-index:3; }
+  .tile:hover .tsels, .tile.sel .tsels { display:flex; }
+  .tsel { width:100%; font-size:10.5px; padding:3px 4px; border:0; border-radius:6px; background:rgba(255,255,255,.95); color:#1f2328; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .igrp { display:flex; gap:8px; align-items:flex-start; margin-bottom:5px; } .igl { flex:none; width:58px; font-size:11px; font-weight:700; padding-top:4px; }
+  .msub { font-size:11px; color:var(--muted); padding:0 0 4px 2px; }
+
+  .fbBar { position:sticky; top:0; z-index:8; display:flex; justify-content:space-between; align-items:center; gap:10px; margin:0 0 6px; padding:8px 10px 8px 14px; border-radius:10px; background:#103B78; color:#fff; font-size:12.5px; box-shadow:0 2px 8px rgba(0,0,0,.12); }
+  .fbBar[hidden] { display:none; }
+  .fbBar .btn { flex:none; background:#fff; color:#103B78; padding:6px 12px; font-size:12px; }
+  .fbBar.off { background:var(--soft); color:var(--ink); box-shadow:none; } .fbBar.off .btn { background:#103B78; color:#fff; }
+  body.dark .fbBar { background:#1d2c44; } body.dark .fbBar .btn { background:#e5e5e5; color:#000; }
   .cchip { position:absolute; left:4px; top:4px; z-index:4; font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:999px; color:#fff; pointer-events:none; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+  .cchip.na { background:#6b7280; }
+  .photoNote { font-size:12.5px; line-height:1.5; padding:10px 12px; border-radius:10px; background:var(--soft); margin-bottom:8px; }
   .cchip.ok { background:#1a7f4b; } .cchip.mid { background:#B26A00; } .cchip.bad { background:#C62828; }
   .pins { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3; overflow:visible; }
   .tile.flash { outline:3px solid #F32383; outline-offset:-3px; }
@@ -368,11 +390,12 @@
     <div class="tab on" data-v="grid">Posts</div>
     <div class="tab" data-v="reels">Reels</div>
   </div>
+  <div class="fbBar" id="fbBar" hidden></div>
   <div id="gridRow"><div class="notes" id="notesL"></div><div class="grid" id="grid"></div><div class="notes" id="notesR"></div><svg id="fbLines" aria-hidden="true"></svg></div>
   <div class="compare" id="compare"></div>
   <div class="opts" id="optsEl">
     <label><input type="checkbox" id="safe"> Show safe zones (grid and phone)</label>
-    <label><input type="checkbox" id="showTags"> Show pillars</label>
+    <label><input type="checkbox" id="showTags" checked> Show pillars and intentions</label>
     <label>View <select id="viewMode"><option value="normal">Normal</option><option value="squint">Squint test</option><option value="grey">Greyscale</option><option value="deut">Red–green colour blindness</option><option value="prot">Red-blindness</option><option value="trit">Blue–yellow colour blindness</option></select></label>
     <span id="saved"></span>
   </div>
@@ -383,10 +406,16 @@
       <h4>Get feedback from your own AI <button class="x" id="aiClose" aria-label="Close">✕</button></h4>
       <div>Works in free ChatGPT or Claude. Your AI's points appear as pink arrows on your grid.</div>
       <div class="privacy">Your images stay on this device. When you share the snapshot with ChatGPT or Claude, it goes to that AI company and is handled under its privacy terms. The snapshot shows only your posts, not your name, photo or bio.</div>
-      <details class="prof" id="profBox"><summary>My creator profile <span id="profState"></span></summary>
+      <ol>
+        <li><b>Save a snapshot of your grid.</b>
+          <div class="row"><button class="btn" id="snapDl">Download snapshot</button><button class="btn" id="snapCp">Copy image</button></div>
+          <img id="snapImg" alt="Snapshot of your grid">
+          <div class="msg" id="snapMsg">If nothing downloads, right-click (or long-press) the small image to copy or save it, or use Open full screen.</div></li>
+        <li class="profLi"><b>Add your creator profile</b> (optional, makes the feedback personal).
+          <details class="prof" id="profBox"><summary>My creator profile <span id="profState"></span></summary>
         <div class="fhint">Copy short answers from your Brand Blueprint. Your AI then judges your content against your own audience, offer and brand. Saved in this browser.</div>
         <div id="profFields"></div></details>
-      <ol>
+        </li>
         <li><b>Choose a review.</b>
           <select id="aiMode">
             <option value="quick">Quick check · the 3 most important improvements</option>
@@ -395,10 +424,6 @@
             <option value="second">Second review · did my changes help?</option>
             <option value="carousel">Carousel review · story flow and ending</option>
           </select></li>
-        <li><b>Save a snapshot of your grid.</b>
-          <div class="row"><button class="btn" id="snapDl">Download snapshot</button><button class="btn" id="snapCp">Copy image</button></div>
-          <img id="snapImg" alt="Snapshot of your grid">
-          <div class="msg" id="snapMsg">If nothing downloads, right-click (or long-press) the small image to copy or save it, or use Open full screen.</div></li>
         <li><b>Copy the prompt</b>, then open ChatGPT or Claude, add the snapshot and paste the prompt.
           <div class="row"><button class="btn" id="promptCp">Copy prompt</button></div>
           <textarea id="aiPrompt" readonly></textarea></li>
@@ -639,7 +664,7 @@ function render(){
       <button data-f="static" class="${p.fmt==='static'?'on':''}">Post</button>
       <button data-f="carousel" class="${p.fmt==='carousel'?'on':''}">Carousel</button>
       <button data-f="reel" class="${p.fmt==='reel'?'on':''}">Reel</button>
-      <button data-f="del">✕</button></div>${tileTag(p)}`;
+      <button data-f="del">✕</button></div><div class="tsels">${intentSelect(p)}${pillarSelect(p)}</div>${tileTag(p)}`;
     g.appendChild(t);
   }
   drawFeedback(list);
@@ -648,6 +673,7 @@ function render(){
 // format buttons
 grid.addEventListener('click', e=>{
   if(suppressClick) return;
+  if(e.target.closest('select')) return;
   const b=e.target.closest('button'); const t=e.target.closest('.tile');
   if(!t) return;
   if(!b){ document.querySelectorAll('.tile.sel').forEach(x=>x!==t&&x.classList.remove('sel')); t.classList.add('sel'); current=t.dataset.id; renderPhone(); return; }
@@ -658,7 +684,7 @@ grid.addEventListener('click', e=>{
 // pointer-based drag to reorder (mouse + touch), with a lifted copy that follows the pointer
 let drag=null;
 grid.addEventListener('pointerdown', e=>{
-  const t=e.target.closest('.tile'); if(!t||e.target.closest('button')||view!=='grid') return;
+  const t=e.target.closest('.tile'); if(!t||e.target.closest('button')||e.target.closest('select')||view!=='grid') return;
   const r=t.getBoundingClientRect();
   drag={id:t.dataset.id, x:e.clientX, y:e.clientY, dx:e.clientX-r.left, dy:e.clientY-r.top, w:r.width, h:r.height, moved:false, ghost:null};
   e.preventDefault();
@@ -812,7 +838,7 @@ async function analyze(p){
   const med=[0,1,2].map(k=>{ const v=border.map(b=>b[k]).sort((a,b)=>a-b); return v[v.length>>1]; });
   const dist=q=>Math.abs(q[0]-med[0])+Math.abs(q[1]-med[1])+Math.abs(q[2]-med[2]);
   const uniform = border.filter(b=>dist(b)<36).length/border.length > 0.8;
-  if(!uniform){ autoCache[p.id]=res; return res; }   // photos: edge checks need a plain background
+  res.photo=!uniform; if(res.photo){ autoCache[p.id]=res; return res; }   // text over a photo: the tool can't tell text from picture, so it measures nothing
   const band=(x0,y0,x1,y1)=>{ let n=0,sx=0,sy=0,area=0; for(let j=Math.max(0,Math.floor(y0)); j<Math.min(H,Math.ceil(y1)); j++) for(let i=Math.max(0,Math.floor(x0)); i<Math.min(W,Math.ceil(x1)); i++){ area++; if(dist(px(i,j))>60){ n++; sx+=i; sy+=j; } } return {n, area, x:n?sx/n:0, y:n?sy/n:0}; };
   const hit=b=>b.n>=3 && b.n/Math.max(1,b.area)>0.004;
   const tx=i=>Math.max(4,Math.min(96,(i-cx)/cw*100)), ty=j=>Math.max(4,Math.min(96,(j-cy)/ch*100));
@@ -889,13 +915,19 @@ function layoutNotes(notes){
     let bottom=0; for(const n of list){ const h=n.el.offsetHeight; let top=Math.max(n.sy-h/2, bottom); n.el.style.top=top+'px'; bottom=top+h+8; }
     const col=document.getElementById(side==='L'?'notesL':'notesR'); col.style.minHeight=bottom+'px';
   }
+  requestAnimationFrame(()=>drawLines(notes));
+}
+function drawLines(notes){
+  const row=document.getElementById('gridRow'); const rr=row.getBoundingClientRect(); const svg=document.getElementById('fbLines');
+  notes.forEach(n=>{ const t=grid.querySelector('.tile[data-id="'+CSS.escape(n.pid)+'"]'); if(!t){ n.sx=null; return; } const tr=t.getBoundingClientRect(); n.sx=tr.left-rr.left+tr.width*n.x/100; n.sy=tr.top-rr.top+tr.height*n.y/100; });
   let s='';
   for(const n of notes){ if(n.sx==null) continue; const er=n.el.getBoundingClientRect(); const ex=n.side==='L'?er.right-rr.left:er.left-rr.left, ey=er.top-rr.top+Math.min(20,er.height/2);
     const col=n.src==='ai'?'#F32383':'#2F80ED'; let vx=n.sx-ex, vy=n.sy-ey; const vl=Math.hypot(vx,vy)||1; vx/=vl; vy/=vl; const hx=n.sx-vx*11, hy=n.sy-vy*11, ax=hx-vx*9, ay=hy-vy*9, px=-vy, py=vx;
-    s+='<line x1="'+ex+'" y1="'+ey+'" x2="'+ax+'" y2="'+ay+'" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>';
+    s+='<g data-n="'+n.n+'"><line x1="'+ex+'" y1="'+ey+'" x2="'+ax+'" y2="'+ay+'" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>';
     s+='<line x1="'+ex+'" y1="'+ey+'" x2="'+ax+'" y2="'+ay+'" stroke="'+col+'" stroke-width="2"/>';
-    s+='<polygon points="'+hx+','+hy+' '+(ax+px*6)+','+(ay+py*6)+' '+(ax-px*6)+','+(ay-py*6)+'" fill="'+col+'" stroke="#fff" stroke-width="1.5"/>'; }
+    s+='<polygon points="'+hx+','+hy+' '+(ax+px*6)+','+(ay+py*6)+' '+(ax-px*6)+','+(ay-py*6)+'" fill="'+col+'" stroke="#fff" stroke-width="1.5"/></g>'; }
   svg.innerHTML=s;
+  notes.forEach(n=>{ if(!n.el) return; n.el.onmouseenter=()=>{ svg.classList.add('hl'); const g=svg.querySelector('g[data-n="'+n.n+'"]'); if(g) g.classList.add('on'); }; n.el.onmouseleave=()=>{ svg.classList.remove('hl'); svg.querySelectorAll('g.on').forEach(x=>x.classList.remove('on')); }; });
 }
 let rzT; addEventListener('resize',()=>{ clearTimeout(rzT); rzT=setTimeout(()=>{ if(brands) render(); },150); });
 function pinSvg(items){
@@ -1108,16 +1140,18 @@ function drawFeedback(list){
   posts.forEach(p=>{ const t=view==='grid'?grid.querySelector('.tile[data-id="'+CSS.escape(p.id)+'"]'):null; if(!t) return;
     const its=tileNotes.filter(it=>it.pid===p.id).map(it=>({...it, src:it.kind}));
     if(its.length) t.insertAdjacentHTML('beforeend', wideMode() ? dotSvg(its) : pinSvg(its));
-    const a=autoOn&&autoCache[p.id]; if(a && a.contrast){ const c=a.contrast, cls=c>=4.5?'ok':c>=3?'mid':'bad'; t.insertAdjacentHTML('beforeend','<div class="cchip '+cls+'" title="Lowest contrast between a colour on this post and its background">'+(cls==='ok'?'✓ ':cls==='mid'?'':'✕ ')+c+':1'+(cls==='mid'?' · big text only':'')+'</div>'); } });
+    const a=autoOn&&autoCache[p.id]; if(a && a.photo) t.insertAdjacentHTML('beforeend','<div class="cchip na" title="Text over a photo: check this post with the contrast checker or the AI feedback">Photo · not measured</div>'); if(a && a.contrast){ const c=a.contrast, cls=c>=4.5?'ok':c>=3?'mid':'bad'; t.insertAdjacentHTML('beforeend','<div class="cchip '+cls+'" title="Lowest contrast between a colour on this post and its background">'+(cls==='ok'?'✓ ':cls==='mid'?'':'✕ ')+c+':1'+(cls==='mid'?' · big text only':'')+'</div>'); } });
   const row=document.getElementById('gridRow'); const wide=wideMode() && view==='grid' && tileNotes.length>0;
   row.classList.toggle('wide', wide); document.getElementById('notesL').innerHTML=''; document.getElementById('notesR').innerHTML=''; document.getElementById('fbLines').innerHTML='';
   if(wide) placeNotes(tileNotes);
-  if(!all.length){ el.innerHTML = autoOn ? '<div class="fbKey">✓ No measurable problems found: nothing too close to the edges, cut off or low in contrast. The AI feedback can judge the rest.</div>' : ''; return; }
+  const photoN=autoOn?posts.filter(p=>autoCache[p.id]&&autoCache[p.id].photo).length:0, plainN=autoOn?posts.filter(p=>autoCache[p.id]&&!autoCache[p.id].photo).length:0;
+  const photoMsg=photoN?'<div class="photoNote"><b>'+(photoN===posts.length?'None of your posts could be measured.':photoN+' of '+posts.length+' posts could not be measured.')+'</b> They have text over a photo, and the tool can\'t tell the text from the picture. For these posts, use the <b>contrast checker in My brand kit</b> (pick the colours straight from your post) and the <b>AI feedback</b>.</div>':'';
+  if(!all.length){ el.innerHTML = autoOn ? photoMsg+(plainN?'<div class="fbKey">✓ No measurable problems on the '+plainN+' post'+(plainN>1?'s':'')+' with a plain background: nothing too close to the edges, cut off or low in contrast.</div>':'') : ''; return; }
   // summary without a score
   const autoOpen=all.filter(i=>i.kind==='auto'&&i.status==='open').length, aiAll=all.filter(i=>i.kind==='ai');
   const aiOpen=aiAll.filter(i=>i.status==='open' && (i.pr||'').toLowerCase()!=='keep'), ess=aiOpen.filter(i=>(i.pr||'').toLowerCase()==='essential').length, keep=aiAll.filter(i=>(i.pr||'').toLowerCase()==='keep').length, done=aiAll.filter(i=>i.status==='done').length;
   const cats=[...new Set(all.map(i=>i.kind==='auto'?'Measured':(i.cat||'Other')))];
-  let h='<div class="head">Feedback on my grid'+(aiAll.length?' <button id="aiClear">Clear AI feedback</button>':'')+'</div>';
+  let h=photoMsg+'<div class="head">Feedback on my grid'+(aiAll.length?' <button id="aiClear">Clear AI feedback</button>':'')+'</div>';
   h+='<div class="sumRow">'+(autoOn?'<span><b>Technical review</b> '+autoOpen+' open</span>':'')+(aiAll.length?'<span><b>Creative feedback</b> '+aiOpen.length+' open'+(ess?' ('+ess+' essential)':'')+(done?' · '+done+' done':'')+'</span>'+(keep?'<span><b>What works</b> '+keep+'</span>':''):'')+'</div>';
   h+='<div class="fltRow"><label><input type="checkbox" id="showClosed"'+(showClosed?' checked':'')+'> Show done and dismissed</label>'+(cats.length>1?'<select id="catSel"><option value="">All categories</option>'+cats.map(c=>'<option'+(c===catFilter?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select>':'')+'</div>';
   h+='<div class="fbKey">'+(autoOn?'<span style="color:#2F80ED">●</span> Measured by the tool. The badge on each tile shows its lowest colour contrast (4.5:1 for all text, 3:1 for big headlines). ':'')+(aiAll.length?'<span style="color:#F32383">●</span> Suggested by your AI. ':'')+(view!=='grid'?'Arrows show in the Posts tab.':wide?'':'On a wider screen (Open full screen), notes appear beside your grid.')+'</div>';
@@ -1133,7 +1167,7 @@ function placeNotes(notes){
   const L=document.getElementById('notesL'), R=document.getElementById('notesR');
   let nl=0, nr=0; notes.forEach(nt=>{ nt.side = nt.col===0?'L':nt.col===2?'R':(nl<=nr?'L':'R'); if(nt.side==='L') nl++; else nr++; });
   notes.forEach(nt=>{ nt.src=nt.kind; const d=document.createElement('div'); d.className='note '+nt.kind+(nt.status!=='open'?' closed':'');
-    d.innerHTML='<span class="n">'+nt.n+'</span><div><small>Tile '+nt.tile+'</small> '+prBadge(nt)+'<div>'+itemText(nt)+'</div>'+actions(nt)+'</div>';
+    d.innerHTML='<span class="n">'+nt.n+'</span><div><small>Tile '+nt.tile+'</small> '+prBadge(nt)+'<div class="ntxt">'+itemText(nt)+'</div>'+actions(nt)+'</div>';
     d.onclick=e=>{ if(e.target.closest('button')) return; current=nt.pid; renderPhone(); markSel(); }; (nt.side==='L'?L:R).appendChild(d); nt.el=d; });
   requestAnimationFrame(()=>layoutNotes(notes));
 }
@@ -1238,7 +1272,7 @@ document.getElementById('aiBtn').onclick=async()=>{
   aiPanel.hidden=false; if(view!=='grid') document.querySelector('.tab[data-v="grid"]').click();
   const list=snapList(); brands[active].aiMap=list.map(p=>p.id);
   const hasPrev=brandAI().ai.length>0; const opt=document.querySelector('#aiMode option[value="second"]'); opt.disabled=!hasPrev; if(!hasPrev && curMode()==='second') document.getElementById('aiMode').value='design';
-  renderProfile(); if(!PF.some(([k])=>(profile[k]||'').trim())) document.getElementById('profBox').open=true;
+  renderProfile();
   snapURL=await makeSnapshot(); const img=document.getElementById('snapImg'); img.src=snapURL||''; img.style.display=snapURL?'':'none';
   refreshPrompt(); save();
 };
@@ -1249,7 +1283,7 @@ document.getElementById('aiShow').onclick=()=>{
   const mode=curMode();
   if(mode==='second'){ b.ai.forEach(a=>{ if(a.status==='open') a.status='done'; }); b.ai=b.ai.filter(a=>a.status!=='dismissed').concat(r.items); b.aiGrid=b.aiGrid.concat(r.gridItems); }
   else { b.ai=r.items; b.aiGrid=r.gridItems; }
-  showClosed=false; catFilter=''; render(); save();
+  showClosed=false; catFilter=''; fbHidden=false; render(); save();
   msg('aiMsg','Added '+(r.items.length+r.gridItems.length)+' points to your grid'+(r.bad?' ('+r.bad+(r.bad===1?' line':' lines')+' could not be read)':'')+'. Scroll up to see them.',true);
   document.getElementById('gridRow').scrollIntoView({block:'start',behavior:'smooth'});
 };
@@ -1271,11 +1305,20 @@ document.getElementById('restoreFile').onchange=async e=>{ const f=e.target.file
 
 
 // ================= Content pillars and intention =================
-const INTENTS=[['reach','Reach','find new people'],['trust','Trust','connect and build trust'],['teach','Teach','give value'],['sell','Sell','lead to my offer']];
+const INTENT_GROUPS=[['attract','Attract','#2F80ED'],['connect','Connect','#F32383'],['teach','Teach','#4E6B4A'],['convert','Convert','#B26A00']];
+const INTENTS=[
+ ['reach','Reach new people','find new people who don\'t know me yet','attract'],['curious','Spark curiosity','make people stop and want to know more','attract'],['share','Get shared','something people send to a friend','attract'],['trend','Join a trend','join a current conversation, sound or trend','attract'],
+ ['trust','Build trust','show that I know what I\'m talking about','connect'],['story','Tell my story','share my journey or a personal moment','connect'],['bts','Behind the scenes','show how I work, or build in public','connect'],['values','Show my values','what I stand for and what I reject','connect'],['community','Start a conversation','invite comments, opinions and replies','connect'],
+ ['teach','Teach','give practical value','teach'],['save','Worth saving','a reference people come back to','teach'],['myth','Bust a myth','correct a common belief','teach'],['inspire','Inspire','show what is possible and motivate','teach'],
+ ['waitlist','Grow my waitlist','invite people to sign up','convert'],['dm','Invite a DM','start a private conversation','convert'],['proof','Show proof','a result, a testimonial or a case study','convert'],['launch','Announce','a launch, an opening or news about my offer','convert'],['sell','Sell','lead directly to my offer','convert']];
+function intentOf(k){ return INTENTS.find(x=>x[0]===k); }
+function groupOf(k){ const it=intentOf(k); return it?INTENT_GROUPS.find(g=>g[0]===it[3]):null; }
+function intentSelect(p){ return '<select class="tsel" data-isel="'+p.id+'" aria-label="Intention of this post"><option value="">Intention…</option>'+INTENT_GROUPS.map(([g,gl])=>'<optgroup label="'+gl+'">'+INTENTS.filter(x=>x[3]===g).map(([k,l])=>'<option value="'+k+'"'+(p.intent===k?' selected':'')+'>'+l+'</option>').join('')+'</optgroup>').join('')+'</select>'; }
+function pillarSelect(p){ const pl=pillarList(); if(!pl.length) return ''; return '<select class="tsel" data-psel="'+p.id+'" aria-label="Content pillar of this post"><option value="">Pillar…</option>'+pl.map(n=>'<option'+(p.pillar===n?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'; }
 const PCOLS=['#103B78','#F32383','#4E6B4A','#B26A00','#6B4FA0','#2A8C8C'];
 function pillarList(){ return (profile.pillars||'').split(/[,;\n·•]+|\s\/\s/).map(s=>s.trim()).filter(Boolean).slice(0,6); }
 function pillarColor(name){ const i=pillarList().indexOf(name); return i<0?'#6b7280':PCOLS[i]; }
-let showTags=false;
+let showTags=true;
 function renderTags(p){
   const el=document.getElementById('tagBox'); if(!el) return; if(!p){ el.style.display='none'; return; } el.style.display='';
   const pl=pillarList();
@@ -1283,13 +1326,13 @@ function renderTags(p){
   if(!pl.length) h+='<span class="fhint">Add your content pillars in <b>My creator profile</b> (AI feedback), separated by commas.</span>';
   pl.forEach(n=>h+='<button class="chip'+(p.pillar===n?' on':'')+'" data-pillar="'+esc(n)+'" style="--c:'+pillarColor(n)+'">'+esc(n)+'</button>');
   if(p.pillar && !pl.includes(p.pillar)) h+='<button class="chip on" data-pillar="'+esc(p.pillar)+'" style="--c:#6b7280">'+esc(p.pillar)+'</button>';
-  h+='</div><div class="tagLab">Intention</div><div class="chips">'+INTENTS.map(([k,l,d])=>'<button class="chip'+(p.intent===k?' on':'')+'" data-intent="'+k+'" title="'+d+'" style="--c:#1f2328">'+l+'</button>').join('')+'</div>';
+  h+='</div><div class="tagLab">Intention</div>'+INTENT_GROUPS.map(([g,gl,gc])=>'<div class="igrp"><span class="igl" style="color:'+gc+'">'+gl+'</span><div class="chips">'+INTENTS.filter(x=>x[3]===g).map(([k,l,d])=>'<button class="chip'+(p.intent===k?' on':'')+'" data-intent="'+k+'" title="'+d+'" style="--c:'+gc+'">'+l+'</button>').join('')+'</div></div>').join('')+(p.intent?'<div class="fhint">'+esc(intentOf(p.intent)?intentOf(p.intent)[2]:'')+'</div>':'');
   el.innerHTML=h;
   el.querySelectorAll('[data-pillar]').forEach(b=>b.onclick=()=>{ p.pillar = p.pillar===b.dataset.pillar ? '' : b.dataset.pillar; renderTags(p); render(); save(); });
   el.querySelectorAll('[data-intent]').forEach(b=>b.onclick=()=>{ p.intent = p.intent===b.dataset.intent ? '' : b.dataset.intent; renderTags(p); render(); save(); });
 }
 function tileTag(p){ if(!showTags || (!p.pillar && !p.intent)) return ''; const it=INTENTS.find(i=>i[0]===p.intent);
-  return '<div class="ttag">'+(p.pillar?'<span style="background:'+pillarColor(p.pillar)+'">'+esc(p.pillar)+'</span>':'')+(it?'<span class="ti">'+it[1]+'</span>':'')+'</div>'; }
+  return '<div class="ttag">'+(p.pillar?'<span style="background:'+pillarColor(p.pillar)+'">'+esc(p.pillar)+'</span>':'')+(it?'<span class="ti" style="background:'+groupOf(p.intent)[2]+'">'+it[1]+'</span>':'')+'</div>'; }
 function renderMix(){
   const el=document.getElementById('mixBody'); if(!el) return; const list=posts.filter(p=>!p.sample); const src=list.length?list:posts;
   const pl=pillarList(); const n=src.length; if(!n){ el.innerHTML='<div class="fhint">Add posts to see your mix.</div>'; return; }
@@ -1297,8 +1340,8 @@ function renderMix(){
   let h='<div class="mcols"><div><div class="tagLab">Content pillars</div>';
   const names=[...new Set(pl.concat(src.map(p=>p.pillar).filter(Boolean)))];
   names.forEach(nm=>h+=bar(nm,cnt(p=>p.pillar===nm),pillarColor(nm))); h+=bar('No pillar yet',cnt(p=>!p.pillar),'#cbd5e1');
-  h+='</div><div><div class="tagLab">Intention</div>'; INTENTS.forEach(([k,l])=>h+=bar(l,cnt(p=>p.intent===k),'#1f2328')); h+=bar('Not set yet',cnt(p=>!p.intent),'#cbd5e1')+'</div></div>';
-  h+='<div class="tagLab" style="margin-top:10px">Order of my newest posts (left = newest)</div><div class="seq">'+src.slice(0,12).map((p,i)=>{ const it=INTENTS.find(x=>x[0]===p.intent); return '<span title="Tile '+(i+1)+'" style="border-color:'+(p.pillar?pillarColor(p.pillar):'#cbd5e1')+'">'+(it?it[1]:'–')+'</span>'; }).join('')+'</div>';
+  h+='</div><div><div class="tagLab">Intention</div>'; INTENT_GROUPS.forEach(([g,gl,gc])=>{ h+=bar(gl,cnt(p=>{ const it=intentOf(p.intent); return it&&it[3]===g; }),gc); const used=INTENTS.filter(x=>x[3]===g).map(x=>[x[1],cnt(p=>p.intent===x[0])]).filter(x=>x[1]); if(used.length) h+='<div class="msub">'+used.map(([l,c])=>esc(l)+' '+c).join(' · ')+'</div>'; }); h+=bar('Not set yet',cnt(p=>!p.intent),'#cbd5e1')+'</div></div>';
+  h+='<div class="tagLab" style="margin-top:10px">Order of my newest posts (left = newest)</div><div class="seq">'+src.slice(0,12).map((p,i)=>{ const it=INTENTS.find(x=>x[0]===p.intent); const gg=groupOf(p.intent); return '<span title="Tile '+(i+1)+(it?' · '+it[1]:'')+'" style="border-color:'+(p.pillar?pillarColor(p.pillar):'#cbd5e1')+';color:'+(gg?gg[2]:'inherit')+'">'+(gg?gg[1]:'–')+'</span>'; }).join('')+'</div>';
   h+='<div class="fhint">There is no right ratio for everyone. Ask yourself: does this mix match the pillars and offer in my Brand Blueprint, and does every intention get its turn?</div>';
   el.innerHTML=h;
 }
@@ -1481,6 +1524,81 @@ renderMix=function(){ _renderMix0(); const k=document.getElementById('kitEl'), w
 document.getElementById('kitEl').addEventListener('toggle',e=>{ if(e.target.open) renderKit(); });
 document.getElementById('weekEl').addEventListener('toggle',e=>{ if(e.target.open) renderWeekly(); });
 
+
+// ================= Fill in my creator profile automatically =================
+const PF_FIXED={ABOUT:'about', AUDIENCE:'audience', OFFER:'offer', PILLARS:'pillars', VOICE:'voice', 'COLOURS AND FONTS':'look', 'COLORS AND FONTS':'look'};
+const PF_LABELS=[['audience',['who i want to attract','primary audience','target audience','ideal customer','my audience','audience']],['offer',['my offer','primary offer / solution','primary offer','offer / solution','offer']],['pillars',['content pillars','my content pillars','pillars']],['voice',['my voice','brand voice and language','brand voice','voice']],['about',['what my account is about','short version','differentiation / promise','positioning','brand promise','brand essence']],['look',['my colours and fonts','colours and fonts','colors and fonts','colour palette','color palette','typography','my fonts']]];
+const FONTS=['PT Serif','Lato','Playfair Display','Montserrat','Poppins','Lora','Inter','Open Sans','Raleway','DM Serif Display','DM Sans','Cormorant Garamond','Cormorant','Libre Baskerville','Roboto','Nunito','Merriweather','Josefin Sans','Work Sans','Source Sans','EB Garamond','Bodoni Moda','League Spartan','Quicksand','Fraunces','Abril Fatface','Karla','Mulish','Outfit','Manrope','Bebas Neue','Oswald','Archivo','Space Grotesk','Libre Franklin','Crimson Text','Prata','Italiana','Marcellus','Tenor Sans'];
+const PF_STOP=['visual reference','brand name','mission','vision','values','tagline','bio','logo','profile picture','photography','my brand decision','private working answer','notes','reflection','deeper version','purpose','in practice','rhythm','never'];
+function isStop(line){ const l=line.toLowerCase().replace(/[*_#>`]/g,'').trim(); return PF_STOP.some(s=>l===s||l.startsWith(s+'\t')||l.startsWith(s+':')); }
+function labelOf(line){ const l=line.toLowerCase().replace(/[*_#>`]/g,'').trim(); for(const [k,ls] of PF_LABELS) for(const lb of ls){ if(l===lb || l.startsWith(lb+':') || l.startsWith(lb+'\t') || l.startsWith(lb+' –') || l.startsWith(lb+' -') || (l.startsWith(lb) && l.length<=lb.length+3)) return [k, PF_LABELS.find(x=>x[0]===k)[1].indexOf(lb), line.replace(/[*_#>`]/g,'').trim().slice(lb.length).replace(/^[\s:\t–\-]+/,'')]; } return null; }
+function parseProfile(text){
+  const out={}; const lines=text.replace(/\r/g,'').split('\n');
+  // 1. the fixed format from the AI prompt
+  let cur=null; for(const raw of lines){ const m=raw.trim().match(/^\**(ABOUT|AUDIENCE|OFFER|PILLARS|VOICE|COLOU?RS AND FONTS)\**\s*:\s*(.*)$/i); if(m){ cur=PF_FIXED[m[1].toUpperCase().replace('COLORS','COLOURS')]; out[cur]=m[2].trim(); } else if(cur && raw.trim()) out[cur]+=' '+raw.trim(); else if(!raw.trim()) cur=null; }
+  Object.keys(out).forEach(k=>{ if(/^(missing|n\/a|-|—)$/i.test(out[k])) delete out[k]; });
+  if(Object.keys(out).length>=3) return out;
+  // 2. a page copied from Notion: find the labels and take the text after them
+  const found={}, rank={}; for(let i=0;i<lines.length;i++){ const L=labelOf(lines[i]); if(!L) continue; const [k,ri,rest]=L; if(found[k] && rank[k]<=ri) continue; let v=rest.trim(); if(!v){ const buf=[]; for(let j=i+1;j<lines.length && buf.length<8;j++){ const t=lines[j].trim(); if(!t){ if(buf.length) break; else continue; } if(labelOf(t)||isStop(t)) break; buf.push(t); } v=buf.join(' '); } v=v.replace(/\s+/g,' ').trim(); v=v.replace(/^(short version|deeper version)\s*:\s*/i,''); if(v.length>3){ found[k]=v.slice(0,600); rank[k]=ri; } }
+  // colours: every HEX code with the name in front of it; fonts by name
+  const hx=[...text.matchAll(/([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ ]{1,22}?)?\s*[:(\-–]?\s*(#[0-9A-Fa-f]{6})\b/g)].map(m=>((m[1]||'').trim().split(/\s+/).filter(w=>!/^(background|backgrounds|headline|headlines|secondary|main|text|colou?r|and|for|my|is|the|on)$/i.test(w)).slice(-2).join(' ')+' '+m[2].toUpperCase()).trim());
+  const uniq=[]; hx.forEach(h=>{ const code=h.slice(-7); if(!uniq.some(u=>u.endsWith(code))) uniq.push(h); });
+  const fonts=FONTS.filter(f=>new RegExp('\\b'+f.replace(/ /g,'\\s+')+'\\b','i').test(text)).filter((f,i,a)=>!a.some(g=>g!==f && g.includes(f)));
+  if(uniq.length || fonts.length){ found.look=(uniq.length?uniq.slice(0,8).join(', ')+'. ':'')+(fonts.length?'Fonts: '+fonts.slice(0,3).join(', ')+'.':''); }
+  return Object.assign(found,out);
+}
+const PROFILE_PROMPT=`I'm setting up my Instagram feed preview tool. Below is my Brand Blueprint. Turn it into a short creator profile in exactly this format, one line each:
+
+ABOUT: what my account is about, in one or two sentences
+AUDIENCE: who I want to attract and what they desire
+OFFER: what I sell or will sell
+PILLARS: my content pillars, separated by commas
+VOICE: how I write, in one or two sentences
+COLOURS AND FONTS: my colour names with HEX codes, and my fonts
+
+Rules: use my own words from the Blueprint, invent nothing, and write "missing" if something isn't there. Write nothing before or after the six lines.
+
+MY BRAND BLUEPRINT:
+[paste your Brand Blueprint here]`;
+function fillProfile(){
+  const ta=document.getElementById('pfPaste'); const res=parseProfile(ta.value||''); const keys=Object.keys(res);
+  const m=document.getElementById('pfMsg');
+  if(!keys.length){ m.textContent="I couldn't find any profile details in that text. Paste your whole Brand Blueprint page, or use the AI prompt and paste its six lines."; m.classList.remove('green'); return; }
+  const changing=keys.filter(k=>(profile[k]||'').trim() && profile[k].trim()!==res[k]);
+  if(changing.length && !confirm('This replaces what you wrote in: '+changing.map(k=>PF.find(p=>p[0]===k)[1]).join(', ')+'. Continue?')) return;
+  keys.forEach(k=>profile[k]=res[k]);
+  const miss=PF.filter(([k])=>!(profile[k]||'').trim()).map(p=>p[1]);
+  const html='✓ Filled in: '+keys.map(k=>esc(PF.find(p=>p[0]===k)[1])).join(', ')+'.'+(miss.length?' Still empty: '+esc(miss.join(', '))+'. Type these yourself or leave them out.':'')+' Check the fields below and change anything that isn\'t right.';
+  renderProfile(); refreshPrompt(); render(); save(); const m2=document.getElementById('pfMsg'); m2.innerHTML=html; m2.classList.add('green');
+}
+const _renderProfile0=renderProfile;
+renderProfile=function(){ _renderProfile0(); const el=document.getElementById('profFields');
+  el.insertAdjacentHTML('afterbegin','<div class="pfAuto"><b>Fill in automatically</b><div class="fhint">In Notion, open your Brand Blueprint, press Cmd+A then Cmd+C (Ctrl+A, Ctrl+C on Windows) and paste it here. The tool finds your audience, offer, pillars, voice, colours and fonts.</div><textarea id="pfPaste" rows="3" placeholder="Paste your Brand Blueprint here"></textarea><div class="row"><button class="btn primary" id="pfFill">Fill in my profile</button><button class="btn" id="pfAI">Copy AI prompt instead</button></div><div class="msg" id="pfMsg"></div></div><div class="tagLab" style="margin-top:12px">Or type it yourself</div>');
+  document.getElementById('pfFill').onclick=fillProfile;
+  document.getElementById('pfAI').onclick=async()=>{ let ok=false; try{ await navigator.clipboard.writeText(PROFILE_PROMPT); ok=true; }catch(_){ } const m=document.getElementById('pfMsg'); m.classList.add('green'); m.textContent= ok?'Prompt copied. Paste it into ChatGPT or Claude together with your Brand Blueprint, then paste the six lines it gives you into the box above.':'Your browser blocked copying here. Open the tool full screen and try again.'; };
+};
+
+
+grid.addEventListener('change',e=>{ const s=e.target; const id=s.dataset.isel||s.dataset.psel; if(!id) return; const p=posts.find(x=>x.id===id); if(!p) return; if(s.dataset.isel) p.intent=s.value; else p.pillar=s.value; current=p.id; render(); save(); });
+
+// ================= Clear on/off for feedback on the grid =================
+let fbHidden=false;
+const _drawFeedback0=drawFeedback;
+drawFeedback=function(list){
+  const bar=document.getElementById('fbBar'); const all=collectItems(); const open=all.filter(i=>i.status==='open').length; const has=autoOn || brandAI().ai.length || brandAI().aiGrid.length;
+  if(!has || comparing){ bar.hidden=true; fbHidden=false; _drawFeedback0(list); return; }
+  bar.hidden=false;
+  if(fbHidden){
+    bar.className='fbBar off'; bar.innerHTML='<span>Feedback is hidden. Your notes are kept.</span><button class="btn" id="fbShow">Show feedback'+(open?' ('+open+')':'')+'</button>';
+    document.getElementById('fbShow').onclick=()=>{ fbHidden=false; render(); };
+    const row=document.getElementById('gridRow'); row.classList.remove('wide'); ['notesL','notesR','fbLines'].forEach(id=>document.getElementById(id).innerHTML=''); document.getElementById('fbList').innerHTML=''; return;
+  }
+  bar.className='fbBar'; bar.innerHTML='<span><b>Feedback is on</b>'+(open?' · '+open+' open note'+(open>1?'s':''):'')+'</span><button class="btn" id="fbHide">✕ Hide feedback</button>';
+  document.getElementById('fbHide').onclick=()=>{ fbHidden=true; render(); };
+  _drawFeedback0(list);
+};
+const _autoClick=document.getElementById('autoBtn').onclick;
+document.getElementById('autoBtn').onclick=async()=>{ fbHidden=false; await _autoClick(); const bt=document.getElementById('autoBtn'); bt.textContent=autoOn?'✓ Check my grid is on · click to stop':'✓ Check my grid'; };
 load();
 </script>
 </body>
