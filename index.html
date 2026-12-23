@@ -12,7 +12,9 @@
   body { transition:background .2s, color .2s; }
   .themeRow { display:flex; justify-content:flex-end; padding:0 4px 6px; }
   .themeBtn { border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:600; cursor:pointer; }
-  .phoneNav { display:flex; align-items:center; gap:14px; }
+  .phoneNav { display:flex; align-items:center; gap:14px; max-width:100%; }
+  .phoneNav .phone { flex:1 1 auto; min-width:0; }
+  @media (max-width:480px){ .phoneNav { gap:6px; } .navBtn { width:30px; height:30px; font-size:16px; } .phone { border-width:6px; border-radius:30px; } }
   .navBtn { width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-size:18px; cursor:pointer; flex:none; }
   .navBtn:disabled { opacity:.3; cursor:default; }
   .fmtInfo { margin:16px 4px 0; padding:12px 14px; border:1px solid var(--line); border-radius:12px; font-size:12px; line-height:1.5; color:var(--muted); }
@@ -76,6 +78,185 @@
   .ghost { position:fixed; z-index:20; pointer-events:none; border-radius:6px; overflow:hidden; box-shadow:0 12px 28px rgba(0,0,0,.28); transform:scale(1.06); transition:transform .08s; }
   .ghost img { width:100%; height:100%; object-fit:cover; display:block; }
   .tile { transition:transform .15s; }
+
+  .fb { margin:12px 4px 0; }
+  .fbBtns { display:flex; gap:8px; }
+  .fbBtns .btn.on { background:#2F80ED; color:#fff; }
+  .aiPanel { margin-top:10px; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:12.5px; line-height:1.5; }
+  .aiPanel[hidden] { display:none; }
+  .aiPanel h4 { margin:0 0 4px; font-size:13.5px; display:flex; justify-content:space-between; align-items:center; }
+  .aiPanel .x { border:0; background:none; color:var(--muted); font-size:16px; cursor:pointer; }
+  .aiPanel ol { margin:6px 0 0; padding-left:20px; }
+  .aiPanel li { margin:8px 0; }
+  .aiPanel .row { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .aiPanel .row .btn { flex:0 1 auto; padding:7px 12px; font-size:12px; }
+  .aiPanel textarea { width:100%; min-height:70px; margin-top:6px; border:1px solid var(--line); border-radius:8px; padding:8px; font:12px/1.4 ui-monospace, Menlo, monospace; background:var(--bg); color:var(--ink); resize:vertical; }
+  .aiPanel #aiPrompt { min-height:90px; }
+  .aiPanel img { display:block; max-width:160px; margin-top:6px; border:1px solid var(--line); border-radius:6px; }
+  .aiPanel .msg { font-size:12px; color:var(--muted); margin-top:6px; }
+  .aiPanel .green { color:#1a7f4b; } body.dark .aiPanel .green { color:#6fdc9f; }
+  .fbList { margin-top:10px; font-size:12.5px; line-height:1.45; }
+  .fbList:empty { display:none; }
+  .fbList .head { display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:13px; padding-bottom:4px; }
+  .fbList .head button { border:0; background:none; color:var(--muted); font-size:12px; cursor:pointer; text-decoration:underline; }
+  .fbItem { display:flex; gap:8px; align-items:flex-start; padding:6px 0; border-top:1px solid var(--line); cursor:pointer; }
+  .fbItem .n { flex:none; width:20px; height:20px; border-radius:50%; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .fbItem .n.auto { background:#2F80ED; } .fbItem .n.ai { background:#F32383; } .fbItem .n.gr { background:#6b7280; }
+  .fbItem small { color:var(--muted); }
+  .fbKey { font-size:11.5px; color:var(--muted); padding:0 0 6px; }
+
+  #gridRow { position:relative; }
+  #gridRow .notes { display:none; }
+  #fbLines { display:none; }
+  #gridRow.wide { width:min(1180px, calc(100vw - 24px)); left:50%; transform:translateX(-50%); display:grid; grid-template-columns:1fr 496px 1fr; gap:0 34px; }
+  #gridRow.wide .notes { display:block; position:relative; }
+  #gridRow.wide #fbLines { display:block; position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:5; overflow:visible; }
+  .note { position:absolute; width:100%; max-width:250px; display:flex; gap:8px; align-items:flex-start; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:8px 10px; font-size:12px; line-height:1.4; box-shadow:0 2px 8px rgba(0,0,0,.06); cursor:pointer; }
+  #notesL .note { right:0; } #notesR .note { left:0; }
+  .note.auto { border-left:3px solid #2F80ED; } .note.ai { border-left:3px solid #F32383; }
+  #notesR .note.auto { border-left:1px solid var(--line); border-right:3px solid #2F80ED; } #notesR .note.ai { border-left:1px solid var(--line); border-right:3px solid #F32383; }
+  .note .n { flex:none; width:20px; height:20px; border-radius:50%; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .note.auto .n { background:#2F80ED; } .note.ai .n { background:#F32383; }
+  .note small { color:var(--muted); display:block; }
+  .note:hover { box-shadow:0 3px 12px rgba(0,0,0,.14); }
+
+  .stages { margin:0 4px 16px; border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .stages h3 { margin:0 0 2px; font-size:14px; }
+  .stages .sub { font-size:12px; color:var(--muted); margin:0 0 10px; line-height:1.45; }
+  .stage { display:flex; gap:12px; align-items:flex-start; }
+  .stage .ic { flex:none; width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; }
+  .stage .ic svg { width:22px; height:22px; }
+  .stage.v .ic { background:#EAF6FC; color:#103B78; } .stage.c .ic { background:#FFF5F9; color:#F32383; } .stage.m .ic { background:#EEF3EC; color:#4E6B4A; }
+  body.dark .stage.v .ic { background:#16263a; color:#a9c8f5; } body.dark .stage.c .ic { background:#3a1828; color:#f5a9cb; } body.dark .stage.m .ic { background:#1f2a1e; color:#b5ccb0; }
+  .stage b { display:block; font-size:13.5px; }
+  .stage .q { font-size:12.5px; line-height:1.4; }
+  .stage .how { font-size:11.5px; color:var(--muted); margin-top:2px; line-height:1.4; }
+  .stArrow { text-align:center; color:var(--muted); font-size:14px; line-height:1; padding:4px 0 4px 14px; width:40px; }
+
+  .privacy { margin-top:8px; padding:8px 10px; border-radius:8px; background:var(--soft); font-size:11.5px; color:var(--muted); line-height:1.45; }
+  .prof { margin-top:10px; border:1px solid var(--line); border-radius:10px; padding:6px 10px; }
+  .prof summary { cursor:pointer; font-weight:700; font-size:12.5px; padding:2px 0; }
+  .prof summary span { font-weight:400; color:var(--muted); margin-left:6px; }
+  .prof label { display:block; font-size:11.5px; font-weight:600; margin-top:8px; }
+  .prof textarea { min-height:38px !important; font:12px/1.4 -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important; margin-top:3px; }
+  #aiMode { width:100%; margin-top:6px; padding:7px 8px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); font-size:12px; }
+  .vmNote { font-size:11.5px; color:var(--muted); padding:4px 4px 0; }
+  .vmNote:empty { display:none; }
+  .opts select { border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font-size:12px; padding:3px 4px; }
+  #grid[data-vm="squint"] .tile img { filter:blur(4px); }
+  #grid[data-vm="grey"] .tile img { filter:grayscale(1); }
+  #grid[data-vm="deut"] .tile img { filter:url(#f-deut); }
+  #grid[data-vm="prot"] .tile img { filter:url(#f-prot); }
+  #grid[data-vm="trit"] .tile img { filter:url(#f-trit); }
+  .row.bk { margin-top:8px; display:flex; gap:6px; } .row.bk .btn { flex:0 1 auto; padding:6px 12px; font-size:12px; }
+  .store .msg { font-size:11.5px; margin-top:4px; }
+  .linkBtn { border:0; background:none; color:var(--accent); font-weight:700; cursor:pointer; font-size:12px; margin-left:6px; }
+  .sumRow { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--muted); padding:2px 0 6px; }
+  .sumRow b { color:var(--ink); }
+  .fltRow { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--muted); padding-bottom:6px; flex-wrap:wrap; }
+  .fltRow label { display:flex; gap:5px; align-items:center; cursor:pointer; }
+  .fltRow select { border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font-size:12px; padding:3px 4px; }
+  .fbItem .body { flex:1; min-width:0; }
+  .fbItem.closed, .note.closed { opacity:.55; }
+  .pr { display:inline-block; font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; border-radius:999px; padding:1px 6px; margin-right:4px; vertical-align:1px; }
+  .pr.ess { background:#FDE2E2; color:#A01818; } .pr.rec { background:#FFF0D6; color:#8A4B00; } .pr.opt { background:#EDEDED; color:#555; } .pr.keep { background:#DFF3E7; color:#17663D; } .pr.meas { background:#E7F0FD; color:#1D4F91; }
+  body.dark .pr.ess { background:#4a1c1c; color:#ffb4b4; } body.dark .pr.rec { background:#4a3412; color:#ffd59a; } body.dark .pr.opt { background:#2a2a2a; color:#ccc; } body.dark .pr.keep { background:#163a26; color:#9be3b8; } body.dark .pr.meas { background:#1d2c44; color:#a9c8f5; }
+  .cat { font-size:11px; color:var(--muted); }
+  .acts { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+  .acts button { border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:999px; font-size:11px; padding:2px 9px; cursor:pointer; }
+  .acts button:hover { border-color:var(--ink); }
+  .note .acts button { font-size:10.5px; padding:1px 7px; }
+  .focus { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.45); display:flex; align-items:flex-start; justify-content:center; padding:24px 12px; overflow:auto; }
+  .focus[hidden] { display:none; }
+  .fcard { background:var(--bg); color:var(--ink); border-radius:16px; width:min(860px,100%); padding:14px 16px 18px; box-shadow:0 20px 60px rgba(0,0,0,.3); }
+  .fhead { display:flex; align-items:center; gap:12px; padding-bottom:12px; }
+  .fhead b { font-size:15px; }
+  .ftabs { display:flex; gap:4px; flex:1; }
+  .ftabs button { border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:999px; padding:4px 12px; font-size:12px; cursor:pointer; }
+  .ftabs button.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .fclose { margin-left:auto; border:0; background:none; font-size:20px; cursor:pointer; color:var(--muted); }
+  .fgrid { display:grid; grid-template-columns:minmax(0,360px) 1fr; gap:18px; }
+  @media (max-width:640px){ .fgrid { grid-template-columns:1fr; } }
+  .fwrap { position:relative; }
+  .fwrap.moving { cursor:crosshair; outline:2px dashed #F32383; outline-offset:3px; }
+  .fimg { width:100%; aspect-ratio:3/4; background:var(--soft) center/cover no-repeat; border-radius:6px; }
+  .fwrap .pins { position:absolute; inset:0; }
+  .fhint { font-size:11.5px; color:var(--muted); padding-top:6px; line-height:1.45; }
+  .frow { padding-top:8px; } .frow .btn { width:100%; }
+  #replaceFile { display:none; }
+  .fright { font-size:12.5px; line-height:1.45; }
+  .fright .fbItem:first-child { border-top:0; }
+  .fba { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .flab { font-size:12px; font-weight:700; padding-bottom:4px; }
+
+  .tagBox { max-width:390px; width:100%; margin:18px auto 0; border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .tagBox h4 { margin:0 0 4px; font-size:13px; }
+  .tagLab { font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin:8px 0 5px; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; }
+  .chip { border:1.5px solid var(--c); color:var(--c); background:var(--bg); border-radius:999px; padding:3px 10px; font-size:12px; font-weight:600; cursor:pointer; }
+  body.dark .chip { --c:#e5e5e5 !important; }
+  .chip.on { background:var(--c); color:#fff; }
+  body.dark .chip.on { color:#000; }
+  .ttag { position:absolute; left:4px; bottom:4px; right:4px; display:flex; flex-wrap:wrap; gap:3px; z-index:2; pointer-events:none; }
+  .tile:hover .ttag, .tile.sel .ttag { display:none; }
+  .ttag span { font-size:9px; font-weight:700; color:#fff; padding:1px 6px; border-radius:999px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; box-shadow:0 1px 2px rgba(0,0,0,.25); }
+  .ttag .ti { background:rgba(20,20,20,.75); }
+  .mix { margin:14px 4px 0; border:1px solid var(--line); border-radius:12px; padding:0 14px; font-size:12.5px; }
+  .mix > summary { cursor:pointer; padding:11px 0; font-weight:700; font-size:13.5px; }
+  .mix #mixBody { padding-bottom:12px; }
+  .mcols { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:480px){ .mcols { grid-template-columns:1fr; } }
+  .mbar { display:grid; grid-template-columns:minmax(0,2.2fr) 1.4fr 22px; gap:6px; align-items:center; padding:2px 0; font-size:12px; }
+  .ml { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .mt { height:8px; border-radius:4px; background:var(--soft); overflow:hidden; } .mt i { display:block; height:100%; border-radius:4px; }
+  body.dark .mt i[style*="#1f2328"] { background:#ddd !important; }
+  .mn { text-align:right; color:var(--muted); }
+  .seq { display:flex; flex-wrap:wrap; gap:4px; }
+  .seq span { font-size:10.5px; font-weight:700; border:2px solid; border-radius:6px; padding:2px 6px; min-width:38px; text-align:center; }
+
+  .scount { position:absolute; right:10px; top:10px; background:rgba(20,20,20,.7); color:#fff; font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; z-index:4; }
+  .snav { position:absolute; top:50%; transform:translateY(-50%); width:26px; height:26px; border-radius:50%; border:0; background:rgba(255,255,255,.9); color:#111; font-size:16px; line-height:1; cursor:pointer; z-index:4; box-shadow:0 1px 4px rgba(0,0,0,.25); }
+  .snav.l { left:8px; } .snav.r { right:8px; }
+  .slideBox { max-width:390px; width:100%; margin:18px auto 0; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:12.5px; }
+  .slideBox h4 { margin:0 0 8px; font-size:13px; display:flex; justify-content:space-between; } .slideBox h4 span { color:var(--muted); font-weight:600; }
+  .sstrip { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; }
+  .sth { flex:none; width:70px; cursor:pointer; border-radius:6px; padding:3px; border:2px solid transparent; }
+  .sth.on { border-color:#3b82f6; }
+  .sim { width:100%; background:var(--soft) center/cover no-repeat; border-radius:4px; }
+  .sbt { display:flex; gap:2px; align-items:center; justify-content:center; padding-top:3px; font-size:11px; }
+  .sbt b { margin-right:auto; } .sbt button { border:0; background:var(--btn); color:var(--ink); border-radius:4px; font-size:10px; padding:1px 4px; cursor:pointer; }
+  .slideBox .row { margin-top:6px; } .slideBox .row .btn { width:100%; }
+  #slideFile { display:none; }
+  .schk { margin-top:8px; font-size:12px; line-height:1.45; } .schk.ok { color:#1a7f4b; } body.dark .schk.ok { color:#6fdc9f; }
+  .schk div { display:flex; gap:6px; align-items:flex-start; padding:3px 0; } .schk .n { flex:none; width:18px; height:18px; border-radius:50%; background:#2F80ED; color:#fff; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .stabs { display:flex; gap:4px; flex-wrap:wrap; padding-bottom:8px; } .stabs button { border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:999px; padding:3px 10px; font-size:11.5px; cursor:pointer; } .stabs button.on { background:var(--ink); color:var(--bg); }
+
+  .sw { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-size:11.5px; color:var(--muted); }
+  .swc { width:26px; height:26px; border-radius:6px; border:1px solid var(--line); cursor:pointer; }
+  .pairs { border-collapse:collapse; font-size:11px; margin-top:2px; }
+  .pairs th, .pairs td { padding:3px 5px; text-align:center; } .pairs i { display:inline-block; width:16px; height:16px; border-radius:4px; border:1px solid var(--line); vertical-align:middle; }
+  .pairs td.ok { background:#DFF3E7; color:#17663D; font-weight:700; } .pairs td.mid { background:#FFF0D6; color:#8A4B00; font-weight:700; } .pairs td.bad { background:#FDE2E2; color:#A01818; } .pairs td.na { color:var(--muted); }
+  body.dark .pairs td.ok { background:#163a26; color:#9be3b8; } body.dark .pairs td.mid { background:#4a3412; color:#ffd59a; } body.dark .pairs td.bad { background:#4a1c1c; color:#ffb4b4; }
+  .cc { display:flex; gap:12px; flex-wrap:wrap; font-size:12px; } .cc label { display:flex; gap:6px; align-items:center; }
+  .cc input[type=color] { width:34px; height:28px; border:1px solid var(--line); border-radius:6px; padding:0; background:none; }
+  .cc input[type=text] { width:78px; border:1px solid var(--line); border-radius:6px; padding:4px 6px; background:var(--bg); color:var(--ink); font:12px ui-monospace, Menlo, monospace; }
+  #kitBody .row { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; } #kitBody .row .btn { flex:0 1 auto; font-size:12px; padding:6px 10px; }
+  .ccOut { margin-top:8px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:12.5px; }
+  .ccPrev { padding:10px 14px; border-radius:8px; border:1px solid var(--line); font-size:13px; }
+  .okT { color:#17663D; font-weight:700; } .midT { color:#8A4B00; font-weight:700; } .badT { color:#A01818; font-weight:700; }
+  body.dark .okT { color:#9be3b8; } body.dark .midT { color:#ffd59a; } body.dark .badT { color:#ffb4b4; }
+  #weekBody textarea { width:100%; border:1px solid var(--line); border-radius:8px; padding:8px; background:var(--bg); color:var(--ink); font:12.5px/1.4 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  #weekBody label.tagLab { display:block; } #weekBody .row { margin-top:6px; display:flex; gap:6px; } #weekBody .row .btn { flex:0 1 auto; font-size:12px; padding:6px 12px; }
+  .rm { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:4px 0; border-top:1px solid var(--line); font-size:12.5px; }
+  .rule { display:flex; gap:8px; align-items:flex-start; padding:4px 0; border-top:1px solid var(--line); font-size:12.5px; } .rule span { flex:1; outline:none; border-bottom:1px dashed transparent; } .rule span:focus { border-bottom-color:var(--muted); }
+  .rule button { border:0; background:none; color:var(--muted); cursor:pointer; }
+  .fvl { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px; } .fvl img { width:100%; border-radius:6px; border:1px solid var(--line); }
+  .rvr { display:flex; gap:10px; padding:8px 0; border-top:1px solid var(--line); font-size:12.5px; } .rvr img { width:70px; flex:none; border-radius:4px; border:1px solid var(--line); align-self:flex-start; }
+  .rvn { margin-top:3px; font-style:italic; }
+  .cchip { position:absolute; left:4px; top:4px; z-index:4; font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:999px; color:#fff; pointer-events:none; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+  .cchip.ok { background:#1a7f4b; } .cchip.mid { background:#B26A00; } .cchip.bad { background:#C62828; }
+  .pins { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3; overflow:visible; }
+  .tile.flash { outline:3px solid #F32383; outline-offset:-3px; }
   .tile.over { outline:2px solid var(--accent); outline-offset:-2px; }
   .empty { grid-column:1/-1; padding:40px 16px; text-align:center; color:var(--muted); font-size:13px; border:1px dashed var(--line); border-radius:10px; margin-top:8px; }
   .drop { position:fixed; inset:0; background:rgba(243,35,131,.08); border:3px dashed var(--accent); display:none; align-items:center; justify-content:center; font-weight:600; color:var(--accent); z-index:9; }
@@ -84,7 +265,43 @@
   .hint b { color:var(--ink); }
   .opts { display:flex; gap:12px; align-items:center; justify-content:space-between; font-size:12px; color:var(--muted); padding:10px 4px 0; flex-wrap:wrap; }
   .opts label { display:flex; gap:6px; align-items:center; cursor:pointer; }
-  .safe .tile::after { content:""; position:absolute; inset:9% 7%; border:1px dashed rgba(243,35,131,.9); pointer-events:none; }
+  .safe .tile::after { content:""; position:absolute; inset:6% 8%; border:1.5px dashed rgba(243,35,131,.95); pointer-events:none; }
+  .safe.reels .tile::after { inset:4.5% 8%; }
+  .zones { position:absolute; inset:0; pointer-events:none; z-index:2; }
+  .zones .crop { position:absolute; border:2px solid #2F80ED; }
+  .zones.feed .crop { box-shadow:0 0 0 999px rgba(255,255,255,.35); }
+  body.dark .zones.feed .crop { box-shadow:0 0 0 999px rgba(0,0,0,.35); }
+  .zones .margin { position:absolute; border:1.5px dashed #F32383; }
+  .zones .ui { position:absolute; background:repeating-linear-gradient(45deg, rgba(40,40,40,.42) 0 6px, rgba(40,40,40,.25) 6px 12px); color:#fff; font-size:9px; font-weight:600; display:flex; align-items:center; justify-content:center; text-align:center; letter-spacing:.02em; text-shadow:0 1px 2px rgba(0,0,0,.6); }
+  .legend { display:none; max-width:390px; margin:10px auto 0; font-size:11.5px; line-height:1.5; color:var(--muted); }
+  .legend.on { display:block; }
+  .legend div { display:flex; gap:8px; align-items:flex-start; padding:2px 0; }
+  .legend i { flex:none; width:22px; height:12px; margin-top:3px; border-radius:2px; }
+  .lg-crop { border:2px solid #2F80ED; } .lg-margin { border:1.5px dashed #F32383; } .lg-ui { background:repeating-linear-gradient(45deg, rgba(40,40,40,.5) 0 4px, rgba(40,40,40,.25) 4px 8px); }
+  .store { margin:12px 4px 0; padding:10px 12px; border-radius:10px; background:var(--soft); font-size:12px; line-height:1.5; color:var(--muted); }
+  .store b { color:var(--ink); }
+  .store summary { cursor:pointer; color:var(--ink); font-weight:600; margin-top:4px; }
+  .store ul { margin:6px 0 0; padding-left:18px; }
+  .chk { max-width:390px; margin:18px auto 0; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:13px; width:100%; }
+  .chk h4 { margin:0 0 8px; font-size:13px; display:flex; justify-content:space-between; }
+  .chk h4 span { font-weight:600; color:var(--muted); }
+  .chk h4 span.done { color:#1a7f4b; }
+  body.dark .chk h4 span.done { color:#6fdc9f; }
+  .chk label { display:flex; gap:8px; align-items:flex-start; padding:4px 0; cursor:pointer; line-height:1.4; }
+  .chk input { margin-top:3px; accent-color:#F32383; }
+  .guide { margin:18px 4px 0; border:1px solid var(--line); border-radius:12px; padding:0 14px; font-size:13px; line-height:1.55; }
+  .guide > summary { cursor:pointer; padding:12px 0; font-weight:700; font-size:14px; }
+  .guide .intro { color:var(--muted); margin:0 0 10px; font-size:12.5px; }
+  .guide details { border-top:1px solid var(--line); padding:0; }
+  .guide details summary { cursor:pointer; padding:9px 0; font-weight:600; }
+  .guide details > div { padding:0 0 12px; color:var(--ink); }
+  .guide ul { margin:4px 0; padding-left:18px; }
+  .guide li { margin:3px 0; }
+  .guide .src { font-size:11.5px; color:var(--muted); border-top:1px solid var(--line); padding:10px 0 14px; }
+  .guide .src a { color:var(--muted); }
+  .tag { display:inline-block; font-size:10px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; border-radius:999px; padding:1px 7px; margin-left:6px; vertical-align:1px; }
+  .tag.ig { background:#E7F0FD; color:#1D4F91; } .tag.tip { background:#FDE7F1; color:#A1185A; } .tag.std { background:#EDEDED; color:#444; }
+  body.dark .tag.ig { background:#1d2c44; color:#a9c8f5; } body.dark .tag.tip { background:#3d1a2b; color:#f5a9cb; } body.dark .tag.std { background:#2a2a2a; color:#ccc; }
   input[type=file] { display:none; }
   .phoneWrap { display:flex; flex-direction:column; align-items:center; padding:26px 0 6px; }
   .phoneLabel { font-size:12px; color:var(--muted); padding-bottom:10px; text-align:center; }
@@ -100,8 +317,7 @@
   .pact svg { width:24px; height:24px; }
   .dots { display:flex; gap:4px; justify-content:center; flex:1; margin-right:62px; }
   .dots i { width:6px; height:6px; border-radius:50%; background:var(--muted); opacity:.45; }
-  .dots i:first-child { opacity:1; }
-  .dots i:first-child { background:#3b82f6; }
+  .dots i.on { opacity:1; background:#3b82f6; }
   .pcap { font-size:13px; line-height:1.4; padding:4px 12px 16px; white-space:pre-wrap; outline:none; min-height:40px; }
   .pcap b { font-weight:600; }
   .reelView { position:relative; aspect-ratio:9/16; background:#000; }
@@ -120,6 +336,18 @@
 <body>
 <div class="wrap">
   <div class="themeRow"><button class="themeBtn" id="themeBtn">☾ Dark mode</button></div>
+  <div class="stages" id="stagesEl">
+    <h3>What this feed preview is for</h3>
+    <p class="sub">A beautiful feed is not the goal. A recognisable brand with intentional content for the right audience is. Review every post in three stages before you publish.</p>
+    <div class="stage v"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="7.5" r="3"/><circle cx="16.5" cy="7.5" r="3"/><circle cx="7.5" cy="16.5" r="3"/><circle cx="16.5" cy="16.5" r="3"/></svg></div>
+      <div><b>1 · Visual review</b><div class="q">Does my content look professional, consistent and readable?</div><div class="how">Grid and phone preview, Show safe zones, Check my grid</div></div></div>
+    <div class="stArrow">↓</div>
+    <div class="stage c"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.4-6.8 8.4 8.4 0 0 1 3.4 6.8z"/><path d="M20.5 20.5l-2.2-4.6"/></svg></div>
+      <div><b>2 · Content review</b><div class="q">Is my message clear, engaging and relevant to my audience?</div><div class="how">AI feedback, checklist under the phone</div></div></div>
+    <div class="stArrow">↓</div>
+    <div class="stage m"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div>
+      <div><b>3 · Commercial review</b><div class="q">Am I creating content with intention and attracting the audience my business needs?</div><div class="how">AI feedback with your audience and offer from your Brand Blueprint</div></div></div>
+  </div>
   <div class="top">
     <div class="avatar" id="avatar" title="Add your profile picture">Add<br>photo</div>
     <div class="stats">
@@ -140,12 +368,60 @@
     <div class="tab on" data-v="grid">Posts</div>
     <div class="tab" data-v="reels">Reels</div>
   </div>
-  <div class="grid" id="grid"></div>
+  <div id="gridRow"><div class="notes" id="notesL"></div><div class="grid" id="grid"></div><div class="notes" id="notesR"></div><svg id="fbLines" aria-hidden="true"></svg></div>
   <div class="compare" id="compare"></div>
   <div class="opts" id="optsEl">
-    <label><input type="checkbox" id="safe"> Show safe zone for text</label>
+    <label><input type="checkbox" id="safe"> Show safe zones (grid and phone)</label>
+    <label><input type="checkbox" id="showTags"> Show pillars</label>
+    <label>View <select id="viewMode"><option value="normal">Normal</option><option value="squint">Squint test</option><option value="grey">Greyscale</option><option value="deut">Red–green colour blindness</option><option value="prot">Red-blindness</option><option value="trit">Blue–yellow colour blindness</option></select></label>
     <span id="saved"></span>
   </div>
+  <div class="vmNote" id="vmNote"></div>
+  <div class="fb" id="fbEl">
+    <div class="fbBtns"><button class="btn" id="autoBtn">✓ Check my grid</button><button class="btn" id="aiBtn">✨ AI feedback</button></div>
+    <div class="aiPanel" id="aiPanel" hidden>
+      <h4>Get feedback from your own AI <button class="x" id="aiClose" aria-label="Close">✕</button></h4>
+      <div>Works in free ChatGPT or Claude. Your AI's points appear as pink arrows on your grid.</div>
+      <div class="privacy">Your images stay on this device. When you share the snapshot with ChatGPT or Claude, it goes to that AI company and is handled under its privacy terms. The snapshot shows only your posts, not your name, photo or bio.</div>
+      <details class="prof" id="profBox"><summary>My creator profile <span id="profState"></span></summary>
+        <div class="fhint">Copy short answers from your Brand Blueprint. Your AI then judges your content against your own audience, offer and brand. Saved in this browser.</div>
+        <div id="profFields"></div></details>
+      <ol>
+        <li><b>Choose a review.</b>
+          <select id="aiMode">
+            <option value="quick">Quick check · the 3 most important improvements</option>
+            <option value="design" selected>Design review · readability, layout, colour, stopping power</option>
+            <option value="audience">Audience and offer review · first impression, ideal follower, what you seem to sell</option>
+            <option value="second">Second review · did my changes help?</option>
+            <option value="carousel">Carousel review · story flow and ending</option>
+          </select></li>
+        <li><b>Save a snapshot of your grid.</b>
+          <div class="row"><button class="btn" id="snapDl">Download snapshot</button><button class="btn" id="snapCp">Copy image</button></div>
+          <img id="snapImg" alt="Snapshot of your grid">
+          <div class="msg" id="snapMsg">If nothing downloads, right-click (or long-press) the small image to copy or save it, or use Open full screen.</div></li>
+        <li><b>Copy the prompt</b>, then open ChatGPT or Claude, add the snapshot and paste the prompt.
+          <div class="row"><button class="btn" id="promptCp">Copy prompt</button></div>
+          <textarea id="aiPrompt" readonly></textarea></li>
+        <li><b>Paste your AI's whole answer here</b> and press Show on my grid.
+          <textarea id="aiAnswer" placeholder="[Tile 1 | x=20 | y=30 | Recommended | Layout] …"></textarea>
+          <div class="row"><button class="btn primary" id="aiShow">Show on my grid</button></div>
+          <div class="msg" id="aiMsg"></div></li>
+      </ol>
+    </div>
+    <div class="fbList" id="fbList"></div>
+  </div>
+  <details class="mix" id="kitEl"><summary>My brand kit</summary><div id="kitBody"></div></details>
+  <details class="mix" id="weekEl"><summary>My weekly review</summary><div id="weekBody"></div></details>
+  <details class="mix" id="mixEl"><summary>My content mix</summary><div id="mixBody"></div></details>
+  <div class="store" id="storeEl"><b>Important: Your feed is saved in this browser.</b> This tool runs directly in your browser. Your images and brandings are stored on this device, not in Notion or on a server. Always keep your original designs in Canva or your own files.
+    <div class="row bk"><button class="btn" id="backupBtn">Download backup</button><button class="btn" id="restoreBtn">Restore backup</button><input type="file" id="restoreFile" accept="application/json,.json"></div>
+    <div class="msg" id="backupMsg">A backup file keeps your posts, brandings, captions, checklists, profile and feedback, so you can move to another browser or device.</div>
+    <details><summary>When could my saved feed disappear?</summary><ul>
+      <li>You clear your browser's <b>cookies and site data</b> (or "all site data"). Clearing only your browsing history usually keeps it.</li>
+      <li>You open the tool in <b>another browser, on another device</b> or in a <b>private window</b>.</li>
+      <li>You switch between the tool <b>inside Notion</b> and the <b>full-screen link</b>, or between the Notion app and Notion in your browser. Browsers keep a separate copy for each place, so each one shows its own feed.</li>
+      <li>In <b>Safari</b>, if you haven't opened the tool for 7 days of using Safari, Safari can delete its saved data.</li>
+    </ul></details></div>
   <div class="fmtInfo" id="fmtInfo"><b>Post, Carousel or Reel?</b> Hover over a tile (or tap it on your phone) and choose how you will publish it. The phone below then shows the post in the right shape, the way your followers will see it:
     <ul>
       <li><b>Post</b> and <b>Carousel</b> show in the feed up to 4:5. Design them at 1080&nbsp;×&nbsp;1350&nbsp;px.</li>
@@ -157,13 +433,104 @@
     <div class="phoneNav"><button class="navBtn" id="prevBtn" aria-label="Previous post">‹</button><div class="phone"><div class="notch"><span></span></div><div id="phoneBody"></div></div><button class="navBtn" id="nextBtn" aria-label="Next post">›</button></div>
     <div class="warn" id="warn">This image is not 9:16, so the sides are cut off on the Reels screen, just like on Instagram. Design Reels at 1080 × 1920 px, or set this tile to Post or Carousel if it is a feed post.</div>
     <div class="counter" id="counter"></div>
-    <div class="capEdit">Click the caption in the phone to write your own.</div>
+    <div class="legend" id="legend">
+      <div><i class="lg-crop"></i><span><b>Blue line:</b> what your profile grid shows. Instagram crops every post to 3:4 from the centre. This is the real crop.</span></div>
+      <div><i class="lg-margin"></i><span><b>Pink dashes:</b> the recommended 8% design margin. A design guideline, not an Instagram rule.</span></div>
+      <div><i class="lg-ui"></i><span><b>Grey stripes:</b> covered by Instagram's buttons, name and caption (Reels) or the slide counter (carousels).</span></div>
+    </div>
+    <div class="capEdit">Click the caption in the phone to write your own. <button class="linkBtn" id="reviewPost">🔍 Review this post</button></div>
+    <div class="slideBox" id="slideBox"></div>
+    <div class="tagBox" id="tagBox"></div>
+    <div class="chk" id="chk"></div>
   </div>
+  <details class="guide" id="guideEl">
+    <summary>How to design a professional Instagram grid</summary>
+    <p class="intro">Short guide for designing posts that look clean in the grid and in the feed. <span class="tag ig">Instagram</span> marks how Instagram actually shows your posts. <span class="tag std">Standard</span> marks an accessibility standard. <span class="tag tip">Design tip</span> marks recommended design practice, not a platform rule.</p>
+
+    <details><summary>1 · Safe margins <span class="tag tip">Design tip</span></summary><div>
+      <ul>
+        <li>Keep about <b>8% of the visible image width</b> free on each side. That's about 80–90 px on a 1080 px wide post.</li>
+        <li>On a 1080 × 1350 post the grid already hides about 34 px on each side. So keep text roughly <b>115 px from the left and right edge</b> of your canvas: 34 px crop plus 8% of the 1012 px that stays visible.</li>
+        <li>This is a design guideline that keeps text from feeling squeezed. Instagram doesn't set a margin.</li>
+      </ul></div></details>
+
+    <details><summary>2 · Safe zones: what Instagram shows and covers <span class="tag ig">Instagram</span></summary><div>
+      <ul>
+        <li><b>Profile grid:</b> every post appears as a 3:4 tile, cropped from the centre, whatever shape you upload. Instagram doesn't publish the tile size; 3:4 is what design tools measure. Instagram also lets you adjust a post's grid thumbnail.</li>
+        <li><b>Feed posts:</b> shown in their own shape, from landscape 1.91:1 up to portrait 4:5. <b>1080 × 1350 px (4:5)</b> is the safest size, including for scheduling tools. Instagram covers almost nothing of a feed image.</li>
+        <li><b>Carousel covers:</b> only the first slide shows in your grid, cropped to 3:4. In the feed, a small slide counter sits in the top right corner.</li>
+        <li><b>Reels:</b> full screen at <b>1080 × 1920 px (9:16)</b>. The top bar, the buttons on the right and your name, caption and audio at the bottom sit on top of the video. Meta's guidance for Reels ads: keep about <b>14% at the top, 35% at the bottom and 6% on each side</b> free of text. It's written for ads, but it's the best official guide for normal Reels too.</li>
+        <li><b>Reels in the grid:</b> only the centre 3:4 of the cover shows (1080 × 1440 px of the 1920 px height).</li>
+      </ul></div></details>
+
+    <details><summary>3 · Typography that reads on a phone <span class="tag tip">Design tip</span></summary><div>
+      <ul>
+        <li>A 1080 px post shows about 390 px wide on a phone (around 36%), and about 130 px wide as a grid tile (around 12%). Everything shrinks a lot.</li>
+        <li><b>Headlines:</b> about 80–110 px on a 1080 px canvas. <b>Supporting text:</b> at least 36–40 px. <b>Small labels:</b> not under 28 px, and only for extras.</li>
+        <li><b>Line spacing:</b> about 1.1–1.2 for headlines, 1.3–1.5 for longer text.</li>
+        <li><b>Font pairing:</b> two fonts at most, one for headlines and one for text.</li>
+        <li><b>Hierarchy:</b> one headline, one supporting line, one small label. The eye should know where to start.</li>
+      </ul></div></details>
+
+    <details><summary>4 · Text placement <span class="tag tip">Design tip</span></summary><div>
+      <ul>
+        <li>Put your headline in the middle area that survives every crop.</li>
+        <li>Never place key words on the outer edge, under the Reels top bar, behind the caption at the bottom, or under the buttons on the right.</li>
+        <li>Turn on <b>Show safe zones</b> above and check each post in the grid and in the phone.</li>
+      </ul></div></details>
+
+    <details><summary>5 · Colour and contrast <span class="tag std">Standard</span></summary><div>
+      <ul>
+        <li>The accessibility standard WCAG asks for a contrast of at least <b>4.5:1 for normal text</b> and <b>3:1 for large text</b>. Check your colour pairs with a free contrast checker.</li>
+        <li>Bright pinks, corals and oranges on light backgrounds often reach only about 3.5:1. They're fine for big headline words and too weak for small text.</li>
+        <li>Use your darkest brand colour for reading text and your accent colour for emphasis.</li>
+        <li>Choose two or three fixed colour combinations from your palette and repeat them, so your grid looks intentional.</li>
+      </ul></div></details>
+
+    <details><summary>6 · White space <span class="tag tip">Design tip</span></summary><div>
+      <ul>
+        <li>Empty space around a headline makes it look calm and confident, and easier to read.</li>
+        <li>If a post feels crowded, cut words before you make the font smaller.</li>
+      </ul></div></details>
+
+    <details><summary>7 · Visual balance <span class="tag tip">Design tip</span></summary><div>
+      <ul>
+        <li>Keep your fonts, colours and margins the same. Vary the content: text posts, photos, faces, carousels and Reels.</li>
+        <li>Look at your grid as a whole: are dark and light tiles, text and images spread out, or bunched in one corner?</li>
+      </ul></div></details>
+
+    <details><summary>8 · Content covers <span class="tag tip">Design tip</span></summary><div>
+      <ul>
+        <li>Your cover is your headline at thumbnail size. Aim for about 3–6 big words.</li>
+        <li>Say clearly what the post is about, and give a reason to tap: a question, a promise, a number or a surprising statement.</li>
+        <li>Test it: can you read it on a tile about 130 px wide? The grid above shows exactly that.</li>
+      </ul></div></details>
+
+    <details><summary>9 · Grid composition <span class="tag tip">Design tip</span></summary><div>
+      <ul>
+        <li>Design every post to work on its own. People often meet a post alone in the feed or in Reels before they ever see your profile.</li>
+        <li>Puzzle grids and strict row patterns break as soon as you post something new or out of order. A consistent style ages better than a rigid pattern.</li>
+      </ul></div></details>
+
+    <details><summary>10 · Mobile testing <span class="tag tip">Design tip</span></summary><div>
+      <ul>
+        <li>Before you publish, check the tile in the grid and the full post in the phone, in light and dark mode.</li>
+        <li>Then look at the exported image on your real phone at arm's length.</li>
+      </ul></div></details>
+
+    <div class="src"><b>Sources</b> (checked December 2026): Instagram sizes and the 3:4 grid: <a href="https://buffer.com/resources/instagram-image-size/" target="_blank" rel="noopener">Buffer</a>, <a href="https://www.iconosquare.com/en/blog/social-media-image-sizes" target="_blank" rel="noopener">Iconosquare</a>, <a href="https://www.kapwing.com/resources/instagrams-new-grid-layout-size-and-dimensions-2025/" target="_blank" rel="noopener">Kapwing</a>. Reels safe zones: <a href="https://developers.facebook.com/docs/marketing-api/creative/reels-ads" target="_blank" rel="noopener">Meta for Developers, Reels ads</a>. Contrast: <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">W3C WCAG 2.2</a>. Instagram changes its layout from time to time, so check your own profile now and then.</div>
+  </details>
+
   <div class="hint">
-    <b>Test up to three brandings:</b> make the same few posts in three different colour and font styles, add each set to Branding 1, 2 and 3, and use Compare all 3 to see which feed feels most like your brand.<br><br><b>How it works:</b> add your Reel covers, carousel covers and posts (newest first, like Instagram). Drag a tile to change the order.<br>
-    Your images stay on this device and are only saved in this browser. Nothing is uploaded.
+    <b>Test up to three brandings:</b> make the same few posts in three different colour and font styles, add each set to Branding 1, 2 and 3, and use Compare all 3 to see which feed feels most like your brand.<br><br><b>How it works:</b> add your Reel covers, carousel covers and posts (newest first, like Instagram). Drag a tile to change the order.
   </div>
 </div>
+<div class="focus" id="focus" hidden><div class="fcard" id="focusBody" role="dialog" aria-modal="true"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="f-prot"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+<filter id="f-deut"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+<filter id="f-trit"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+</defs></svg>
 <input type="file" id="file" accept="image/*" multiple>
 <input type="file" id="afile" accept="image/*">
 <div class="drop" id="drop">Drop images to add them to your feed</div>
@@ -211,16 +578,19 @@ let posts = [], view = 'grid', avatar = null, db = null;
 
 function openDB(){ return new Promise(res=>{ try{ const r=indexedDB.open('feedPreview',1); r.onupgradeneeded=()=>r.result.createObjectStore('s'); r.onsuccess=()=>res(r.result); r.onerror=()=>res(null);}catch(e){res(null);} }); }
 function idb(mode, fn){ return new Promise(res=>{ if(!db) return res(null); try{ const t=db.transaction('s',mode); const s=t.objectStore('s'); const q=fn(s); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>res(null);}catch(e){res(null);} }); }
+function currentState(){ return { theme:document.body.classList.contains('dark')?'dark':'light', brands, active, avatar, name:dname.textContent, bio:bio.innerText, followers:followers.textContent, following:following.textContent, profile }; }
+function applyState(d){ if(d.profile && !Array.isArray(d.profile.rules)) d.profile.rules=[]; setTheme(d.theme||'light'); brands = d.brands || [{name:'Branding 1',posts:d.posts||[]},{name:'Branding 2',posts:[]},{name:'Branding 3',posts:[]}]; active=Math.min(d.active||0,brands.length-1); posts=brands[active].posts; avatar=d.avatar||null; dname.textContent=d.name||''; bio.innerText=d.bio||''; followers.textContent=d.followers||''; following.textContent=d.following||''; if(d.profile) profile=Object.assign({about:'',audience:'',offer:'',pillars:'',voice:'',look:''}, d.profile); current=null; }
 async function save(){
   brands[active].posts=posts;
-  const data = { theme:document.body.classList.contains('dark')?'dark':'light', brands, active, avatar, name:dname.textContent, bio:bio.innerText, followers:followers.textContent, following:following.textContent };
+  if(autoOn) setTimeout(runAuto,0);
+  const data = currentState();
   await idb('readwrite', s=>s.put(data,'state'));
   const el=document.getElementById('saved'); el.textContent = db ? 'Saved in this browser' : 'Not saved (private browsing)';
 }
 async function load(){
   db = await openDB();
   const d = await idb('readonly', s=>s.get('state'));
-  if(d){ setTheme(d.theme||'light'); brands = d.brands || [{name:'Branding 1',posts:d.posts||[]},{name:'Branding 2',posts:[]},{name:'Branding 3',posts:[]}]; active=d.active||0; posts=brands[active].posts; avatar=d.avatar||null; dname.textContent=d.name||''; bio.innerText=d.bio||''; followers.textContent=d.followers||''; following.textContent=d.following||''; }
+  if(d){ applyState(d); }
   else { const SAMPLES = await makeSamples(); brands = SAMPLES.map((b,bi)=>({name:b.name, posts:b.posts.map((s,i)=>({id:'s'+bi+i, src:s.src, w:3, h:4, fmt:s.fmt, sample:true, cap:'Example caption. Replace these examples with your own posts.'}))})); posts=brands[0].posts; }
   render();
 }
@@ -253,24 +623,27 @@ function render(){
   renderBrands();
   document.querySelector('.wrap').classList.toggle('wide',comparing);
   document.getElementById('compare').classList.toggle('on',comparing);
-  ['grid','phoneWrapEl','tabsEl','actionsEl','optsEl','fmtInfo'].forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display=comparing?'none':''; });
+  ['grid','phoneWrapEl','tabsEl','actionsEl','optsEl','fmtInfo','storeEl','guideEl','fbEl','mixEl','kitEl','weekEl'].forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display=comparing?'none':''; });
   if(comparing){ renderCompare(); return; }
   const g=document.getElementById('grid'); g.className='grid'+(view==='reels'?' reels':'')+(safe.checked?' safe':'');
+  document.getElementById('legend').classList.toggle('on', safe.checked);
   const list = view==='reels' ? posts.filter(p=>p.fmt==='reel') : posts;
   document.getElementById('count').textContent = posts.filter(p=>!p.sample).length || posts.length;
   avatarEl.style.backgroundImage = avatar ? `url(${avatar})` : ''; avatarEl.innerHTML = avatar ? '' : 'Add<br>photo';
   renderPhone();
   g.innerHTML='';
-  if(!list.length){ g.innerHTML = '<div class="empty">'+(view==='reels'?'No Reels yet. Set a tile to Reel in the Posts tab.':'Add your first posts to see your grid.')+'</div>'; return; }
+  if(!list.length){ g.innerHTML = '<div class="empty">'+(view==='reels'?'No Reels yet. Set a tile to Reel in the Posts tab.':'Add your first posts to see your grid.')+'</div>'; document.getElementById('fbList').innerHTML=''; return; }
   for(const p of list){
     const t=document.createElement('div'); t.className='tile'; t.dataset.id=p.id;
     t.innerHTML = `<img src="${p.src}" alt="">${ICONS[p.fmt]||''}<div class="menu">
       <button data-f="static" class="${p.fmt==='static'?'on':''}">Post</button>
       <button data-f="carousel" class="${p.fmt==='carousel'?'on':''}">Carousel</button>
       <button data-f="reel" class="${p.fmt==='reel'?'on':''}">Reel</button>
-      <button data-f="del">✕</button></div>`;
+      <button data-f="del">✕</button></div>${tileTag(p)}`;
     g.appendChild(t);
   }
+  drawFeedback(list);
+  renderMix();
 }
 // format buttons
 grid.addEventListener('click', e=>{
@@ -345,26 +718,59 @@ function renderPhone(){
   const idx=p?list.indexOf(p):-1;
   document.getElementById('counter').textContent = p ? (idx+1)+' / '+list.length : '';
   document.getElementById('prevBtn').disabled = idx<=0; document.getElementById('nextBtn').disabled = idx<0 || idx>=list.length-1;
-  if(!p){ document.getElementById('warn').style.display='none'; body.innerHTML='<div class="pcap" style="padding:60px 16px;text-align:center;color:#9ca3af">Add posts to preview them here.</div>'; return; }
+  if(!p){ document.getElementById('warn').style.display='none'; body.innerHTML='<div class="pcap" style="padding:60px 16px;text-align:center;color:#9ca3af">Add posts to preview them here.</div>'; renderChecklist(null); return; }
   current=p.id;
   const wr=(p.w&&p.h)?p.w/p.h:0.75; document.getElementById('warn').style.display = (p.fmt==='reel' && wr>0.6) ? 'block' : 'none';
   const name=esc(dname.textContent.trim()||'yourname');
   const av=avatar?`style="background-image:url(${avatar})"`:'';
   if(p.fmt==='reel'){
     body.innerHTML=`<div class="reelView"><img src="${p.src}" alt="">
+      ${zonesReel(p)}
       <div class="reelSide" style="color:#fff">${IC.heart}${IC.com}${IC.send}${IC.save}</div>
       <div class="reelBottom"><div class="u"><span class="pav" ${av}></span>${name}</div>
       <div class="pcap" contenteditable="true" spellcheck="false" style="padding:0;min-height:0;color:#fff" id="cap">${esc(p.cap)}</div></div></div>`;
   } else {
     let r=(p.h&&p.w)? p.w/p.h : 0.75; r=Math.max(0.75, Math.min(1.91, r));
-    const dots = p.fmt==='carousel' ? '<div class="dots"><i></i><i></i><i></i><i></i><i></i></div>' : '<div style="flex:1"></div>';
+    const dots = phoneDots(p);
     body.innerHTML=`<div class="ph"><span class="pav" ${av}></span><span class="pn">${name}</span><span style="font-weight:700">···</span></div>
-      <div class="media" style="aspect-ratio:${r}"><img src="${p.src}" alt=""></div>
+      <div class="media" style="aspect-ratio:${r}">${phoneMedia(p,r)}</div>
       <div class="pact">${IC.heart}${IC.com}${IC.send}${dots}${IC.save}</div>
       <div class="pcap"><b>${name}</b> <span contenteditable="true" spellcheck="false" id="cap" style="outline:none">${esc(p.cap)}</span></div>`;
   }
   const cap=document.getElementById('cap');
   cap.addEventListener('input',()=>{ p.cap=cap.innerText; clearTimeout(cap._t); cap._t=setTimeout(save,400); });
+  renderChecklist(p);
+}
+const CHECKS=['My headline is readable at thumbnail size.','My text has enough breathing room.','My colours and fonts match my brand.','Important information stays visible in the grid and in the full post.','My post communicates one clear message.','My design works on its own and as part of my grid.'];
+function renderChecklist(p){
+  renderTags(p); renderSlides(p);
+  const el=document.getElementById('chk'); if(!el) return;
+  if(!p){ el.style.display='none'; return; } el.style.display='';
+  if(!Array.isArray(p.chk)) p.chk=CHECKS.map(()=>false);
+  const n=p.chk.filter(Boolean).length;
+  el.innerHTML='<h4>Before I publish this post <span class="'+(n===CHECKS.length?'done':'')+'">'+(n===CHECKS.length?'✓ Ready':n+' / '+CHECKS.length)+'</span></h4>'+CHECKS.map((c,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(p.chk[i]?' checked':'')+'> <span>'+c+'</span></label>').join('');
+  el.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{ p.chk[+inp.dataset.i]=inp.checked; renderChecklist(p); save(); });
+}
+function pct(v){ return (Math.round(v*100)/100)+'%'; }
+function marginBox(l,t,w,h,r){ // 8% of visible width, same distance vertically; r = width/height of the box's container
+  const m=0.08*w; const mv=m*r; return '<div class="margin" style="left:'+pct(l+m)+';top:'+pct(t+mv)+';width:'+pct(w-2*m)+';height:'+pct(h-2*mv)+'"></div>';
+}
+function zonesFeed(p,r){
+  if(!safe.checked) return '';
+  let cw=100, ch=100; if(r>0.75){ cw=0.75/r*100; } else if(r<0.75){ ch=r/0.75*100; }
+  const cl=(100-cw)/2, ct=(100-ch)/2;
+  let h='<div class="zones feed"><div class="crop" style="left:'+pct(cl)+';top:'+pct(ct)+';width:'+pct(cw)+';height:'+pct(ch)+'"></div>'+marginBox(cl,ct,cw,ch,r);
+  if(p.fmt==='carousel') h+='<div class="ui" style="right:2%;top:2%;width:13%;height:6%;border-radius:999px">1/5</div>';
+  return h+'</div>';
+}
+function zonesReel(p){
+  if(!safe.checked) return '';
+  const r=9/16, ch=r/0.75*100, ct=(100-ch)/2;
+  return '<div class="zones" style="z-index:3"><div class="crop" style="left:0;top:'+pct(ct)+';width:100%;height:'+pct(ch)+'"></div>'+marginBox(0,ct,100,ch,r)
+   +'<div class="ui" style="left:0;right:0;top:0;height:14%">Top bar</div>'
+   +'<div class="ui" style="left:0;right:0;bottom:0;height:35%">Name, caption, audio and buttons</div>'
+   +'<div class="ui" style="left:0;top:14%;bottom:35%;width:6%"></div>'
+   +'<div class="ui" style="right:0;top:14%;bottom:35%;width:6%"></div></div>';
 }
 document.getElementById('bname').addEventListener('input',e=>{ brands[active].name=e.target.textContent.trim(); renderBrandsOnly(); clearTimeout(e.target._t); e.target._t=setTimeout(save,400); });
 function renderBrandsOnly(){ const chips=document.querySelectorAll('#brands .bchip:not(.cmp)'); chips.forEach((c,i)=>c.textContent=(i+1)+' · '+(brands[i].name||('Branding '+(i+1)))); }
@@ -381,12 +787,700 @@ function markSel(){ document.querySelectorAll('.tile.sel').forEach(x=>x.classLis
 document.getElementById('prevBtn').onclick=()=>step(-1);
 document.getElementById('nextBtn').onclick=()=>step(1);
 let sw=null; const pbody=document.getElementById('phoneBody');
-pbody.addEventListener('pointerdown',e=>{ if(e.target.closest('#cap')) return; e.preventDefault(); sw={x:e.clientX,y:e.clientY}; try{ pbody.setPointerCapture(e.pointerId); }catch(_){} });
+pbody.addEventListener('pointerdown',e=>{ if(e.target.closest('#cap')||e.target.closest('[data-sn]')) return; e.preventDefault(); sw={x:e.clientX,y:e.clientY,media:!!e.target.closest('.media')}; try{ pbody.setPointerCapture(e.pointerId); }catch(_){} });
 pbody.addEventListener('dragstart',e=>e.preventDefault());
-pbody.addEventListener('pointerup',e=>{ if(!sw) return; const dx=e.clientX-sw.x, dy=e.clientY-sw.y; sw=null; if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) step(dx<0?1:-1); });
+pbody.addEventListener('pointerup',e=>{ if(!sw) return; const dx=e.clientX-sw.x, dy=e.clientY-sw.y; const sw2=sw.media; sw=null; if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ const d=dx<0?1:-1; if(sw2){ const p=postById(current); if(isMulti(p)){ const k=slideIdx+d; if(k>=0 && k<allSlides(p).length){ slideIdx=k; renderPhone(); return; } } } step(d); } });
 pbody.addEventListener('pointercancel',()=>sw=null);
 addEventListener('keydown',e=>{ if(e.target.isContentEditable) return; if(e.key==='ArrowRight') step(1); if(e.key==='ArrowLeft') step(-1); });
 dname.addEventListener('input',()=>{ clearTimeout(dname._p); dname._p=setTimeout(renderPhone,300); });
+
+// ---------- Feedback: automatic checks + AI arrows ----------
+let autoOn=false; const autoCache={};
+function relLum(q){ const f=v=>{ v/=255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }; return 0.2126*f(q[0])+0.7152*f(q[1])+0.0722*f(q[2]); }
+function loadImg(src){ return new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=src; }); }
+async function analyze(p){
+  const key=p.src.length+':'+p.fmt; if(autoCache[p.id] && autoCache[p.id].key===key) return autoCache[p.id];
+  const res={key, items:[], lum:null}; const im=await loadImg(p.src);
+  if(!im){ autoCache[p.id]=res; return res; }
+  const W=240, H=Math.max(8,Math.round(240*im.height/im.width));
+  const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.drawImage(im,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data; const px=(i,j)=>{ const k=(j*W+i)*4; return [d[k],d[k+1],d[k+2]]; };
+  const r=W/H; let cx=0,cy=0,cw=W,ch=H; if(p.fmt!=='slide'){ if(r>SPECS.gridRatio){ cw=SPECS.gridRatio*H; cx=(W-cw)/2; } else if(r<SPECS.gridRatio){ ch=W/SPECS.gridRatio; cy=(H-ch)/2; } }
+  let ls=0,ls2=0,ln=0,mr=0,mg=0,mb=0; for(let j=Math.floor(cy); j<cy+ch && j<H; j+=2) for(let i=Math.floor(cx); i<cx+cw && i<W; i+=2){ const q=px(i,j); const l=relLum(q); ls+=l; ls2+=l*l; mr+=q[0]; mg+=q[1]; mb+=q[2]; ln++; }
+  res.lum=ln?ls/ln:null; res.std=ln?Math.sqrt(Math.max(0,ls2/ln-(ls/ln)**2)):null; res.col=ln?[mr/ln,mg/ln,mb/ln]:null;
+  const border=[]; for(let i=0;i<W;i++) border.push(px(i,0),px(i,1),px(i,H-1),px(i,H-2)); for(let j=0;j<H;j++) border.push(px(0,j),px(1,j),px(W-1,j),px(W-2,j));
+  const med=[0,1,2].map(k=>{ const v=border.map(b=>b[k]).sort((a,b)=>a-b); return v[v.length>>1]; });
+  const dist=q=>Math.abs(q[0]-med[0])+Math.abs(q[1]-med[1])+Math.abs(q[2]-med[2]);
+  const uniform = border.filter(b=>dist(b)<36).length/border.length > 0.8;
+  if(!uniform){ autoCache[p.id]=res; return res; }   // photos: edge checks need a plain background
+  const band=(x0,y0,x1,y1)=>{ let n=0,sx=0,sy=0,area=0; for(let j=Math.max(0,Math.floor(y0)); j<Math.min(H,Math.ceil(y1)); j++) for(let i=Math.max(0,Math.floor(x0)); i<Math.min(W,Math.ceil(x1)); i++){ area++; if(dist(px(i,j))>60){ n++; sx+=i; sy+=j; } } return {n, area, x:n?sx/n:0, y:n?sy/n:0}; };
+  const hit=b=>b.n>=3 && b.n/Math.max(1,b.area)>0.004;
+  const tx=i=>Math.max(4,Math.min(96,(i-cx)/cw*100)), ty=j=>Math.max(4,Math.min(96,(j-cy)/ch*100));
+  const add=(b,t)=>res.items.push({x:tx(b.x), y:ty(b.y), t});
+  // contrast: each colour against the colour right around it (handles text on cards and highlight boxes)
+  { const CW=Math.min(900,im.width), CH=Math.round(CW*im.height/im.width); const c2=document.createElement('canvas'); c2.width=CW; c2.height=CH; const x2=c2.getContext('2d'); x2.drawImage(im,0,0,CW,CH);
+    const D=x2.getImageData(0,0,CW,CH).data; const P=(i,j)=>{ const k=(j*CW+i)*4; return [D[k],D[k+1],D[k+2]]; }; const dd=(p,q)=>Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])+Math.abs(p[2]-q[2]);
+    const k=CW/W, X0=Math.ceil(cx*k)+8, X1=Math.floor((cx+cw)*k)-8, Y0=Math.ceil(cy*k)+8, Y1=Math.floor((cy+ch)*k)-8, R=Math.round(9*CW/900);
+    const R2=Math.round(R*0.7); const ring=[[R,0],[-R,0],[0,R],[0,-R],[R2,R2],[-R2,R2],[R2,-R2],[-R2,-R2]]; const groups={}; let ns=0;
+    for(let j=Y0;j<Y1;j+=2) for(let i=X0;i<X1;i+=2){ const q=P(i,j);
+      if(dd(q,P(i+1,j))>30||dd(q,P(i-1,j))>30||dd(q,P(i,j+1))>30||dd(q,P(i,j-1))>30) continue; // edge pixel, colour is blended
+      const outs=[], flag=[]; for(const [u,v] of ring){ const o=P(i+u,j+v); const df=dd(q,o)>60; flag.push(df); if(df) outs.push(o); }
+      if(!((flag[0]&&flag[1])||(flag[2]&&flag[3])||(flag[4]&&flag[7])||(flag[5]&&flag[6]))) continue; // not a thin stroke: inside or at the edge of a big shape
+      const bgc=[0,1,2].map(c=>{ const v=outs.map(o=>o[c]).sort((m,n)=>m-n); return v[v.length>>1]; });
+      let mine=0, theirs=0; for(let v=-4; v<=4; v+=2) for(let u=-4; u<=4; u+=2){ const o=P(i+u,j+v); if(dd(o,q)<40) mine++; else if(dd(o,bgc)<40) theirs++; }
+      if(mine>theirs*1.6) continue; // this colour fills most of its surroundings, so it is the background between letters, not the text
+      const L1=relLum(q), L2=relLum(bgc); const cr=(Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05);
+      const key=(q[0]>>5)+','+(q[1]>>5)+','+(q[2]>>5); const g=groups[key]||(groups[key]={crs:[],x:0,y:0,c:[0,0,0],b:[0,0,0]}); g.crs.push(cr); g.x+=i; g.y+=j; for(let c=0;c<3;c++){ g.c[c]+=q[c]; g.b[c]+=bgc[c]; } ns++; }
+    let worst=null;
+    const big=Object.values(groups).filter(g=>g.crs.length>=Math.max(6,ns*0.06)); big.forEach(g=>{ const n=g.crs.length; g.c=g.c.map(v=>v/n); g.b=g.b.map(v=>v/n); });
+    // skip colours that are only a blend between another text colour and its background (anti-aliased edges of small text)
+    const between=(g,h)=>{ const a=h.c, c=h.b; let num=0,den=0; for(let k=0;k<3;k++){ num+=(g.c[k]-c[k])*(a[k]-c[k]); den+=(a[k]-c[k])**2; } const t=den?num/den:0; if(t<0.1||t>0.95) return false; let e=0; for(let k=0;k<3;k++) e+=Math.abs(c[k]+t*(a[k]-c[k])-g.c[k]); return e<40; };
+    big.filter(g=>!big.some(h=>h!==g && between(g,h))).forEach(g=>{ g.crs.sort((m,n)=>m-n); const cr=g.crs[g.crs.length>>1]; if(!worst||cr<worst.cr) worst={cr, x:g.x/g.crs.length/k, y:g.y/g.crs.length/k}; });
+    res.cols=big.filter(g=>!big.some(h=>h!==g && between(g,h))).sort((m,n)=>n.crs.length-m.crs.length).slice(0,4).map(g=>({rgb:g.c, x:tx(g.x/g.crs.length/k), y:ty(g.y/g.crs.length/k)})); res.cols.push({rgb:med, x:50, y:8, bg:true});
+    if(worst){ res.contrast=Math.round(worst.cr*10)/10; if(worst.cr<3) add(worst,'Contrast only '+res.contrast+':1 here. Too low to read, even for big headlines. Use a darker or stronger colour.'); }
+  }
+  // biggest text height at grid-tile size (a tile is about 130 px wide on a phone)
+  let best={h:0,y:0}, run=0, start=0;
+  for(let j=Math.floor(cy); j<=Math.min(H,cy+ch); j++){ let n=0; if(j<Math.min(H,cy+ch)) for(let i=Math.floor(cx+cw*0.04); i<cx+cw*0.96; i++) if(dist(px(i,j))>60) n++;
+    if(n>=2){ if(!run) start=j; run++; } else if(run){ if(run>best.h) best={h:run,y:start+run/2}; run=0; } }
+  if(best.h){ res.thumbPx=Math.round(best.h*130/cw*10)/10;
+    if(res.thumbPx<7) add({x:cx+cw/2,y:best.y},'Your biggest text is only about '+Math.round(res.thumbPx)+' px tall as a grid tile. Make the headline bigger (about 80–110 px on a 1080 px post) so it reads at thumbnail size.'); }
+  if(p.fmt==='reel' && r<0.62){
+    const top=band(0,0,W,H*SPECS.reelTop), bot=band(0,H*(1-SPECS.reelBottom),W,H);
+    if(hit(bot)) add(bot,"On the Reels screen, this sits under Instagram's name, caption and buttons. Move key text above the bottom 35%.");
+    if(hit(top)) add(top,"On the Reels screen, this sits under the top bar. Move key text below the top 14%.");
+  } else {
+    const m=0.06*cw;
+    if(p.fmt!=='slide' && cx>1){ const L=band(0,0,cx,H), R=band(W-cx,0,W,H); if(hit(L)) add({x:cx,y:L.y},'Part of your design is cut off in the grid on the left. Keep it inside the centre 3:4.'); if(hit(R)) add({x:cx+cw,y:R.y},'Part of your design is cut off in the grid on the right. Keep it inside the centre 3:4.'); }
+    if(cy>1){ const T=band(0,0,W,cy), B=band(0,H-cy,W,H); if(hit(T)) add({x:T.x,y:cy},'Part of your design is cut off at the top of the grid tile.'); if(hit(B)) add({x:B.x,y:cy+ch},'Part of your design is cut off at the bottom of the grid tile.'); }
+    const sides=[['left',band(cx,cy,cx+m,cy+ch)],['right',band(cx+cw-m,cy,cx+cw,cy+ch)],['top',band(cx,cy,cx+cw,cy+m)],['bottom',band(cx,cy+ch-m,cx+cw,cy+ch)]];
+    for(const [nm,b] of sides) if(hit(b)) add(b,'Very close to the '+nm+' edge. Give it more breathing room: about 8% of the width.');
+  }
+  res.items=res.items.slice(0,4); autoCache[p.id]=res; return res;
+}
+let autoRun=0;
+async function runAuto(){ const run=++autoRun; const out={}; for(const p of posts) out[p.id]=await analyze(p); if(run===autoRun && autoOn) render(); }
+function autoItems(list){
+  const by={}; const lums=list.map(p=>autoCache[p.id]&&autoCache[p.id].lum).filter(v=>v!=null);
+  const avg=lums.length?lums.reduce((a,b)=>a+b,0)/lums.length:0;
+  for(const p of list){ const a=autoCache[p.id]; if(!a) continue; const its=a.items.slice();
+    if(a.std!=null && a.std<0.06) its.push({x:88,y:9,dot:true,t:'Very little light–dark contrast in this tile, so it may fade into your grid. A darker headline or a bolder shape gives it more pull.'});
+    if(lums.length>=4 && a.lum!=null && Math.abs(a.lum-avg)>0.38) its.push({x:12,y:9,dot:true,t:'Much '+(a.lum<avg?'darker':'lighter')+' than the rest of your grid. Fine if that is on purpose; otherwise check that it fits your palette.'});
+    by[p.id]=its; }
+  // do the tiles stand apart from their neighbours?
+  const cols=list.map(p=>autoCache[p.id]&&autoCache[p.id].col); let pairs=0, same=0;
+  for(let i=0;i<list.length;i++){ for(const j of [i+1,i+3]){ if(j>=list.length || (j===i+1 && i%3===2) || !cols[i] || !cols[j]) continue; pairs++; const d=Math.abs(cols[i][0]-cols[j][0])+Math.abs(cols[i][1]-cols[j][1])+Math.abs(cols[i][2]-cols[j][2]); if(d<24) same++; } }
+  by._grid = (list.length>=6 && pairs && same/pairs>0.8) ? ['Most tiles have almost the same colour and brightness, so nothing pulls the eye. Mix in a darker background, a photo or a face now and then, within your palette.'] : [];
+  return by;
+}
+
+function wideMode(){ return window.innerWidth>=1000; }
+function dotSvg(items){ let s='<svg class="pins" viewBox="0 0 300 400" aria-hidden="true">'; const pl=[]; for(const it0 of items){ const it={...it0}; for(let k=0;k<6 && pl.some(q=>Math.hypot(q[0]-it.x*3,q[1]-it.y*4)<32);k++){ it.y=Math.min(95,it.y+9); } pl.push([it.x*3,it.y*4]); const col=it.src==='ai'?'#F32383':'#2F80ED'; s+='<circle cx="'+it.x*3+'" cy="'+it.y*4+'" r="15" fill="'+col+'" stroke="#fff" stroke-width="4"/><text x="'+it.x*3+'" y="'+(it.y*4+7)+'" text-anchor="middle" font-size="18" font-weight="700" font-family="Arial, sans-serif" fill="#fff">'+it.n+'</text>'; } return s+'</svg>'; }
+function placeNotes(notes){
+  const row=document.getElementById('gridRow'), L=document.getElementById('notesL'), R=document.getElementById('notesR');
+  let nl=0, nr=0; notes.forEach(nt=>{ nt.side = nt.col===0?'L':nt.col===2?'R':(nl<=nr?'L':'R'); if(nt.side==='L') nl++; else nr++; });
+  notes.forEach(nt=>{ const d=document.createElement('div'); d.className='note '+nt.src; d.innerHTML='<span class="n">'+nt.n+'</span><div><small>Tile '+nt.tile+(nt.src==='ai'?' · Your AI':' · Measured')+'</small>'+esc(nt.t)+'</div>'; d.onclick=()=>{ current=nt.pid; renderPhone(); markSel(); }; (nt.side==='L'?L:R).appendChild(d); nt.el=d; });
+  requestAnimationFrame(()=>layoutNotes(notes));
+}
+function layoutNotes(notes){
+  const row=document.getElementById('gridRow'); const rr=row.getBoundingClientRect(); const svg=document.getElementById('fbLines');
+  for(const side of ['L','R']){
+    const list=notes.filter(n=>n.side===side).map(n=>{ const t=grid.querySelector('.tile[data-id="'+CSS.escape(n.pid)+'"]'); if(!t) return null; const tr=t.getBoundingClientRect(); n.sx=tr.left-rr.left+tr.width*n.x/100; n.sy=tr.top-rr.top+tr.height*n.y/100; return n; }).filter(Boolean).sort((a,b)=>a.sy-b.sy);
+    let bottom=0; for(const n of list){ const h=n.el.offsetHeight; let top=Math.max(n.sy-h/2, bottom); n.el.style.top=top+'px'; bottom=top+h+8; }
+    const col=document.getElementById(side==='L'?'notesL':'notesR'); col.style.minHeight=bottom+'px';
+  }
+  let s='';
+  for(const n of notes){ if(n.sx==null) continue; const er=n.el.getBoundingClientRect(); const ex=n.side==='L'?er.right-rr.left:er.left-rr.left, ey=er.top-rr.top+Math.min(20,er.height/2);
+    const col=n.src==='ai'?'#F32383':'#2F80ED'; let vx=n.sx-ex, vy=n.sy-ey; const vl=Math.hypot(vx,vy)||1; vx/=vl; vy/=vl; const hx=n.sx-vx*11, hy=n.sy-vy*11, ax=hx-vx*9, ay=hy-vy*9, px=-vy, py=vx;
+    s+='<line x1="'+ex+'" y1="'+ey+'" x2="'+ax+'" y2="'+ay+'" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>';
+    s+='<line x1="'+ex+'" y1="'+ey+'" x2="'+ax+'" y2="'+ay+'" stroke="'+col+'" stroke-width="2"/>';
+    s+='<polygon points="'+hx+','+hy+' '+(ax+px*6)+','+(ay+py*6)+' '+(ax-px*6)+','+(ay-py*6)+'" fill="'+col+'" stroke="#fff" stroke-width="1.5"/>'; }
+  svg.innerHTML=s;
+}
+let rzT; addEventListener('resize',()=>{ clearTimeout(rzT); rzT=setTimeout(()=>{ if(brands) render(); },150); });
+function pinSvg(items){
+  let s='<svg class="pins" viewBox="0 0 300 400" aria-hidden="true">'; const placed=[];
+  for(const it of items){
+    const Sx=it.x*3, Sy=it.y*4; let dx=150-Sx, dy=200-Sy; let L=Math.hypot(dx,dy);
+    if(L<50){ dx=-0.7; dy=-0.7; L=1; } else { dx/=L; dy/=L; }
+    const off=Math.min(85, Math.max(55, L*0.6));
+    let Bx=Math.max(24,Math.min(276,Sx+dx*off)), By=Math.max(24,Math.min(376,Sy+dy*off));
+    if(it.dot){ Bx=Math.max(24,Sx); By=Math.max(24,Sy); }
+    for(let k=0;k<8 && placed.some(q=>Math.hypot(q[0]-Bx,q[1]-By)<48);k++){ By=By+52>376?By-52*(k+1):By+52; Bx=Math.max(24,Math.min(276,Bx)); By=Math.max(24,Math.min(376,By)); }
+    placed.push([Bx,By]);
+    let vx=Sx-Bx, vy=Sy-By; const vl=Math.hypot(vx,vy)||1; vx/=vl; vy/=vl;
+    const x1=Bx+vx*20, y1=By+vy*20, hx=Sx-vx*16, hy=Sy-vy*16, nx=-vy, ny=vx;
+    const col=it.src==='ai'?'#F32383':'#2F80ED';
+    const tri=Sx+','+Sy+' '+(hx+nx*10)+','+(hy+ny*10)+' '+(hx-nx*10)+','+(hy-ny*10);
+    if(vl>24 && !it.dot){ s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+hx+'" y2="'+hy+'" stroke="#fff" stroke-width="10" stroke-linecap="round"/><polygon points="'+tri+'" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>';
+      s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+hx+'" y2="'+hy+'" stroke="'+col+'" stroke-width="5" stroke-linecap="round"/><polygon points="'+tri+'" fill="'+col+'"/>'; }
+    s+='<circle cx="'+Bx+'" cy="'+By+'" r="21" fill="'+col+'" stroke="#fff" stroke-width="4"/><text x="'+Bx+'" y="'+(By+8)+'" text-anchor="middle" font-size="23" font-weight="700" font-family="Arial, sans-serif" fill="#fff">'+it.n+'</text>';
+  }
+  return s+'</svg>';
+}
+function drawFeedback(list){
+  const el=document.getElementById('fbList'); const b=brands[active]; const ai=(b.ai||[]); const aiGrid=(b.aiGrid||[]);
+  const autoBy=autoOn?autoItems(posts):{};
+  const rows=[]; let n=0; const tileNotes=[];
+  posts.forEach((p,ti)=>{
+    const its=[]; (autoBy[p.id]||[]).forEach(a=>its.push({...a,src:'auto'})); ai.filter(a=>a.pid===p.id).forEach(a=>its.push({x:a.x,y:a.y,t:a.t,src:'ai'}));
+    its.forEach(it=>{ it.n=++n; rows.push({n:it.n, src:it.src, t:it.t, pid:p.id, tile:ti+1}); });
+    const t=view==='grid'?grid.querySelector('.tile[data-id="'+CSS.escape(p.id)+'"]'):null;
+    its.forEach(it=>tileNotes.push({...it, pid:p.id, tile:ti+1, col:ti%3}));
+    if(t && its.length) t.insertAdjacentHTML('beforeend', wideMode() ? dotSvg(its) : pinSvg(its));
+    const a=autoOn&&autoCache[p.id]; if(t && a && a.contrast){ const c=a.contrast, cls=c>=4.5?'ok':c>=3?'mid':'bad'; t.insertAdjacentHTML('beforeend','<div class="cchip '+cls+'" title="Lowest contrast between a colour on this post and its background">'+(cls==='ok'?'✓ ':cls==='mid'?'':'✕ ')+c+':1'+(cls==='mid'?' · big text only':'')+'</div>'); }
+  });
+  (autoBy._grid||[]).forEach(t=>rows.push({n:'G', src:'auto', t}));
+  aiGrid.forEach(t=>rows.push({n:'G', src:'gr', t}));
+  const row=document.getElementById('gridRow'); const wide=wideMode() && view==='grid' && tileNotes.length>0;
+  row.classList.toggle('wide', wide); document.getElementById('notesL').innerHTML=''; document.getElementById('notesR').innerHTML=''; document.getElementById('fbLines').innerHTML='';
+  if(wide){ placeNotes(tileNotes); for(let i=rows.length-1;i>=0;i--) if(rows[i].pid) rows.splice(i,1); }
+  if(!rows.length && wide){ el.innerHTML='<div class="fbKey">'+(autoOn?'<span style="color:#2F80ED">●</span> Measured by the tool. The badge on each tile shows its lowest colour contrast (4.5:1 for all text, 3:1 for big headlines). ':'')+((b.ai||[]).length?'<span style="color:#F32383">●</span> Suggested by your AI. <button id="aiClear" style="border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer">Clear AI feedback</button>':'')+'</div>'; const cl=document.getElementById('aiClear'); if(cl) cl.onclick=()=>{ b.ai=[]; b.aiGrid=[]; render(); save(); }; return; }
+  if(!rows.length){ el.innerHTML = autoOn && !ai.length ? '<div class="fbKey">✓ No measurable problems found: nothing too close to the edges or cut off. The AI feedback can judge the rest.</div>' : ''; return; }
+  el.innerHTML='<div class="head">Feedback on my grid'+(ai.length||aiGrid.length?' <button id="aiClear">Clear AI feedback</button>':'')+'</div>'
+    +'<div class="fbKey">'+(autoOn?'<span style="color:#2F80ED">●</span> Measured by the tool. The badge on each tile shows its lowest colour contrast (4.5:1 for all text, 3:1 for big headlines). &nbsp; ':'')+(ai.length||aiGrid.length?'<span style="color:#F32383">●</span> Suggested by your AI':'')+(view!=='grid'?' · Arrows show in the Posts tab.':' · On a wider screen (Open full screen), these notes appear beside your grid with arrows.')+'</div>'
+    +rows.map(r=>'<div class="fbItem" data-pid="'+(r.pid||'')+'"><span class="n '+r.src+'">'+r.n+'</span><span>'+(r.tile?'<small>Tile '+r.tile+' · </small>':'<small>Whole grid · </small>')+esc(r.t)+'</span></div>').join('');
+  const cl=document.getElementById('aiClear'); if(cl) cl.onclick=()=>{ b.ai=[]; b.aiGrid=[]; render(); save(); };
+  el.querySelectorAll('.fbItem').forEach(it=>it.onclick=()=>{ const pid=it.dataset.pid; if(!pid) return; const t=grid.querySelector('.tile[data-id="'+CSS.escape(pid)+'"]'); if(!t) return; t.scrollIntoView({block:'center',behavior:'smooth'}); t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1200); current=pid; renderPhone(); });
+}
+document.getElementById('autoBtn').onclick=async()=>{ autoOn=!autoOn; const bt=document.getElementById('autoBtn'); bt.classList.toggle('on',autoOn); bt.textContent=autoOn?'✓ Checking my grid':'✓ Check my grid'; if(autoOn){ if(view!=='grid'){ document.querySelector('.tab[data-v="grid"]').click(); } await runAuto(); } render(); };
+// ---- AI panel ----
+let snapURL=null;
+function snapList(){ return posts.slice(0,12); }
+async function makeSnapshot(){
+  const list=snapList(); if(!list.length) return null;
+  const TW=360, TH=480, G=10, LH=46, cols=3, rows=Math.ceil(list.length/cols);
+  const cv=document.createElement('canvas'); cv.width=cols*TW+(cols+1)*G; cv.height=rows*(TH+LH)+(rows+1)*G; const x=cv.getContext('2d');
+  x.fillStyle='#ffffff'; x.fillRect(0,0,cv.width,cv.height);
+  for(let k=0;k<list.length;k++){
+    const im=await loadImg(list[k].src); const col=k%cols, row=Math.floor(k/cols); const X=G+col*(TW+G), Y=G+row*(TH+LH+G);
+    x.fillStyle='#111'; x.font='700 26px Arial, sans-serif'; x.textBaseline='middle'; x.fillText('Tile '+(k+1)+(list[k].fmt==='reel'?' · Reel':list[k].fmt==='carousel'?' · Carousel':''), X+4, Y+LH/2);
+    if(im){ const r=im.width/im.height; let sw=im.width, sh=im.height, sx=0, sy=0; if(r>0.75){ sw=im.height*0.75; sx=(im.width-sw)/2; } else { sh=im.width/0.75; sy=(im.height-sh)/2; } x.drawImage(im,sx,sy,sw,sh,X,Y+LH,TW,TH); }
+    x.strokeStyle='#ddd'; x.lineWidth=2; x.strokeRect(X,Y+LH,TW,TH);
+  }
+  return cv.toDataURL('image/png');
+}
+function buildPrompt(n){
+  return `You are an experienced Instagram designer. I'm sharing a snapshot of my Instagram profile grid: my newest ${n} posts, labelled Tile 1, Tile 2 and so on, newest first. Each tile shows exactly what my profile grid shows (a 3:4 crop from the centre). Tiles marked Reel are Reel covers.
+
+My brand (optional, fill in or delete): colours ___ · fonts ___ · what my account is about ___
+
+Review each tile and my grid as a whole:
+1. Is each headline readable at thumbnail size? On a phone a tile is only about 130 px wide.
+2. Does the text have enough breathing room, about 8% of the width free on each side?
+3. Is the contrast between text and background strong enough?
+4. Are colours and fonts consistent across the grid, and do they fit my brand?
+5. Is important information inside the visible area?
+6. Does each post communicate one clear message?
+7. Does the grid look balanced and recognisable, with enough variety?
+8. Stopping power: would each tile make someone stop scrolling? Think about clarity of the message, curiosity, emotion and visual contrast.
+
+Rules:
+- Only point out what you can actually see. If something already works, don't invent a problem.
+- Be specific and practical, for example "move the headline about 40 px in from the left" (on a 1080 px wide post).
+- For every tile, give one point that starts with "Stopping power: strong", "Stopping power: medium" or "Stopping power: weak", followed by why and one concrete improvement. Point it at the headline.
+- Then give up to 8 other points, most important first.
+
+Answer in exactly this format, one point per line, so my feed preview tool can draw arrows on my grid:
+[Tile 3 | x=20 | y=15] Your suggestion in one or two short sentences.
+x and y mark the spot you mean, in percent from the left and from the top of that tile (0 to 100).
+For a point about the whole grid, write:
+[Grid] Your suggestion.
+Write nothing before or after the list.`;
+}
+function parseAnswer(txt, map){
+  const items=[], gridItems=[]; let bad=0;
+  for(let line of txt.split(/\n+/)){
+    line=line.replace(/^[\s>*\-•\d.)]*/,'').replace(/\*\*/g,'').trim(); if(!line) continue;
+    let m=line.match(/^\[?\s*Tile\s*(\d+)\s*[|,;]\s*x\s*[=:]\s*(\d+(?:\.\d+)?)\s*%?\s*[|,;]\s*y\s*[=:]\s*(\d+(?:\.\d+)?)\s*%?\s*\]?\s*[:\-–—]?\s*(.+)$/i);
+    if(m){ const pid=map[+m[1]-1]; if(pid){ items.push({pid, x:Math.max(3,Math.min(97,+m[2])), y:Math.max(3,Math.min(97,+m[3])), t:m[4].trim()}); } else bad++; continue; }
+    m=line.match(/^\[\s*Grid\s*\]\s*[:\-–—]?\s*(.+)$/i); if(m){ gridItems.push(m[1].trim()); continue; }
+    if(/^\[/.test(line)) bad++;
+  }
+  return {items, gridItems, bad};
+}
+const aiPanel=document.getElementById('aiPanel');
+document.getElementById('aiBtn').onclick=async()=>{
+  if(!aiPanel.hidden){ aiPanel.hidden=true; return; }
+  aiPanel.hidden=false; if(view!=='grid') document.querySelector('.tab[data-v="grid"]').click();
+  const list=snapList(); brands[active].aiMap=list.map(p=>p.id);
+  snapURL=await makeSnapshot(); const img=document.getElementById('snapImg'); img.src=snapURL||''; img.style.display=snapURL?'':'none';
+  document.getElementById('aiPrompt').value=buildPrompt(list.length); save();
+};
+document.getElementById('aiClose').onclick=()=>aiPanel.hidden=true;
+function msg(id,t,ok){ const e=document.getElementById(id); e.textContent=t; e.classList.toggle('green',!!ok); }
+document.getElementById('snapDl').onclick=()=>{ if(!snapURL) return; const a=document.createElement('a'); a.href=snapURL; a.download='my-instagram-grid.png'; document.body.appendChild(a); a.click(); a.remove(); msg('snapMsg','Download started. If nothing appears, right-click (or long-press) the small image to save it, or use Open full screen.'); };
+document.getElementById('snapCp').onclick=async()=>{ try{ const blob=await (await fetch(snapURL)).blob(); await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]); msg('snapMsg','Image copied. Paste it into ChatGPT or Claude.',true); }catch(e){ msg('snapMsg','Your browser blocked copying here. Right-click (or long-press) the small image and choose Copy, or use Download.'); } };
+document.getElementById('promptCp').onclick=async()=>{ const ta=document.getElementById('aiPrompt'); let ok=false; try{ await navigator.clipboard.writeText(ta.value); ok=true; }catch(e){ try{ ta.select(); ok=document.execCommand('copy'); }catch(_){} } const b=document.getElementById('promptCp'); b.textContent= ok?'✓ Copied':'Select the text and copy it'; setTimeout(()=>b.textContent='Copy prompt',2000); };
+document.getElementById('aiShow').onclick=()=>{
+  const b=brands[active]; const map=b.aiMap&&b.aiMap.length?b.aiMap:posts.slice(0,12).map(p=>p.id);
+  const r=parseAnswer(document.getElementById('aiAnswer').value, map);
+  if(!r.items.length && !r.gridItems.length){ msg('aiMsg',"I couldn't find any points in the expected format. Check that you pasted your AI's whole answer, with lines that start like [Tile 2 | x=40 | y=20]."); return; }
+  b.ai=r.items; b.aiGrid=r.gridItems; render(); save();
+  msg('aiMsg','Added '+(r.items.length+r.gridItems.length)+' suggestions to your grid'+(r.bad?' ('+r.bad+(r.bad===1?' line':' lines')+' could not be read)':'')+'. Scroll up to see the pink arrows.',true);
+  grid.scrollIntoView({block:'start',behavior:'smooth'});
+};
+
+// ================= Feedback studio v2 =================
+// Instagram specs in one place: update here when Instagram changes its layout.
+const SPECS = {
+  gridRatio: 0.75,              // profile grid tiles are 3:4, cropped from the centre
+  designMargin: 0.08,           // recommended design margin (a guideline, not an Instagram rule)
+  reelTop: 0.14, reelBottom: 0.35, reelSide: 0.06,   // Meta's guidance for Reels (written for ads)
+  tilePx: 130                   // approximate width of a grid tile on a phone
+};
+const PRIOS = ['Essential','Recommended','Optional','Keep'];
+let profile = {about:'', audience:'', offer:'', pillars:'', voice:'', look:''};
+let showClosed = false, catFilter = '', moveId = null, focusId = null, focusTab = 'now';
+
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function brandAI(){ const b=brands[active]; if(!Array.isArray(b.ai)) b.ai=[]; if(!Array.isArray(b.aiGrid)) b.aiGrid=[];
+  b.aiGrid=b.aiGrid.map(g=>typeof g==='string'?{id:uid(),t:g,pr:'',cat:'',status:'open'}:g);
+  b.ai.forEach(a=>{ if(!a.id) a.id=uid(); if(!a.status) a.status='open'; });
+  if(!b.autoDismiss) b.autoDismiss={}; return b; }
+function postById(id){ return posts.find(p=>p.id===id); }
+
+// ---- safe-zone drawing now reads SPECS ----
+function marginBox(l,t,w,h,r){ const m=SPECS.designMargin*w; const mv=m*r; return '<div class="margin" style="left:'+pct(l+m)+';top:'+pct(t+mv)+';width:'+pct(w-2*m)+';height:'+pct(h-2*mv)+'"></div>'; }
+function zonesFeed(p,r){
+  if(!safe.checked) return '';
+  const g=SPECS.gridRatio; let cw=100, ch=100; if(r>g){ cw=g/r*100; } else if(r<g){ ch=r/g*100; }
+  const cl=(100-cw)/2, ct=(100-ch)/2;
+  let h='<div class="zones feed"><div class="crop" style="left:'+pct(cl)+';top:'+pct(ct)+';width:'+pct(cw)+';height:'+pct(ch)+'"></div>'+marginBox(cl,ct,cw,ch,r);
+  if(p.fmt==='carousel') h+='<div class="ui" style="right:2%;top:2%;width:13%;height:6%;border-radius:999px">1/5</div>';
+  return h+'</div>';
+}
+function zonesReel(p){
+  if(!safe.checked) return '';
+  const r=9/16, ch=r/SPECS.gridRatio*100, ct=(100-ch)/2, T=SPECS.reelTop*100, B=SPECS.reelBottom*100, S=SPECS.reelSide*100;
+  return '<div class="zones" style="z-index:3"><div class="crop" style="left:0;top:'+pct(ct)+';width:100%;height:'+pct(ch)+'"></div>'+marginBox(0,ct,100,ch,r)
+   +'<div class="ui" style="left:0;right:0;top:0;height:'+T+'%">Top bar</div>'
+   +'<div class="ui" style="left:0;right:0;bottom:0;height:'+B+'%">Name, caption, audio and buttons</div>'
+   +'<div class="ui" style="left:0;top:'+T+'%;bottom:'+B+'%;width:'+S+'%"></div>'
+   +'<div class="ui" style="right:0;top:'+T+'%;bottom:'+B+'%;width:'+S+'%"></div></div>';
+}
+
+// ---- collect all feedback items ----
+function collectItems(){
+  const b=brandAI(); const autoBy=autoOn?autoItems(posts):{}; const items=[];
+  posts.forEach((p,ti)=>{
+    (autoBy[p.id]||[]).forEach(a=>{ const key=p.id+'::'+a.t; const dis=(b.autoDismiss[p.id]||[]).includes(a.t);
+      items.push({kind:'auto', key, pid:p.id, tile:ti+1, col:ti%3, x:a.x, y:a.y, dot:a.dot, t:a.t, pr:'', cat:'Measured', status:dis?'dismissed':'open'}); });
+    b.ai.filter(a=>a.pid===p.id).forEach(a=>items.push({kind:'ai', id:a.id, pid:p.id, tile:ti+1, slide:a.slide==null?null:a.slide, col:ti%3, x:a.x, y:a.y, t:a.t, pr:a.pr||'', cat:a.cat||'', status:a.status, old:(p.ver||0)>(a.ver||0)}));
+  });
+  (autoBy._grid||[]).forEach(t=>{ const dis=(b.autoDismiss._grid||[]).includes(t); items.push({kind:'auto', key:'_grid::'+t, grid:true, t, pr:'', cat:'Measured', status:dis?'dismissed':'open'}); });
+  b.aiGrid.forEach(g=>items.push({kind:'ai', id:g.id, grid:true, t:g.t, pr:g.pr||'', cat:g.cat||'', status:g.status}));
+  return items;
+}
+function visible(it){ if(!showClosed && it.status!=='open') return false; if(catFilter && (it.kind==='auto'?'Measured':(it.cat||'Other'))!==catFilter) return false; return true; }
+function prBadge(it){ if(it.kind==='auto') return '<span class="pr meas">Measured</span>'; const p=(it.pr||'').toLowerCase();
+  if(p==='keep') return '<span class="pr keep">What works</span>'; if(!p) return it.cat?'<span class="pr opt">'+esc(it.cat)+'</span>':'';
+  return '<span class="pr '+(p==='essential'?'ess':p==='recommended'?'rec':'opt')+'">'+esc(it.pr)+'</span>'+(it.cat?'<span class="cat">'+esc(it.cat)+'</span>':''); }
+function itemText(it){ let t=esc(it.t); if(/^stopping power/i.test(it.t)) t+=' <span class="cat">creative assessment, not a prediction</span>'; if(it.old) t+=' <span class="cat">about an earlier version</span>'; return t; }
+function actions(it, inFocus){
+  const a=it.kind==='ai'?'data-ai="'+it.id+'"':'data-auto="'+encodeURIComponent(it.key)+'"'; let h='<span class="acts">';
+  if(it.status!=='open') return h+'<button data-act="reopen" '+a+'>Reopen</button></span>';
+  if(it.kind==='ai' && (it.pr||'').toLowerCase()!=='keep') h+='<button data-act="done" '+a+'>✓ Done</button>';
+  h+='<button data-act="dismiss" '+a+'>Dismiss</button>';
+  if(it.pid && !inFocus) h+='<button data-act="focus" data-pid="'+it.pid+'"'+(it.slide!=null&&it.slide>=0?' data-slide="'+it.slide+'"':'')+'>Focus</button>';
+  if(it.pid && inFocus && it.kind==='ai' && it.slide!==-1) h+='<button data-act="move" '+a+'>'+(moveId===it.id?'Click the post…':'Move arrow')+'</button>';
+  return h+'</span>';
+}
+function setStatus(el, st){
+  const b=brandAI();
+  if(el.dataset.ai){ const it=b.ai.find(x=>x.id===el.dataset.ai)||b.aiGrid.find(x=>x.id===el.dataset.ai); if(it) it.status=st; }
+  else if(el.dataset.auto){ const key=decodeURIComponent(el.dataset.auto); const i=key.indexOf('::'); const pid=key.slice(0,i), t=key.slice(i+2);
+    const arr=b.autoDismiss[pid]||(b.autoDismiss[pid]=[]); if(st==='open') b.autoDismiss[pid]=arr.filter(x=>x!==t); else if(!arr.includes(t)) arr.push(t); }
+  render(); if(focusId) renderFocus(); save();
+}
+function onAct(e){
+  const btn=e.target.closest('button[data-act]'); if(!btn) return; e.stopPropagation(); const act=btn.dataset.act;
+  if(act==='done') setStatus(btn,'done'); else if(act==='dismiss') setStatus(btn,'dismissed'); else if(act==='reopen') setStatus(btn,'open');
+  else if(act==='focus'){ openFocus(btn.dataset.pid); if(btn.dataset.slide){ focusSlide=+btn.dataset.slide; renderFocus(); } }
+  else if(act==='move'){ moveId = moveId===btn.dataset.ai ? null : btn.dataset.ai; renderFocus(); }
+}
+
+// ---- grid view: pins, notes and list ----
+function drawFeedback(list){
+  const el=document.getElementById('fbList'); const b=brandAI(); const all=collectItems(); const vis=all.filter(visible);
+  let n=0; vis.forEach(it=>it.n=++n);
+  const tileNotes=vis.filter(it=>it.pid && it.slide==null && view==='grid');
+  posts.forEach(p=>{ const t=view==='grid'?grid.querySelector('.tile[data-id="'+CSS.escape(p.id)+'"]'):null; if(!t) return;
+    const its=tileNotes.filter(it=>it.pid===p.id).map(it=>({...it, src:it.kind}));
+    if(its.length) t.insertAdjacentHTML('beforeend', wideMode() ? dotSvg(its) : pinSvg(its));
+    const a=autoOn&&autoCache[p.id]; if(a && a.contrast){ const c=a.contrast, cls=c>=4.5?'ok':c>=3?'mid':'bad'; t.insertAdjacentHTML('beforeend','<div class="cchip '+cls+'" title="Lowest contrast between a colour on this post and its background">'+(cls==='ok'?'✓ ':cls==='mid'?'':'✕ ')+c+':1'+(cls==='mid'?' · big text only':'')+'</div>'); } });
+  const row=document.getElementById('gridRow'); const wide=wideMode() && view==='grid' && tileNotes.length>0;
+  row.classList.toggle('wide', wide); document.getElementById('notesL').innerHTML=''; document.getElementById('notesR').innerHTML=''; document.getElementById('fbLines').innerHTML='';
+  if(wide) placeNotes(tileNotes);
+  if(!all.length){ el.innerHTML = autoOn ? '<div class="fbKey">✓ No measurable problems found: nothing too close to the edges, cut off or low in contrast. The AI feedback can judge the rest.</div>' : ''; return; }
+  // summary without a score
+  const autoOpen=all.filter(i=>i.kind==='auto'&&i.status==='open').length, aiAll=all.filter(i=>i.kind==='ai');
+  const aiOpen=aiAll.filter(i=>i.status==='open' && (i.pr||'').toLowerCase()!=='keep'), ess=aiOpen.filter(i=>(i.pr||'').toLowerCase()==='essential').length, keep=aiAll.filter(i=>(i.pr||'').toLowerCase()==='keep').length, done=aiAll.filter(i=>i.status==='done').length;
+  const cats=[...new Set(all.map(i=>i.kind==='auto'?'Measured':(i.cat||'Other')))];
+  let h='<div class="head">Feedback on my grid'+(aiAll.length?' <button id="aiClear">Clear AI feedback</button>':'')+'</div>';
+  h+='<div class="sumRow">'+(autoOn?'<span><b>Technical review</b> '+autoOpen+' open</span>':'')+(aiAll.length?'<span><b>Creative feedback</b> '+aiOpen.length+' open'+(ess?' ('+ess+' essential)':'')+(done?' · '+done+' done':'')+'</span>'+(keep?'<span><b>What works</b> '+keep+'</span>':''):'')+'</div>';
+  h+='<div class="fltRow"><label><input type="checkbox" id="showClosed"'+(showClosed?' checked':'')+'> Show done and dismissed</label>'+(cats.length>1?'<select id="catSel"><option value="">All categories</option>'+cats.map(c=>'<option'+(c===catFilter?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select>':'')+'</div>';
+  h+='<div class="fbKey">'+(autoOn?'<span style="color:#2F80ED">●</span> Measured by the tool. The badge on each tile shows its lowest colour contrast (4.5:1 for all text, 3:1 for big headlines). ':'')+(aiAll.length?'<span style="color:#F32383">●</span> Suggested by your AI. ':'')+(view!=='grid'?'Arrows show in the Posts tab.':wide?'':'On a wider screen (Open full screen), notes appear beside your grid.')+'</div>';
+  const listRows=vis.filter(it=>!(wide && it.pid && it.slide==null));
+  h+=listRows.map(it=>'<div class="fbItem'+(it.status!=='open'?' closed':'')+'" data-pid="'+(it.pid||'')+'"><span class="n '+(it.kind==='auto'?'auto':it.grid?'gr':'ai')+'">'+it.n+'</span><span class="body">'+(it.tile?'<small>Tile '+it.tile+(it.slide!=null?(it.slide<0?' · Whole carousel':' · Slide '+(it.slide+1)):'')+'</small> ':'<small>Whole grid</small> ')+prBadge(it)+'<br>'+itemText(it)+actions(it)+'</span></div>').join('');
+  el.innerHTML=h;
+  const cl=document.getElementById('aiClear'); if(cl) cl.onclick=()=>{ if(!confirm('Remove all AI feedback for this branding?')) return; b.ai=[]; b.aiGrid=[]; render(); save(); };
+  document.getElementById('showClosed').onchange=e=>{ showClosed=e.target.checked; render(); };
+  const cs=document.getElementById('catSel'); if(cs) cs.onchange=e=>{ catFilter=e.target.value; render(); };
+  el.querySelectorAll('.fbItem').forEach(it=>it.onclick=e=>{ if(e.target.closest('button')) return; const pid=it.dataset.pid; if(!pid) return; const t=grid.querySelector('.tile[data-id="'+CSS.escape(pid)+'"]'); if(!t) return; t.scrollIntoView({block:'center',behavior:'smooth'}); t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1200); current=pid; renderPhone(); });
+}
+function placeNotes(notes){
+  const L=document.getElementById('notesL'), R=document.getElementById('notesR');
+  let nl=0, nr=0; notes.forEach(nt=>{ nt.side = nt.col===0?'L':nt.col===2?'R':(nl<=nr?'L':'R'); if(nt.side==='L') nl++; else nr++; });
+  notes.forEach(nt=>{ nt.src=nt.kind; const d=document.createElement('div'); d.className='note '+nt.kind+(nt.status!=='open'?' closed':'');
+    d.innerHTML='<span class="n">'+nt.n+'</span><div><small>Tile '+nt.tile+'</small> '+prBadge(nt)+'<div>'+itemText(nt)+'</div>'+actions(nt)+'</div>';
+    d.onclick=e=>{ if(e.target.closest('button')) return; current=nt.pid; renderPhone(); markSel(); }; (nt.side==='L'?L:R).appendChild(d); nt.el=d; });
+  requestAnimationFrame(()=>layoutNotes(notes));
+}
+document.addEventListener('click', e=>{ if(e.target.closest('#fbList, #gridRow .notes, #focus')) onAct(e); }, true);
+
+// ---- focus view: one post, its notes, move arrows, replace and compare ----
+function openFocus(pid){ focusId=pid; focusTab='now'; focusSlide=null; moveId=null; document.getElementById('focus').hidden=false; document.body.style.overflow='hidden'; renderFocus(); }
+function closeFocus(){ focusId=null; moveId=null; document.getElementById('focus').hidden=true; document.body.style.overflow=''; }
+function slideImg(s){ return '<div class="fimg" style="background-image:url('+s.src+');aspect-ratio:'+((s.w&&s.h)?s.w/s.h:0.8)+'"></div>'; }
+function dotSvgR(items,s){ const ratio=(s.w&&s.h)?s.w/s.h:0.8; const H=300/ratio; let o='<svg class="pins" viewBox="0 0 300 '+H+'" aria-hidden="true">'; const pl=[]; for(const it0 of items){ const it={...it0}; let X=it.x*3, Y=it.y*H/100; for(let k=0;k<6 && pl.some(q=>Math.hypot(q[0]-X,q[1]-Y)<32);k++) Y=Math.min(H-15,Y+34); pl.push([X,Y]); const col=it.src==='ai'?'#F32383':'#2F80ED'; o+='<circle cx="'+X+'" cy="'+Y+'" r="15" fill="'+col+'" stroke="#fff" stroke-width="4"/><text x="'+X+'" y="'+(Y+7)+'" text-anchor="middle" font-size="18" font-weight="700" font-family="Arial, sans-serif" fill="#fff">'+it.n+'</text>'; } return o+'</svg>'; }
+function cropBox(src){ return '<div class="fimg" style="background-image:url('+src+')"></div>'; }
+function renderFocus(){
+  const box=document.getElementById('focusBody'); const p=postById(focusId); if(!p){ closeFocus(); return; }
+  const ti=posts.indexOf(p)+1; const multi=isMulti(p); if(!multi) focusSlide=null;
+  let items=collectItems().filter(it=>it.pid===p.id && (focusSlide==null ? it.slide==null : (it.slide===focusSlide || it.slide===-1)));
+  if(focusSlide!=null && autoOn){ const dis=brandAI().autoDismiss[p.id+'#'+focusSlide]||[]; slideChecks(p).filter(r=>r.slide===focusSlide).forEach(r=>items.push({kind:'auto', key:p.id+'#'+focusSlide+'::'+r.t, pid:p.id, x:r.x, y:r.y, t:r.t, pr:'', cat:'Measured', status:dis.includes(r.t)?'dismissed':'open'})); }
+  items=items.filter(it=>showClosed || it.status==='open'); let n=0; items.forEach(it=>it.n=++n);
+  const sl=allSlides(p);
+  const hasPrev=!!p.prev;
+  let h='<div class="fhead"><b>Tile '+ti+(p.fmt==='reel'?' · Reel':p.fmt==='carousel'?' · Carousel':'')+'</b>'
+    +(hasPrev?'<span class="ftabs"><button data-ft="now" class="'+(focusTab==='now'?'on':'')+'">Feedback</button><button data-ft="ba" class="'+(focusTab==='ba'?'on':'')+'">Before and after</button></span>':'')
+    +'<button class="fclose" id="focusClose" aria-label="Close">✕</button></div>'
+    +(multi && focusTab!=='ba'?'<div class="stabs"><button data-fs="" class="'+(focusSlide==null?'on':'')+'">Grid tile</button>'+sl.map((x,i)=>'<button data-fs="'+i+'" class="'+(focusSlide===i?'on':'')+'">Slide '+(i+1)+'</button>').join('')+'</div>':'');
+  if(focusTab==='ba' && hasPrev){
+    h+='<div class="fba"><div><div class="flab">Before</div>'+cropBox(p.prev)+'</div><div><div class="flab">After</div>'+cropBox(p.src)+'</div></div>'
+      +'<div class="fhint">Both show the 3:4 crop your profile grid uses. Ask your AI for a Second review to check whether the changes helped.</div>';
+  } else {
+    h+='<div class="fgrid"><div class="fleft"><div class="fwrap'+(moveId?' moving':'')+'" id="fwrap">'+(focusSlide==null ? cropBox(p.src)+dotSvg(items.map(it=>({...it, src:it.kind}))) : slideImg(sl[focusSlide])+dotSvgR(items.filter(it=>it.slide!==-1).map(it=>({...it, src:it.kind})), sl[focusSlide]))+'</div>'
+      +(moveId?'<div class="fhint">Click the spot on the post where this arrow should point.</div>':'<div class="fhint">'+(focusSlide==null?'This is the 3:4 crop your profile grid shows.':'This is the whole slide, as it shows in the feed.')+'</div>')
+      +(focusSlide==null?'<div class="frow"><button class="btn" id="replaceBtn">Replace with corrected design</button></div>':'<div class="fhint">Replace or reorder slides in the Carousel slides box under the phone.</div>')+'<input type="file" id="replaceFile" accept="image/*"></div>'
+      +'<div class="fright">'+(items.length?items.map(it=>'<div class="fbItem'+(it.status!=='open'?' closed':'')+'"><span class="n '+(it.kind==='auto'?'auto':'ai')+'">'+it.n+'</span><span class="body">'+prBadge(it)+'<br>'+itemText(it)+actions(it,true)+'</span></div>').join(''):'<div class="fhint">No open feedback for this post. Use Check my grid or AI feedback, or tick "Show done and dismissed" below the grid.</div>')+'</div></div>';
+  }
+  box.innerHTML=h;
+  document.getElementById('focusClose').onclick=closeFocus;
+  box.querySelectorAll('[data-ft]').forEach(bt=>bt.onclick=()=>{ focusTab=bt.dataset.ft; renderFocus(); });
+  box.querySelectorAll('[data-fs]').forEach(bt=>bt.onclick=()=>{ focusSlide=bt.dataset.fs===''?null:+bt.dataset.fs; moveId=null; renderFocus(); });
+  const wrap=document.getElementById('fwrap');
+  if(wrap) wrap.onclick=e=>{ if(!moveId) return; const r=wrap.getBoundingClientRect(); const it=brandAI().ai.find(a=>a.id===moveId); if(it){ it.x=Math.max(2,Math.min(98,(e.clientX-r.left)/r.width*100)); it.y=Math.max(2,Math.min(98,(e.clientY-r.top)/r.height*100)); } moveId=null; render(); renderFocus(); save(); };
+  const rb=document.getElementById('replaceBtn'), rf=document.getElementById('replaceFile');
+  if(rb){ rb.onclick=()=>rf.click(); rf.onchange=async()=>{ const f=rf.files[0]; if(!f) return; const r=await shrink(f); p.prev=p.src; p.src=r.src; p.w=r.w; p.h=r.h; p.ver=(p.ver||0)+1; p.sample=false; delete autoCache[p.id]; focusTab='ba'; render(); renderFocus(); save(); }; }
+}
+document.getElementById('focus').addEventListener('click',e=>{ if(e.target.id==='focus') closeFocus(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape' && focusId) closeFocus(); });
+document.getElementById('reviewPost').onclick=()=>{ if(current) openFocus(current); };
+
+// ---- creator profile ----
+const PF=[['about','What my account is about'],['audience','Who I want to attract and what they desire'],['offer','My offer (what I sell or will sell)'],['pillars','My content pillars'],['voice','My voice'],['look','My colours and fonts']];
+function renderProfile(){ const el=document.getElementById('profFields'); el.innerHTML=PF.map(([k,l])=>'<label>'+l+'<textarea data-pf="'+k+'" rows="2">'+esc(profile[k]||'')+'</textarea></label>').join('');
+  el.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{ profile[t.dataset.pf]=t.value; clearTimeout(t._t); t._t=setTimeout(()=>{ save(); refreshPrompt(); if(t.dataset.pf==='pillars') render(); },400); profCount(); });
+  profCount(); }
+function profCount(){ const filled=PF.filter(([k])=>(profile[k]||'').trim()).length; document.getElementById('profState').textContent=filled?filled+' of 6 filled in':'Not filled in yet'; }
+
+// ---- review modes and prompts ----
+function profileBlock(){ const f=PF.filter(([k])=>(profile[k]||'').trim()); if(!f.length) return 'MY CREATOR PROFILE: not filled in. Judge the posts on their own, and tell me which profile details would make your feedback more useful.';
+  return 'MY CREATOR PROFILE (use this to judge whether my content fits my brand, audience and offer):\n'+f.map(([k,l])=>'- '+l+': '+profile[k].trim().replace(/\s*\n\s*/g,' ')).join('\n'); }
+const FORMAT = `ANSWER FORMAT (my feed preview tool turns every line into an arrow on my grid):
+[Tile 3 | x=20 | y=15 | Recommended | Readability] Your point in one or two short sentences.
+- x and y: the spot you mean, in percent from the left and from the top of that tile (0 to 100).
+- Priority: Essential, Recommended or Optional. Use Keep for something that already works and should stay.
+- Category, one of: Readability, Layout, Colour, Brand, Message, Audience, Offer.
+For a point about the whole grid or profile, leave out the tile and position:
+[Grid | Recommended | Audience] Your point.
+Write one point per line. Write nothing before or after the list.`;
+const RULES = `RULES
+- Only point out what you can actually see. If something already works, say so with Keep instead of inventing a problem.
+- Be specific and practical, for example "move the headline about 40 px in from the left" (on a 1080 px wide post).
+- If you are unsure about a point, start it with "Unsure:".
+- Ratings are your creative assessment, not a prediction of reach or results. Never promise growth, sales or numbers.`;
+function intro(n){ return `You are an experienced Instagram designer and content strategist. I'm sharing a snapshot of my Instagram profile grid: my newest ${n} posts, labelled Tile 1, Tile 2 and so on, newest first. Each tile shows exactly what my profile grid shows (a 3:4 crop from the centre). Tiles marked Reel are Reel covers.`; }
+function buildPromptMode(mode, list){
+  const n=list.length, P=profileBlock();
+  if(mode==='quick') return `${intro(n)}\n\n${P}\n\nTASK: QUICK CHECK\nGive me the 3 most important improvements for my grid right now, most important first, plus 1 or 2 points marked Keep for what already works.\n\n${RULES}\n\n${FORMAT}`;
+  if(mode==='audience') return `${intro(n)}\n\n${P}\n\nTASK: AUDIENCE AND OFFER REVIEW\nLook at my grid like a stranger who has never heard of me, then like my ideal follower.\n1. First impression: in 3 seconds, what does this account seem to be about? Start that point with "First impression:".\n2. What does this account seem to sell or lead to? Start with "Seems to sell:". Compare it with my offer if I gave one.\n3. Ideal follower: which kind of person would follow this, and why? Compare it with the audience I want. Start with "Ideal follower:".\n4. For each tile: does it speak to my audience's desire and lead towards my offer? Point at the headline.\n5. Which posts attract people who will never buy, and how could they be reframed?\n\n${RULES}\n\n${FORMAT}`;
+  if(mode==='second'){ const b=brandAI(); const prev=b.ai.filter(a=>(a.pr||'').toLowerCase()!=='keep'); const lines=prev.map(a=>{ const p=postById(a.pid); const ti=list.indexOf(p)+1; return ti>0?'- Tile '+ti+(p&&p.ver>(a.ver||0)?' (updated since)':'')+': '+a.t:null; }).filter(Boolean);
+    return `${intro(n)}\n\n${P}\n\nTASK: SECOND REVIEW\nI worked on your earlier feedback. Here it is:\n${lines.join('\n')||'- (no earlier feedback saved)'}\n\nFor each earlier point, check the current snapshot: is it solved, partly solved or not solved? Start each point with "Solved:", "Partly solved:" or "Not solved:", and mark solved ones Keep. Then add up to 3 new points if you see something important.\n\n${RULES}\n\n${FORMAT}`; }
+  return `${intro(n)}\n\n${P}\n\nTASK: DESIGN REVIEW\nReview each tile and my grid as a whole:\n1. Is each headline readable at thumbnail size? On a phone a tile is only about ${SPECS.tilePx} px wide.\n2. Does the text have enough breathing room, about ${Math.round(SPECS.designMargin*100)}% of the width free on each side?\n3. Is the contrast between text and background strong enough?\n4. Are colours and fonts consistent across the grid, and do they fit my brand?\n5. Is important information inside the visible area?\n6. Does each post communicate one clear message? Is the headline clearly the most important element?\n7. Does the grid look balanced and recognisable, with enough variety?\n8. Stopping power: for every tile, give one point that starts with "Stopping power: strong", "Stopping power: medium" or "Stopping power: weak", followed by why and one concrete improvement. Point it at the headline.\nThen give up to 8 other points, most important first.\n\n${RULES}\n\n${FORMAT}`;
+}
+function curMode(){ const s=document.getElementById('aiMode'); return s?s.value:'design'; }
+function refreshPrompt(){ const ta=document.getElementById('aiPrompt'); if(!ta || aiPanel.hidden) return; ta.value=buildPromptMode(curMode(), snapList()); }
+function buildPrompt(n){ return buildPromptMode(curMode(), snapList()); }
+document.getElementById('aiMode').onchange=refreshPrompt;
+
+function parseAnswer(txt, map){
+  const items=[], gridItems=[]; let bad=0;
+  for(let line of txt.split(/\n+/)){
+    line=line.replace(/^[\s>*\-•\d.)]*/,'').replace(/\*\*/g,'').replace(/`/g,'').trim(); if(!line) continue;
+    const m=line.match(/^\[([^\]]+)\]\s*[:\-–—]?\s*(.+)$/); if(!m){ continue; }
+    const parts=m[1].split(/[|;]/).map(s=>s.trim()).filter(Boolean); const text=m[2].trim();
+    let tile=null, isGrid=false, x=null, y=null, pr='', cat='';
+    for(const pt of parts){ let q;
+      if((q=pt.match(/^tile\s*(\d+)$/i))) tile=+q[1]; else if(/^(grid|profile|whole grid)$/i.test(pt)) isGrid=true;
+      else if((q=pt.match(/^x\s*[=:]\s*([\d.]+)\s*%?$/i))) x=+q[1]; else if((q=pt.match(/^y\s*[=:]\s*([\d.]+)\s*%?$/i))) y=+q[1];
+      else if((q=PRIOS.find(P=>P.toLowerCase()===pt.toLowerCase()))) pr=q; else cat=pt.charAt(0).toUpperCase()+pt.slice(1); }
+    if(tile!=null){ const pid=map[tile-1]; const p=pid&&postById(pid); if(!p){ bad++; continue; }
+      items.push({id:uid(), pid, x:Math.max(3,Math.min(97,x==null?50:x)), y:Math.max(3,Math.min(97,y==null?50:y)), t:text, pr, cat, status:'open', ver:p.ver||0}); }
+    else if(isGrid) gridItems.push({id:uid(), t:text, pr, cat, status:'open'}); else bad++;
+  }
+  return {items, gridItems, bad};
+}
+document.getElementById('aiBtn').onclick=async()=>{
+  if(!aiPanel.hidden){ aiPanel.hidden=true; return; }
+  aiPanel.hidden=false; if(view!=='grid') document.querySelector('.tab[data-v="grid"]').click();
+  const list=snapList(); brands[active].aiMap=list.map(p=>p.id);
+  const hasPrev=brandAI().ai.length>0; const opt=document.querySelector('#aiMode option[value="second"]'); opt.disabled=!hasPrev; if(!hasPrev && curMode()==='second') document.getElementById('aiMode').value='design';
+  renderProfile(); if(!PF.some(([k])=>(profile[k]||'').trim())) document.getElementById('profBox').open=true;
+  snapURL=await makeSnapshot(); const img=document.getElementById('snapImg'); img.src=snapURL||''; img.style.display=snapURL?'':'none';
+  refreshPrompt(); save();
+};
+document.getElementById('aiShow').onclick=()=>{
+  const b=brandAI(); const map=b.aiMap&&b.aiMap.length?b.aiMap:posts.slice(0,12).map(p=>p.id);
+  const r=parseAnswer(document.getElementById('aiAnswer').value, map);
+  if(!r.items.length && !r.gridItems.length){ msg('aiMsg',"I couldn't find any points in the expected format. Check that you pasted your AI's whole answer, with lines that start like [Tile 2 | x=40 | y=20 | Recommended | Layout]."); return; }
+  const mode=curMode();
+  if(mode==='second'){ b.ai.forEach(a=>{ if(a.status==='open') a.status='done'; }); b.ai=b.ai.filter(a=>a.status!=='dismissed').concat(r.items); b.aiGrid=b.aiGrid.concat(r.gridItems); }
+  else { b.ai=r.items; b.aiGrid=r.gridItems; }
+  showClosed=false; catFilter=''; render(); save();
+  msg('aiMsg','Added '+(r.items.length+r.gridItems.length)+' points to your grid'+(r.bad?' ('+r.bad+(r.bad===1?' line':' lines')+' could not be read)':'')+'. Scroll up to see them.',true);
+  document.getElementById('gridRow').scrollIntoView({block:'start',behavior:'smooth'});
+};
+
+// ---- view modes for the grid ----
+const VM_TXT={normal:'', squint:'Squint test: the blur hides the details. What still stands out is what people notice first.', grey:'Greyscale: if a headline disappears without colour, its light–dark contrast is too weak.', deut:'Approximate view for red–green colour blindness (deuteranopia), the most common type.', prot:'Approximate view for red-blindness (protanopia).', trit:'Approximate view for blue–yellow colour blindness (tritanopia).'};
+document.getElementById('viewMode').onchange=e=>{ const v=e.target.value; grid.dataset.vm=v; document.getElementById('vmNote').textContent=VM_TXT[v]; };
+
+// ---- backup and restore ----
+document.getElementById('backupBtn').onclick=async()=>{ await save(); const data={app:'feed-preview', version:2, saved:new Date().toISOString(), state:currentState()};
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='feed-preview-backup-'+new Date().toISOString().slice(0,10)+'.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  document.getElementById('backupMsg').textContent='Backup downloaded. If nothing appeared, open the tool full screen and try again.'; };
+document.getElementById('restoreBtn').onclick=()=>document.getElementById('restoreFile').click();
+document.getElementById('restoreFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  try{ const d=JSON.parse(await f.text()); if(d.app!=='feed-preview'||!d.state||!Array.isArray(d.state.brands)) throw 0;
+    if(!confirm('Replace everything in this feed preview with the backup from '+(d.saved||'').slice(0,10)+'?')) return;
+    applyState(d.state); render(); await save(); document.getElementById('backupMsg').textContent='Backup restored.'; }
+  catch(_){ document.getElementById('backupMsg').textContent='This file is not a feed preview backup.'; } };
+
+
+// ================= Content pillars and intention =================
+const INTENTS=[['reach','Reach','find new people'],['trust','Trust','connect and build trust'],['teach','Teach','give value'],['sell','Sell','lead to my offer']];
+const PCOLS=['#103B78','#F32383','#4E6B4A','#B26A00','#6B4FA0','#2A8C8C'];
+function pillarList(){ return (profile.pillars||'').split(/[,;\n·•]+|\s\/\s/).map(s=>s.trim()).filter(Boolean).slice(0,6); }
+function pillarColor(name){ const i=pillarList().indexOf(name); return i<0?'#6b7280':PCOLS[i]; }
+let showTags=false;
+function renderTags(p){
+  const el=document.getElementById('tagBox'); if(!el) return; if(!p){ el.style.display='none'; return; } el.style.display='';
+  const pl=pillarList();
+  let h='<h4>What is this post for?</h4><div class="tagLab">Content pillar</div><div class="chips">';
+  if(!pl.length) h+='<span class="fhint">Add your content pillars in <b>My creator profile</b> (AI feedback), separated by commas.</span>';
+  pl.forEach(n=>h+='<button class="chip'+(p.pillar===n?' on':'')+'" data-pillar="'+esc(n)+'" style="--c:'+pillarColor(n)+'">'+esc(n)+'</button>');
+  if(p.pillar && !pl.includes(p.pillar)) h+='<button class="chip on" data-pillar="'+esc(p.pillar)+'" style="--c:#6b7280">'+esc(p.pillar)+'</button>';
+  h+='</div><div class="tagLab">Intention</div><div class="chips">'+INTENTS.map(([k,l,d])=>'<button class="chip'+(p.intent===k?' on':'')+'" data-intent="'+k+'" title="'+d+'" style="--c:#1f2328">'+l+'</button>').join('')+'</div>';
+  el.innerHTML=h;
+  el.querySelectorAll('[data-pillar]').forEach(b=>b.onclick=()=>{ p.pillar = p.pillar===b.dataset.pillar ? '' : b.dataset.pillar; renderTags(p); render(); save(); });
+  el.querySelectorAll('[data-intent]').forEach(b=>b.onclick=()=>{ p.intent = p.intent===b.dataset.intent ? '' : b.dataset.intent; renderTags(p); render(); save(); });
+}
+function tileTag(p){ if(!showTags || (!p.pillar && !p.intent)) return ''; const it=INTENTS.find(i=>i[0]===p.intent);
+  return '<div class="ttag">'+(p.pillar?'<span style="background:'+pillarColor(p.pillar)+'">'+esc(p.pillar)+'</span>':'')+(it?'<span class="ti">'+it[1]+'</span>':'')+'</div>'; }
+function renderMix(){
+  const el=document.getElementById('mixBody'); if(!el) return; const list=posts.filter(p=>!p.sample); const src=list.length?list:posts;
+  const pl=pillarList(); const n=src.length; if(!n){ el.innerHTML='<div class="fhint">Add posts to see your mix.</div>'; return; }
+  const cnt=(f)=>src.filter(f).length; const bar=(label,c,col)=>'<div class="mbar"><span class="ml">'+esc(label)+'</span><span class="mt"><i style="width:'+(c/n*100)+'%;background:'+col+'"></i></span><span class="mn">'+c+'</span></div>';
+  let h='<div class="mcols"><div><div class="tagLab">Content pillars</div>';
+  const names=[...new Set(pl.concat(src.map(p=>p.pillar).filter(Boolean)))];
+  names.forEach(nm=>h+=bar(nm,cnt(p=>p.pillar===nm),pillarColor(nm))); h+=bar('No pillar yet',cnt(p=>!p.pillar),'#cbd5e1');
+  h+='</div><div><div class="tagLab">Intention</div>'; INTENTS.forEach(([k,l])=>h+=bar(l,cnt(p=>p.intent===k),'#1f2328')); h+=bar('Not set yet',cnt(p=>!p.intent),'#cbd5e1')+'</div></div>';
+  h+='<div class="tagLab" style="margin-top:10px">Order of my newest posts (left = newest)</div><div class="seq">'+src.slice(0,12).map((p,i)=>{ const it=INTENTS.find(x=>x[0]===p.intent); return '<span title="Tile '+(i+1)+'" style="border-color:'+(p.pillar?pillarColor(p.pillar):'#cbd5e1')+'">'+(it?it[1]:'–')+'</span>'; }).join('')+'</div>';
+  h+='<div class="fhint">There is no right ratio for everyone. Ask yourself: does this mix match the pillars and offer in my Brand Blueprint, and does every intention get its turn?</div>';
+  el.innerHTML=h;
+}
+function tagLines(list){ const lines=list.map((p,i)=>{ const it=INTENTS.find(x=>x[0]===p.intent); return (p.pillar||it)?'- Tile '+(i+1)+': '+(p.pillar?'pillar "'+p.pillar+'"':'no pillar')+(it?', intention '+it[1]+' ('+it[2]+')':''):null; }).filter(Boolean);
+  return lines.length?'\n\nMY TAGS (what I planned each post for; tell me if a post does not fit its tag):\n'+lines.join('\n'):''; }
+const _bpm=buildPromptMode;
+buildPromptMode=function(mode,list){ const s=_bpm(mode,list); const t=tagLines(list); if(!t) return s; return s.replace(/\n\nTASK:/, t+'\n\nTASK:'); };
+document.getElementById('showTags').onchange=e=>{ showTags=e.target.checked; render(); };
+
+
+// ================= Multi-slide carousels =================
+let slideIdx=0, phonePid=null, focusSlide=null;
+function allSlides(p){ return [{src:p.src,w:p.w,h:p.h}].concat(Array.isArray(p.slides)?p.slides:[]); }
+function isMulti(p){ return p && p.fmt==='carousel' && allSlides(p).length>1; }
+function phoneMedia(p,r){
+  const sl=allSlides(p); if(phonePid!==p.id){ phonePid=p.id; slideIdx=0; } if(slideIdx>=sl.length) slideIdx=sl.length-1;
+  const src=p.fmt==='carousel'?sl[slideIdx].src:p.src; let h='<img src="'+src+'" alt="">'+(slideIdx===0?zonesFeed(p,r):'');
+  if(isMulti(p)){ h+='<div class="scount">'+(slideIdx+1)+'/'+sl.length+'</div>';
+    if(slideIdx>0) h+='<button class="snav l" data-sn="-1" aria-label="Previous slide">‹</button>'; if(slideIdx<sl.length-1) h+='<button class="snav r" data-sn="1" aria-label="Next slide">›</button>'; }
+  return h;
+}
+function phoneDots(p){ if(p.fmt!=='carousel') return '<div style="flex:1"></div>'; const n=Math.max(isMulti(p)?allSlides(p).length:5,1); let h='<div class="dots">'; for(let i=0;i<Math.min(n,10);i++) h+='<i class="'+(i===(isMulti(p)?slideIdx:0)?'on':'')+'"></i>'; return h+'</div>'; }
+function slideStep(d){ const p=postById(current); if(!isMulti(p)) return false; const n=allSlides(p).length; const k=slideIdx+d; if(k<0||k>=n) return true; slideIdx=k; renderPhone(); return true; }
+document.getElementById('phoneBody').addEventListener('click',e=>{ const b=e.target.closest('[data-sn]'); if(b){ e.stopPropagation(); slideStep(+b.dataset.sn); } });
+
+// slide manager under the phone
+function renderSlides(p){
+  const el=document.getElementById('slideBox'); if(!el) return; if(!p || p.fmt!=='carousel'){ el.style.display='none'; return; } el.style.display='';
+  const sl=allSlides(p); const res=autoOn?slideChecks(p):[];
+  let h='<h4>Carousel slides <span>'+sl.length+' slide'+(sl.length>1?'s':'')+'</span></h4><div class="sstrip">';
+  sl.forEach((s,i)=>{ h+='<div class="sth'+(i===slideIdx?' on':'')+'" data-go="'+i+'"><div class="sim" style="background-image:url('+s.src+');aspect-ratio:'+(s.w&&s.h?s.w/s.h:0.8)+'"></div><div class="sbt"><b>'+(i+1)+'</b>'
+    +(i>0?'<button data-mv="'+i+'" data-d="-1" title="Move earlier">←</button>':'')+(i<sl.length-1?'<button data-mv="'+i+'" data-d="1" title="Move later">→</button>':'')+(i>0?'<button data-rm="'+i+'" title="Remove slide">✕</button>':'')+'</div></div>'; });
+  h+='</div><div class="row"><button class="btn" id="addSlides">+ Add slides</button></div><input type="file" id="slideFile" accept="image/*" multiple>';
+  h+='<div class="fhint">Slide 1 is your cover and shows in your grid. Instagram shows every slide in the shape of slide 1, so design all slides at the same size (1080 × 1350 px).</div>';
+  if(autoOn){ h+= res.length ? '<div class="schk"><b>Slide check</b>'+res.map(r=>'<div><span class="n auto">'+(r.slide+1)+'</span> '+esc(r.t)+'</div>').join('')+'</div>' : (sl.length>1?'<div class="schk ok">✓ Slide check: no measurable problems across your slides.</div>':''); }
+  el.innerHTML=h;
+  el.querySelectorAll('[data-go]').forEach(t=>t.onclick=e=>{ if(e.target.closest('button')) return; slideIdx=+t.dataset.go; renderPhone(); });
+  el.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{ moveSlide(p,+b.dataset.mv,+b.dataset.d); });
+  el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{ p.slides.splice(+b.dataset.rm-1,1); slideIdx=0; afterSlides(p); });
+  document.getElementById('addSlides').onclick=()=>document.getElementById('slideFile').click();
+  document.getElementById('slideFile').onchange=async e=>{ const fs=[...e.target.files].filter(f=>f.type.startsWith('image/')); e.target.value=''; if(!Array.isArray(p.slides)) p.slides=[]; for(const f of fs){ const r=await shrink(f); p.slides.push({src:r.src,w:r.w,h:r.h}); } afterSlides(p); };
+}
+function moveSlide(p,i,d){ const sl=allSlides(p); const j=i+d; if(j<0||j>=sl.length) return; [sl[i],sl[j]]=[sl[j],sl[i]]; p.src=sl[0].src; p.w=sl[0].w; p.h=sl[0].h; p.slides=sl.slice(1); slideIdx=j; afterSlides(p); }
+function afterSlides(p){ Object.keys(autoCache).filter(k=>k===p.id||k.startsWith(p.id+'#')).forEach(k=>delete autoCache[k]); render(); save(); if(autoOn) runSlideChecks(p).then(()=>renderSlides(p)); }
+// automatic slide checks
+function slideChecks(p){ return (autoCache[p.id+'#res']||{}).items||[]; }
+async function runSlideChecks(p){
+  const sl=allSlides(p); if(sl.length<2){ autoCache[p.id+'#res']={items:[]}; return; }
+  const out=[]; const r0=sl[0].w/sl[0].h; let c0=null;
+  for(let i=0;i<sl.length;i++){ const a=await analyze({id:p.id+'#'+i, src:sl[i].src, fmt:'slide'}); if(i===0){ c0=a.col; }
+    a.items.forEach(it=>out.push({slide:i, x:it.x, y:it.y, t:it.t}));
+    if(i>0 && Math.abs(sl[i].w/sl[i].h-r0)>0.02) out.push({slide:i, x:50, y:6, t:'This slide has a different shape than slide 1, so Instagram crops it to match.'});
+    if(i>0 && c0 && a.col){ const d=Math.abs(a.col[0]-c0[0])+Math.abs(a.col[1]-c0[1])+Math.abs(a.col[2]-c0[2]); if(d>110) out.push({slide:i, x:50, y:6, t:'The colours look very different from your cover. Fine if planned; otherwise keep your slides consistent.'}); } }
+  autoCache[p.id+'#res']={items:out};
+}
+const _runAuto0=runAuto;
+runAuto=async function(){ for(const p of posts) if(p.fmt==='carousel' && Array.isArray(p.slides) && p.slides.length) await runSlideChecks(p); return _runAuto0(); };
+
+// carousel review with the AI
+function carouselPost(){ const p=postById(current); return isMulti(p)?p:null; }
+async function makeSlideSnapshot(p){
+  const sl=allSlides(p).slice(0,10); const TW=320, LH=42, G=10, cols=Math.min(3,sl.length); const rows=Math.ceil(sl.length/cols);
+  const ims=await Promise.all(sl.map(s=>loadImg(s.src))); const TH=Math.round(TW/((sl[0].w&&sl[0].h)?sl[0].w/sl[0].h:0.8));
+  const cv=document.createElement('canvas'); cv.width=cols*TW+(cols+1)*G; cv.height=rows*(TH+LH)+(rows+1)*G; const x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height);
+  ims.forEach((im,k)=>{ const X=G+(k%cols)*(TW+G), Y=G+Math.floor(k/cols)*(TH+LH+G); x.fillStyle='#111'; x.font='700 24px Arial, sans-serif'; x.textBaseline='middle'; x.fillText('Slide '+(k+1)+(k===0?' · Cover':''),X+4,Y+LH/2); if(im) x.drawImage(im,X,Y+LH,TW,TH); x.strokeStyle='#ddd'; x.lineWidth=2; x.strokeRect(X,Y+LH,TW,TH); });
+  return cv.toDataURL('image/png');
+}
+const _bpm2=buildPromptMode;
+buildPromptMode=function(mode,list){
+  if(mode!=='carousel') return _bpm2(mode,list);
+  const p=carouselPost(); const n=p?Math.min(10,allSlides(p).length):0; const it=p&&INTENTS.find(x=>x[0]===p.intent);
+  return `You are an experienced Instagram designer and content strategist. I'm sharing the slides of one Instagram carousel, labelled Slide 1 to Slide ${n}, in order. Slide 1 is the cover that shows in my profile grid.\n\n${profileBlock()}${p&&(p.pillar||it)?'\n\nThis carousel is planned for: '+(p.pillar?'pillar "'+p.pillar+'"':'')+(it?(p.pillar?', ':'')+'intention '+it[1]+' ('+it[2]+')':''):''}\n\nTASK: CAROUSEL REVIEW\n1. Cover: does slide 1 make someone want to swipe? Start that point with "Stopping power: strong", "medium" or "weak".\n2. Story flow: does each slide lead to the next, with one idea per slide? Point out slides that repeat, jump or could be cut.\n3. Readability and consistency: same fonts, colours, margins and text size on every slide?\n4. Ending: does the last slide finish the thought and give one clear next step that fits my offer?\n5. Mark 1 or 2 things that already work with Keep.\n\n${RULES}\n\nANSWER FORMAT (my feed preview tool turns every line into an arrow on that slide):\n[Slide 3 | x=20 | y=15 | Recommended | Message] Your point in one or two short sentences.\n- x and y: the spot you mean, in percent from the left and from the top of that slide (0 to 100).\n- Priority: Essential, Recommended or Optional, or Keep for what works.\n- Category, one of: Readability, Layout, Colour, Brand, Message, Audience, Offer.\nFor a point about the whole carousel, write: [Carousel | Recommended | Message] Your point.\nWrite one point per line. Write nothing before or after the list.`;
+};
+function parseSlides(txt, pid){
+  const items=[]; let bad=0; const p=postById(pid);
+  for(let line of txt.split(/\n+/)){ line=line.replace(/^[\s>*\-•\d.)]*/,'').replace(/\*\*/g,'').replace(/`/g,'').trim(); const m=line.match(/^\[([^\]]+)\]\s*[:\-–—]?\s*(.+)$/); if(!m) continue;
+    const parts=m[1].split(/[|;]/).map(s=>s.trim()).filter(Boolean); let sn=null, whole=false, x=50, y=50, pr='', cat='';
+    for(const pt of parts){ let q; if((q=pt.match(/^slide\s*(\d+)$/i))) sn=+q[1]; else if(/^(carousel|grid)$/i.test(pt)) whole=true; else if((q=pt.match(/^x\s*[=:]\s*([\d.]+)\s*%?$/i))) x=+q[1]; else if((q=pt.match(/^y\s*[=:]\s*([\d.]+)\s*%?$/i))) y=+q[1]; else if((q=PRIOS.find(P=>P.toLowerCase()===pt.toLowerCase()))) pr=q; else cat=pt.charAt(0).toUpperCase()+pt.slice(1); }
+    if(sn!=null && sn>=1 && sn<=allSlides(p).length) items.push({id:uid(), pid, slide:sn-1, x:Math.max(3,Math.min(97,x)), y:Math.max(3,Math.min(97,y)), t:m[2].trim(), pr, cat, status:'open', ver:p.ver||0});
+    else if(whole) items.push({id:uid(), pid, slide:-1, x:50, y:50, t:m[2].trim(), pr, cat, status:'open', ver:p.ver||0}); else bad++; }
+  return {items, bad};
+}
+async function refreshAI(){ const mode=curMode(); const img=document.getElementById('snapImg');
+  if(mode==='carousel'){ const p=carouselPost(); snapURL=p?await makeSlideSnapshot(p):null; brands[active].aiCarousel=p?p.id:null; }
+  else { const list=snapList(); brands[active].aiMap=list.map(p=>p.id); snapURL=await makeSnapshot(); }
+  img.src=snapURL||''; img.style.display=snapURL?'':'none'; refreshPrompt(); }
+document.getElementById('aiMode').onchange=refreshAI;
+const _aiBtn=document.getElementById('aiBtn').onclick;
+document.getElementById('aiBtn').onclick=async()=>{ const cp=carouselPost(); const opt=document.querySelector('#aiMode option[value="carousel"]'); opt.disabled=!cp; opt.textContent='Carousel review · story flow and ending'+(cp?' (Tile '+(posts.indexOf(cp)+1)+')':' (select a carousel with 2+ slides first)');
+  if(!cp && curMode()==='carousel') document.getElementById('aiMode').value='design'; await _aiBtn(); if(!aiPanel.hidden && curMode()==='carousel') await refreshAI(); };
+const _aiShow=document.getElementById('aiShow').onclick;
+document.getElementById('aiShow').onclick=()=>{ if(curMode()!=='carousel') return _aiShow();
+  const b=brandAI(); const pid=b.aiCarousel; if(!pid||!postById(pid)){ msg('aiMsg','Select the carousel again, then open AI feedback.'); return; }
+  const r=parseSlides(document.getElementById('aiAnswer').value, pid);
+  if(!r.items.length){ msg('aiMsg',"I couldn't find any points in the expected format. Lines should start like [Slide 2 | x=40 | y=20 | Recommended | Message]."); return; }
+  b.ai=b.ai.filter(a=>!(a.pid===pid && a.slide!=null)).concat(r.items); render(); save();
+  msg('aiMsg','Added '+r.items.length+' points to this carousel'+(r.bad?' ('+r.bad+(r.bad===1?' line':' lines')+' could not be read)':'')+'. They open in the focus view.',true);
+  openFocus(pid); focusSlide=0; renderFocus(); };
+
+
+// ================= Brand kit: palette check and contrast checker =================
+function hexes(t){ return [...new Set(((t||'').match(/#[0-9a-fA-F]{6}\b/g)||[]).map(h=>h.toUpperCase()))]; }
+function palette(){ return hexes(profile.look); }
+function h2rgb(h){ return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); }
+function rgb2hex(c){ return '#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase(); }
+function lab(c){ let [r,g,b]=c.map(v=>{ v/=255; return v>0.04045?Math.pow((v+0.055)/1.055,2.4):v/12.92; });
+  let x=(r*0.4124+g*0.3576+b*0.1805)/0.95047, y=r*0.2126+g*0.7152+b*0.0722, z=(r*0.0193+g*0.1192+b*0.9505)/1.08883;
+  const f=t=>t>0.008856?Math.cbrt(t):7.787*t+16/116; x=f(x); y=f(y); z=f(z); return [116*y-16, 500*(x-y), 200*(y-z)]; }
+function dE(a,b){ const A=lab(a), B=lab(b); return Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2]); }
+function cRatio(a,b){ const L1=relLum(a), L2=relLum(b); return (Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05); }
+function offBrand(a){ const pal=palette().map(h2rgb); if(pal.length<2 || !a || !a.cols) return [];
+  const out=[]; for(const c of a.cols){ const L=lab(c.rgb)[0]; if(L>96||L<6) continue; const near=Math.min(...pal.map(p=>dE(c.rgb,p))); if(near>16 && near<200 && !out.some(o=>dE(o.rgb,c.rgb)<14)) out.push({rgb:c.rgb, x:c.x, y:c.y, t:'This colour ('+rgb2hex(c.rgb)+') is not in your brand palette. Closest brand colour: '+pal.map(p=>[dE(c.rgb,p),p]).sort((m,n)=>m[0]-n[0]).map(q=>rgb2hex(q[1]))[0]+'.'}); }
+  return out.slice(0,2); }
+const _autoItems0=autoItems;
+autoItems=function(list){ const by=_autoItems0(list); for(const p of list){ const a=autoCache[p.id]; const ob=offBrand(a); if(ob.length) by[p.id]=(by[p.id]||[]).concat(ob); } return by; };
+function renderKit(){
+  const el=document.getElementById('kitBody'); if(!el) return; const pal=palette();
+  let h='<div class="tagLab">My brand palette</div>';
+  h+= pal.length ? '<div class="sw">'+pal.map(x=>'<button class="swc" data-hex="'+x+'" title="Use '+x+'" style="background:'+x+'"></button><span>'+x+'</span>').join('')+'</div>'
+     : '<div class="fhint">Add your HEX codes (for example #103B78) to <b>My colours and fonts</b> in My creator profile. Check my grid then flags colours that are not in your palette.</div>';
+  if(pal.length>1){ h+='<div class="tagLab">Which of my colour pairs work for text?</div><table class="pairs"><tr><th></th>'+pal.map(x=>'<th><i style="background:'+x+'"></i></th>').join('')+'</tr>';
+    pal.forEach(a=>{ h+='<tr><th><i style="background:'+a+'"></i></th>'+pal.map(b=>{ if(a===b) return '<td class="na">–</td>'; const r=cRatio(h2rgb(a),h2rgb(b)); return '<td class="'+(r>=4.5?'ok':r>=3?'mid':'bad')+'">'+r.toFixed(1)+'</td>'; }).join('')+'</tr>'; });
+    h+='</table><div class="fhint">Green: fine for all text (4.5:1 or more). Amber: big headlines only (3:1). Red: avoid for text.</div>'; }
+  h+='<div class="tagLab">Contrast checker</div><div class="cc"><label>Text <input type="color" id="ccFg" value="#103B78"><input type="text" id="ccFgT" value="#103B78" maxlength="7"></label><label>Background <input type="color" id="ccBg" value="#EAF6FC"><input type="text" id="ccBgT" value="#EAF6FC" maxlength="7"></label></div>'
+    +(window.EyeDropper?'<div class="row"><button class="btn" id="ccPickFg">Pick text colour from screen</button><button class="btn" id="ccPickBg">Pick background from screen</button></div>':'')
+    +'<div class="ccOut" id="ccOut"></div><div class="fhint">Use this for posts with text over a photo, where the automatic check can\'t tell text from the picture. '+(window.EyeDropper?'Pick the colours straight from your post in the grid or phone.':'Copy the colours from Canva.')+(pal.length?' Click a palette colour to use it as text; hold Shift for background.':'')+'</div>';
+  el.innerHTML=h;
+  const fg=document.getElementById('ccFg'), fgT=document.getElementById('ccFgT'), bg=document.getElementById('ccBg'), bgT=document.getElementById('ccBgT');
+  const upd=()=>{ const a=h2rgb(fg.value), b=h2rgb(bg.value), r=cRatio(a,b); document.getElementById('ccOut').innerHTML='<div class="ccPrev" style="background:'+bg.value+';color:'+fg.value+'"><b>Headline</b> and normal text</div><div><b>'+r.toFixed(2)+':1</b> · '+(r>=4.5?'<span class="okT">✓ fine for all text</span>':r>=3?'<span class="midT">big headlines only</span>':'<span class="badT">✕ too low for text</span>')+'</div>'; };
+  const sync=(c,t)=>{ c.oninput=()=>{ t.value=c.value.toUpperCase(); upd(); }; t.oninput=()=>{ if(/^#[0-9a-fA-F]{6}$/.test(t.value)){ c.value=t.value; upd(); } }; };
+  sync(fg,fgT); sync(bg,bgT); upd();
+  el.querySelectorAll('.swc').forEach(b=>b.onclick=e=>{ const [c,t]=e.shiftKey?[bg,bgT]:[fg,fgT]; c.value=b.dataset.hex; t.value=b.dataset.hex; upd(); });
+  const pick=async(c,t)=>{ try{ const r=await new EyeDropper().open(); c.value=r.sRGBHex; t.value=r.sRGBHex.toUpperCase(); upd(); }catch(_){} };
+  const pf=document.getElementById('ccPickFg'); if(pf){ pf.onclick=()=>pick(fg,fgT); document.getElementById('ccPickBg').onclick=()=>pick(bg,bgT); }
+}
+
+// ================= Weekly review, recurring mistakes and my design rules =================
+const MISTAKE_TYPES=[[/close to the .* edge|breathing room|move .* in from|margin/i,'Too close to the edge'],[/cut off/i,'Cut off in the grid'],[/contrast/i,'Low contrast'],[/too small|bigger|thumbnail|readab/i,'Text too small to read'],[/reels screen|caption and buttons|top bar/i,'Hidden under Instagram on Reels'],[/fade into|little light/i,'Flat tile'],[/not in your brand palette|off-brand|brand colour/i,'Off-brand colour'],[/different shape/i,'Slide shape differs'],[/colours look very different|consistent/i,'Inconsistent slides'],[/long|too much text|cut it to|shorten/i,'Too much text'],[/clear|message|unclear/i,'Message not clear']];
+function mistakeType(it){ if(it.kind==='ai' && it.cat && !/^(keep)$/i.test(it.pr||'')){ const t=MISTAKE_TYPES.find(([re])=>re.test(it.t)); return t?t[1]:it.cat; } const t=MISTAKE_TYPES.find(([re])=>re.test(it.t)); return t?t[1]:'Other'; }
+async function gridThumb(){ const list=posts.slice(0,9); if(!list.length) return null; const TW=100, TH=133, G=2; const cv=document.createElement('canvas'); cv.width=3*TW+2*G; cv.height=Math.ceil(list.length/3)*(TH+G)-G; const x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height);
+  for(let k=0;k<list.length;k++){ const im=await loadImg(list[k].src); if(!im) continue; const r=im.width/im.height; let sw=im.width, sh=im.height, sx=0, sy=0; if(r>0.75){ sw=im.height*0.75; sx=(im.width-sw)/2; } else { sh=im.width/0.75; sy=(im.height-sh)/2; } x.drawImage(im,sx,sy,sw,sh,(k%3)*(TW+G),Math.floor(k/3)*(TH+G),TW,TH); }
+  return cv.toDataURL('image/jpeg',.8); }
+function reviews(){ const b=brands[active]; if(!Array.isArray(b.reviews)) b.reviews=[]; return b.reviews; }
+function rules(){ if(!Array.isArray(profile.rules)) profile.rules=[]; return profile.rules; }
+async function saveReview(){
+  if(autoOn) await runAuto();
+  const its=collectItems().filter(it=>!(it.kind==='ai' && /^keep$/i.test(it.pr||'')));
+  const types={}; its.forEach(it=>{ if(it.status==='dismissed') return; const t=mistakeType(it); types[t]=(types[t]||0)+1; });
+  const rv={ id:uid(), date:new Date().toISOString().slice(0,10), thumb:await gridThumb(), posts:posts.filter(p=>!p.sample).length,
+    open:its.filter(i=>i.status==='open').length, done:its.filter(i=>i.status==='done').length, types, note:(document.getElementById('rvNote').value||'').trim(), checked:autoOn };
+  reviews().unshift(rv); document.getElementById('rvNote').value=''; renderWeekly(); save();
+}
+function renderWeekly(){
+  const el=document.getElementById('weekBody'); if(!el) return; const rv=reviews(); const R=rules();
+  let h='<div class="fhint">Once a week, run Check my grid and an AI review, work through the notes, then save the week here. Over time you see your progress and the mistakes you keep making.</div>';
+  h+='<label class="tagLab" for="rvNote">What did I learn this week? (optional)</label><textarea id="rvNote" rows="2" placeholder="For example: my headlines need more space on the left."></textarea><div class="row"><button class="btn primary" id="rvSave">Save this week\'s review</button></div>';
+  if(!autoOn) h+='<div class="fhint">Tip: turn on Check my grid before saving, so the measured notes count too.</div>';
+  // recurring mistakes
+  const tally={}; rv.forEach(r=>Object.keys(r.types||{}).forEach(t=>{ if(t==='Other') return; tally[t]=(tally[t]||0)+1; }));
+  const top=Object.entries(tally).filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  h+='<div class="tagLab">My recurring mistakes</div>'+(rv.length<2?'<div class="fhint">Shows up after two saved reviews.</div>':top.length?top.map(([t,n])=>'<div class="rm"><span><b>'+esc(t)+'</b> · in '+n+' of '+rv.length+' reviews</span><button class="linkBtn" data-rule="'+esc(t)+'">+ Make it a rule</button></div>').join(''):'<div class="fhint">No mistake has come back twice. Well done.</div>');
+  // rules
+  h+='<div class="tagLab">My design rules</div>'+(R.length?R.map((r,i)=>'<div class="rule"><span contenteditable="true" data-ri="'+i+'">'+esc(r)+'</span><button data-rdel="'+i+'" aria-label="Remove rule">✕</button></div>').join(''):'<div class="fhint">Your own standards, written in your words. They are added to every AI review.</div>')+'<div class="row"><button class="btn" id="ruleAdd">+ Add a rule</button></div>';
+  // history
+  if(rv.length){ h+='<div class="tagLab">My saved weeks</div>';
+    if(rv.length>1){ const a=rv[rv.length-1], z=rv[0]; h+='<div class="fvl"><div><div class="flab">First · '+a.date+'</div>'+(a.thumb?'<img src="'+a.thumb+'" alt="">':'')+'</div><div><div class="flab">Latest · '+z.date+'</div>'+(z.thumb?'<img src="'+z.thumb+'" alt="">':'')+'</div></div>'; }
+    h+=rv.map(r=>'<div class="rvr">'+(r.thumb?'<img src="'+r.thumb+'" alt="">':'')+'<div><b>'+r.date+'</b><br><span class="cat">'+r.posts+' posts · '+r.open+' open notes · '+r.done+' done'+(r.checked?'':' · measured check was off')+'</span>'+(r.note?'<div class="rvn">'+esc(r.note)+'</div>':'')+'<button class="linkBtn" data-rvdel="'+r.id+'">Delete</button></div></div>').join(''); }
+  el.innerHTML=h;
+  document.getElementById('rvSave').onclick=saveReview;
+  el.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>{ const t=b.dataset.rule; const text={ 'Too close to the edge':'Keep text at least 8% from every edge.', 'Low contrast':'Reading text in my darkest brand colour; accent colour only for big words.', 'Text too small to read':'Headlines at least 80 px on a 1080 px post.', 'Too much text':'One idea per post, headline under 8 words.', 'Cut off in the grid':'Key text inside the centre 3:4 of every cover.', 'Hidden under Instagram on Reels':'Reel text between the top 14% and the bottom 35%.', 'Off-brand colour':'Only colours from my brand palette.' }[t] || ('Avoid: '+t.toLowerCase()+'.'); rules().push(text); renderWeekly(); save(); });
+  document.getElementById('ruleAdd').onclick=()=>{ rules().push('New rule'); renderWeekly(); save(); const sp=el.querySelector('[data-ri="'+(rules().length-1)+'"]'); if(sp){ sp.focus(); document.execCommand&&document.execCommand('selectAll',false,null); } };
+  el.querySelectorAll('[data-ri]').forEach(sp=>sp.oninput=()=>{ rules()[+sp.dataset.ri]=sp.textContent.trim(); clearTimeout(sp._t); sp._t=setTimeout(save,400); });
+  el.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=()=>{ rules().splice(+b.dataset.rdel,1); renderWeekly(); save(); });
+  el.querySelectorAll('[data-rvdel]').forEach(b=>b.onclick=()=>{ if(!confirm('Delete this saved week?')) return; const b2=brands[active]; b2.reviews=reviews().filter(r=>r.id!==b.dataset.rvdel); renderWeekly(); save(); });
+}
+const _profileBlock0=profileBlock;
+profileBlock=function(){ const s=_profileBlock0(); const R=rules().filter(Boolean); return R.length? s+'\n\nMY OWN DESIGN RULES (check every tile against these and name the rule when one is broken):\n'+R.map(r=>'- '+r).join('\n') : s; };
+const _renderMix0=renderMix;
+renderMix=function(){ _renderMix0(); const k=document.getElementById('kitEl'), w=document.getElementById('weekEl'); if(k && k.open) renderKit(); if(w && w.open && !w.contains(document.activeElement)) renderWeekly(); };
+document.getElementById('kitEl').addEventListener('toggle',e=>{ if(e.target.open) renderKit(); });
+document.getElementById('weekEl').addEventListener('toggle',e=>{ if(e.target.open) renderWeekly(); });
+
 load();
 </script>
 </body>
