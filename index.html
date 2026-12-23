@@ -413,6 +413,7 @@
         </li>
         <li><b>Choose a review.</b>
           <select id="aiMode">
+            <option value="visual">Visual branding only · colours, fonts and layout (ignores the words)</option>
             <option value="quick">Quick check · the 3 most important improvements</option>
             <option value="design" selected>Design review · readability, layout, colour, stopping power</option>
             <option value="audience">Audience and offer review · first impression, ideal follower, what you seem to sell</option>
@@ -1617,6 +1618,49 @@ layoutNotes=function(notes){
 };
 const _drawFeedback1=drawFeedback;
 drawFeedback=function(list){ clearRowSpace(); _drawFeedback1(list); };
+
+// ================= Visual branding only review =================
+function visualProfile(){ const lines=[]; if((profile.look||'').trim()) lines.push('- My colours and fonts: '+profile.look.trim().replace(/\s*\n\s*/g,' ')); const R=(profile.rules||[]).filter(Boolean); if(R.length) lines.push('- My own design rules: '+R.join(' · '));
+  return lines.length ? 'MY VISUAL BRAND:\n'+lines.join('\n') : 'MY VISUAL BRAND: not filled in yet. Judge consistency within the grid, and tell me which colours and fonts you can see.'; }
+const _bpm3=buildPromptMode;
+buildPromptMode=function(mode,list){
+  if(mode!=='visual') return _bpm3(mode,list);
+  const n=list.length, bn=brands[active].name||('Branding '+(active+1));
+  return `You are an experienced brand and graphic designer. I'm testing the visual branding of my Instagram account. I'm sharing a snapshot of my profile grid: my newest ${n} posts, labelled Tile 1, Tile 2 and so on, newest first. Each tile shows exactly what my profile grid shows (a 3:4 crop from the centre). This is my test branding "${bn}".
+
+${visualProfile()}
+
+TASK: VISUAL BRANDING REVIEW ONLY
+Judge only how the grid looks. Ignore what the words say: do not comment on the message, the wording, hooks, audience, offer or captions. The text only matters as a design element (its font, size, colour, weight and position).
+1. Colour: does the grid use a consistent palette? Do the colours fit together? Are any colours off-brand or too many?
+2. Contrast: is text readable against its background? Are light and dark spread well across the grid?
+3. Fonts: are the fonts consistent? Do the headline and text fonts pair well? Is there a clear hierarchy (size, weight)?
+4. Layout and spacing: consistent margins, alignment and white space? Does anything feel crowded or too close to the edge?
+5. Recognisability: would someone recognise these posts as one brand at a glance? Is there a signature element (a colour, shape, layout) that repeats?
+6. Feeling: in three words, what feeling does this visual style give? Write it as a [Grid | Keep | Brand] or [Grid | Recommended | Brand] point starting with "Feeling:".
+7. Mark 1 or 2 visual things that work with Keep.
+
+RULES
+- Only point out what you can actually see. If something already works, say so with Keep.
+- Be specific and practical, for example "use the same Deep Blue for every headline" or "move the text block about 40 px in from the left" (on a 1080 px wide post).
+- If you are unsure about a point, start it with "Unsure:".
+- Give up to 10 points, most important first.
+
+ANSWER FORMAT (my feed preview tool turns every line into an arrow on my grid):
+[Tile 3 | x=20 | y=15 | Recommended | Colour] Your point in one or two short sentences.
+- x and y: the spot you mean, in percent from the left and from the top of that tile (0 to 100).
+- Priority: Essential, Recommended or Optional. Use Keep for something that already works.
+- Category, one of: Colour, Contrast, Font, Layout, Spacing, Brand.
+For a point about the whole grid, leave out the tile and position:
+[Grid | Recommended | Brand] Your point.
+Write one point per line. Write nothing before or after the list.`;
+};
+// shortcut in My brand kit
+const _renderKit0=renderKit;
+renderKit=function(){ _renderKit0(); const el=document.getElementById('kitBody');
+  el.insertAdjacentHTML('beforeend','<div class="tagLab">AI feedback on my visual branding</div><div class="fhint">Testing colours, fonts and layout first? This review looks only at how your grid looks and ignores what the words say.</div><div class="row"><button class="btn primary" id="visualAI">✨ Review my visual branding</button></div>');
+  document.getElementById('visualAI').onclick=async()=>{ document.getElementById('aiMode').value='visual'; if(aiPanel.hidden) await document.getElementById('aiBtn').onclick(); else await refreshAI(); aiPanel.scrollIntoView({behavior:'smooth',block:'start'}); };
+};
 load();
 </script>
 </body>
