@@ -194,6 +194,42 @@
 .replyBox .rMsg{ margin:0; padding:36px 12px 12px; white-space:pre-wrap; font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace; max-height:220px; overflow:auto; }
 .replyBox .rCopy{ position:absolute; top:6px; right:6px; font:600 13px Arial,sans-serif; padding:5px 10px; border-radius:6px; border:1px solid #ccc; background:#fff; cursor:pointer; }
 .replyBox .rImgMsg,.replyBox .rUpdMsg{ font-size:13px; }
+.pStrip{ display:flex; align-items:center; gap:6px; margin:10px auto 4px; max-width:420px; }
+.pStrip .sRow{ display:flex; gap:6px; overflow-x:auto; scroll-behavior:smooth; padding:4px 2px 8px; flex:1; scrollbar-width:thin; }
+.pStrip .sTile{ flex:0 0 54px; height:72px; border-radius:6px; border:2px solid transparent; background:var(--soft) center/cover no-repeat; position:relative; cursor:pointer; padding:0; box-shadow:0 0 0 1px #ddd; }
+.pStrip .sTile.on{ border-color:#F32383; box-shadow:0 0 0 2px #FDE7F1; }
+.pStrip .sTile span{ position:absolute; left:3px; bottom:3px; font:700 10px Arial,sans-serif; background:rgba(0,0,0,.6); color:#fff; border-radius:4px; padding:1px 4px; }
+.pStrip .sArr{ flex:0 0 32px; height:32px; border-radius:50%; border:1px solid #ddd; background:#fff; font-size:18px; cursor:pointer; color:#333; }
+.replyBox .rChoice{ display:flex; flex-direction:column; gap:4px; margin:4px 0 8px; }
+.replyBox .rChoice label{ display:flex; gap:6px; align-items:center; cursor:pointer; }
+.replyBox .rPrev{ display:block; max-width:100%; max-height:180px; border:1px solid #ddd; border-radius:6px; margin-bottom:8px; background:#fff; }
+.lay { margin:16px 4px 18px; }
+.lay .lCount{ font-weight:400; color:var(--muted); font-size:12px; margin-left:6px; }
+.lIntro{ margin:0 0 10px; color:var(--muted); line-height:1.5; }
+.lBar{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+.lTabs{ display:flex; gap:4px; flex-wrap:wrap; } .lTabs button{ border:1px solid var(--line); background:transparent; color:inherit; border-radius:99px; padding:5px 11px; font:inherit; cursor:pointer; } .lTabs button.on{ background:#1f2328; color:#fff; border-color:#1f2328; }
+body.dark .lTabs button.on{ background:#eee; color:#111; }
+.lPick{ margin-bottom:10px; } .lPickRow{ display:flex; gap:6px; overflow-x:auto; padding:6px 2px; }
+.lPT{ flex:0 0 54px; height:72px; border-radius:6px; border:2px solid transparent; background:var(--soft) center/cover no-repeat; position:relative; cursor:pointer; box-shadow:0 0 0 1px #ddd; padding:0; } .lPT:hover{ border-color:#F32383; } .lPT.dup{ opacity:.4; }
+.lPT span{ position:absolute; left:3px; bottom:3px; font:700 10px Arial,sans-serif; background:rgba(0,0,0,.6); color:#fff; border-radius:4px; padding:1px 4px; }
+.lGuide{ border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:12px; background:var(--soft); }
+.lgHead{ font-weight:700; margin-bottom:6px; } .lgRow{ display:grid; grid-template-columns:140px 1fr; gap:8px; padding:3px 0; align-items:start; }
+.lgI{ color:var(--c); font-weight:700; } .lgL{ display:flex; flex-wrap:wrap; gap:4px; }
+.lgName{ border:1px solid var(--line); background:var(--bg,#fff); color:inherit; border-radius:6px; padding:2px 8px; font:inherit; cursor:pointer; } .lgName small{ color:var(--muted); }
+.lEmpty{ padding:14px; border:1px dashed var(--line); border-radius:10px; color:var(--muted); text-align:center; margin-bottom:12px; }
+.lCards{ display:grid; grid-template-columns:1fr; gap:12px; padding-bottom:14px; }
+.lChips .chip{ font-size:11.5px; padding:2px 9px; }
+@media (max-width:420px){ .lCard{ grid-template-columns:72px 1fr; } .lImg{ width:72px; } }
+.lCard{ display:grid; grid-template-columns:120px 1fr; gap:10px; border:1px solid var(--line); border-radius:10px; padding:10px; } .lCard.flash{ box-shadow:0 0 0 3px #F32383; }
+.lImg{ width:120px; aspect-ratio:3/4; border-radius:6px; background:var(--soft) center/cover no-repeat; } .lImg.reel{ aspect-ratio:9/16; }
+.lF{ display:flex; flex-direction:column; gap:5px; min-width:0; }
+.lF input,.lF textarea,.lF select{ font:inherit; padding:5px 7px; border:1px solid var(--line); border-radius:6px; background:transparent; color:inherit; width:100%; box-sizing:border-box; }
+.lF .lName{ font-weight:700; font-size:13.5px; } .lLab{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); display:flex; gap:6px; align-items:center; }
+.lLab select{ width:auto; text-transform:none; letter-spacing:0; font-weight:400; }
+.lChips{ display:flex; flex-wrap:wrap; gap:4px; align-items:center; } .lChips select{ width:auto; max-width:100%; font-size:12px; }
+.lCanva{ display:flex; gap:6px; } .lCanva .btn{ white-space:nowrap; text-decoration:none; }
+.lFoot{ display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; color:var(--muted); }
+.lExpMsg{ font-size:12px; color:#2E7D32; } .lExpTxt{ white-space:pre-wrap; font:12px/1.4 ui-monospace,Menlo,monospace; background:var(--soft); padding:8px; border-radius:6px; color:inherit; }
   .fimg { width:100%; aspect-ratio:3/4; background:var(--soft) center/cover no-repeat; border-radius:6px; }
   .fwrap .pins { position:absolute; inset:0; }
   .fhint { font-size:11.5px; color:var(--muted); padding-top:6px; line-height:1.45; }
@@ -377,6 +413,7 @@
     <div class="stage m"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div>
       <div><b>3 · Commercial review</b><div class="q">Am I creating content with intention and attracting the audience my business needs?</div><div class="how">AI feedback with your audience and offer from your Brand Blueprint</div></div></div>
   </div>
+  <details class="mix lay" id="layEl" open><summary>★ Layouts I’m testing <span class="lCount" id="layCount"></span></summary><div id="layBody"></div></details>
   <div class="top">
     <div class="avatar" id="avatar" title="Add your profile picture">Add<br>photo</div>
     <div class="stats">
@@ -407,6 +444,22 @@
     <span id="saved"></span>
   </div>
   <div class="vmNote" id="vmNote"></div>
+  <div class="phoneWrap" id="phoneWrapEl">
+    <div class="phoneLabel">Tap a tile, then swipe the phone (or use the arrows) to scroll through your posts the way people see them.</div>
+    <div class="phoneNav"><button class="navBtn" id="prevBtn" aria-label="Previous post">‹</button><div class="phone"><div class="notch"><span></span></div><div id="phoneBody"></div></div><button class="navBtn" id="nextBtn" aria-label="Next post">›</button></div>
+    <div class="warn" id="warn">This image is not 9:16, so the sides are cut off on the Reels screen, just like on Instagram. Design Reels at 1080 × 1920 px, or set this tile to Post or Carousel if it is a feed post.</div>
+    <div class="counter" id="counter"></div>
+    <div class="pStrip" id="pStrip" hidden></div>
+    <div class="legend" id="legend">
+      <div><i class="lg-crop"></i><span><b>Blue line:</b> what your profile grid shows. Instagram crops every post to 3:4 from the centre. This is the real crop.</span></div>
+      <div><i class="lg-margin"></i><span><b>Pink dashes:</b> the recommended 8% design margin. A design guideline, not an Instagram rule.</span></div>
+      <div><i class="lg-ui"></i><span><b>Grey stripes:</b> covered by Instagram's buttons, name and caption (Reels) or the slide counter (carousels).</span></div>
+    </div>
+    <div class="capEdit">Click the caption in the phone to write your own. <button class="linkBtn" id="reviewPost">🔍 Review this post</button> <button class="linkBtn" id="replaceHere">↺ Replace this post</button> <button class="linkBtn" id="saveLayout">★ Save as layout</button><div class="msg" id="saveLayoutMsg"></div><input type="file" id="replaceHereFile" accept="image/*" hidden></div>
+    <div class="slideBox" id="slideBox"></div>
+    <div class="tagBox" id="tagBox"></div>
+    <div class="chk" id="chk"></div>
+  </div>
   <div class="fb" id="fbEl">
     <div class="fbBtns"><button class="btn" id="autoBtn">✓ Check my grid</button><button class="btn" id="aiBtn">✨ AI feedback</button></div>
     <div class="aiPanel" id="aiPanel" hidden>
@@ -455,27 +508,12 @@
       <li>You switch between the tool <b>inside Notion</b> and the <b>full-screen link</b>, or between the Notion app and Notion in your browser. Browsers keep a separate copy for each place, so each one shows its own feed.</li>
       <li>In <b>Safari</b>, if you haven't opened the tool for 7 days of using Safari, Safari can delete its saved data.</li>
     </ul></details></div>
-  <div class="fmtInfo" id="fmtInfo"><b>Post, Carousel or Reel?</b> Hover over a tile (or tap it on your phone) and choose how you will publish it. The phone below then shows the post in the right shape, the way your followers will see it:
+  <div class="fmtInfo" id="fmtInfo"><b>Post, Carousel or Reel?</b> Hover over a tile (or tap it on your phone) and choose how you will publish it. The phone under your grid shows the post in the right shape, the way your followers will see it:
     <ul>
       <li><b>Post</b> and <b>Carousel</b> show in the feed up to 4:5. Design them at 1080&nbsp;×&nbsp;1350&nbsp;px.</li>
       <li><b>Reel</b> fills the whole screen in 9:16. Design Reels and Reel covers at 1080&nbsp;×&nbsp;1920&nbsp;px.</li>
       <li>Your profile grid crops every tile to 3:4 from the centre, so keep headlines in the middle.</li>
     </ul></div>
-  <div class="phoneWrap" id="phoneWrapEl">
-    <div class="phoneLabel">Tap a tile, then swipe the phone (or use the arrows) to scroll through your posts the way people see them.</div>
-    <div class="phoneNav"><button class="navBtn" id="prevBtn" aria-label="Previous post">‹</button><div class="phone"><div class="notch"><span></span></div><div id="phoneBody"></div></div><button class="navBtn" id="nextBtn" aria-label="Next post">›</button></div>
-    <div class="warn" id="warn">This image is not 9:16, so the sides are cut off on the Reels screen, just like on Instagram. Design Reels at 1080 × 1920 px, or set this tile to Post or Carousel if it is a feed post.</div>
-    <div class="counter" id="counter"></div>
-    <div class="legend" id="legend">
-      <div><i class="lg-crop"></i><span><b>Blue line:</b> what your profile grid shows. Instagram crops every post to 3:4 from the centre. This is the real crop.</span></div>
-      <div><i class="lg-margin"></i><span><b>Pink dashes:</b> the recommended 8% design margin. A design guideline, not an Instagram rule.</span></div>
-      <div><i class="lg-ui"></i><span><b>Grey stripes:</b> covered by Instagram's buttons, name and caption (Reels) or the slide counter (carousels).</span></div>
-    </div>
-    <div class="capEdit">Click the caption in the phone to write your own. <button class="linkBtn" id="reviewPost">🔍 Review this post</button></div>
-    <div class="slideBox" id="slideBox"></div>
-    <div class="tagBox" id="tagBox"></div>
-    <div class="chk" id="chk"></div>
-  </div>
   <details class="guide" id="guideEl">
     <summary>How to design a professional Instagram grid</summary>
     <p class="intro">Short guide for designing posts that look clean in the grid and in the feed. <span class="tag ig">Instagram</span> marks how Instagram actually shows your posts. <span class="tag std">Standard</span> marks an accessibility standard. <span class="tag tip">Design tip</span> marks recommended design practice, not a platform rule.</p>
@@ -1206,7 +1244,7 @@ function renderFocus(){
     h+='<div class="fgrid"><div class="fleft"><div class="fwrap'+(moveId?' moving':'')+'" id="fwrap">'+(focusSlide==null ? cropBox(p.src)+dotSvg(items.map(it=>({...it, src:it.kind}))) : slideImg(sl[focusSlide])+dotSvgR(items.filter(it=>it.slide!==-1).map(it=>({...it, src:it.kind})), sl[focusSlide]))+'</div>'
       +(moveId?'<div class="fhint">Click the spot on the post where this arrow should point.</div>':'<div class="fhint">'+(focusSlide==null?'This is the 3:4 crop your profile grid shows.':'This is the whole slide, as it shows in the feed.')+'</div>')
       +(focusSlide==null?'<div class="frow"><button class="btn" id="replaceBtn">Replace with corrected design</button></div>':'<div class="fhint">Replace or reorder slides in the Carousel slides box under the phone.</div>')+'<input type="file" id="replaceFile" accept="image/*"></div>'
-      +'<div class="fright">'+(items.length?items.map(it=>'<div class="fbItem'+(it.status!=='open'?' closed':'')+'"><span class="n '+(it.kind==='auto'?'auto':'ai')+'">'+it.n+'</span><span class="body">'+prBadge(it)+'<br>'+itemText(it)+actions(it,true)+'</span></div>').join(''):'<div class="fhint">No open feedback for this post. Use Check my grid or AI feedback, or tick "Show done and dismissed" below the grid.</div>')+'</div></div>';
+      +'<div class="fright">'+(items.length?items.map(it=>'<div class="fbItem'+(it.status!=='open'?' closed':'')+'"><span class="n '+(it.kind==='auto'?'auto':'ai')+'">'+it.n+'</span><span class="body">'+prBadge(it)+'<br>'+itemText(it)+actions(it,true)+'</span></div>').join(''):'<div class="fhint">No open feedback for this post. Use Check my grid or AI feedback, or tick "Show done and dismissed" in the feedback list.</div>')+'</div></div>';
   }
   box.innerHTML=h;
   document.getElementById('focusClose').onclick=closeFocus;
@@ -1677,7 +1715,8 @@ renderKit=function(){ _renderKit0(); const el=document.getElementById('kitBody')
 load();
 
 // ---- reply to my AI: discuss one note, with the post image ----
-let replyId=null, replyImg=null, replyImgFor=null;
+let replyId=null, replyImg=null, replyImgFor=null, replyBA=true;
+function replyHasBA(it){ const p=it.pid?postById(it.pid):null; return !!(p && p.prev && it.slide==null); }
 function findAI(id){ const b=brandAI(); return b.ai.find(x=>x.id===id)||b.aiGrid.find(x=>x.id===id); }
 const _actions=actions;
 actions=function(it,inFocus){ let h=_actions(it,inFocus); if(it.kind==='ai' && it.status==='open'){ const lab=replyId===it.id?'Close reply':'💬 Reply to my AI'; h=h.replace(/<\/span>$/,'<button data-act="reply" data-ai="'+it.id+'"'+(it.pid?' data-pid="'+it.pid+'"':'')+(it.slide!=null?' data-slide="'+it.slide+'"':'')+'>'+lab+'</button></span>'); } return h; };
@@ -1691,15 +1730,22 @@ function replyLabel(it){ const p=it.pid?postById(it.pid):null; if(!p) return 'Gr
 function replyWhere(it){ const p=it.pid?postById(it.pid):null; if(!p) return 'my whole Instagram grid'; const ti=posts.indexOf(p)+1; return it.slide!=null ? (it.slide<0?'my carousel in tile '+ti:'slide '+(it.slide+1)+' of my carousel in tile '+ti) : 'tile '+ti+' of my Instagram grid'; }
 function replyLine(it){ const L=replyLabel(it); const pos=(L.startsWith('Tile')||L.startsWith('Slide'))&&it.x!=null?' | x='+Math.round(it.x)+' | y='+Math.round(it.y):''; return '['+L+pos+' | '+(it.pr||'Recommended')+' | '+(it.cat||'Other')+'] '+it.t; }
 function replyMsg(it){ const L=replyLabel(it); const pos=(L.startsWith('Tile')||L.startsWith('Slide'));
-  return 'Earlier you gave me this feedback on '+replyWhere(it)+'. I attached the image again'+(pos?'; the pink dot shows the spot you pointed at':'')+'.\n\nYOUR FEEDBACK\n'+replyLine(it)+'\n\nMY VIEW\n'+((it.myView||'').trim()||'(write your view in the box)')+'\n\n'
-   +'Please look at the image again and reconsider your point with what I told you. If you still think it is right, explain briefly why. If it no longer applies, say so honestly.\n'
+  const ba=replyBA&&replyHasBA(it);
+  return 'Earlier you gave me this feedback on '+replyWhere(it)+'. '+(ba?'I changed the design since then. I attached a before and after image: BEFORE on the left is the version you reviewed, AFTER on the right is my new version'+(pos?'. The pink dot on the AFTER side marks the spot you pointed at':'')+'.':'I attached the image again'+(pos?'; the pink dot shows the spot you pointed at':'')+'.')+'\n\nYOUR FEEDBACK\n'+replyLine(it)+'\n\nMY VIEW\n'+((it.myView||'').trim()||'(write your view in the box)')+'\n\n'
+   +(ba?'Please compare BEFORE and AFTER, tell me whether my change solved your point, and reconsider it with what I told you. Judge only the AFTER version in your updated point.':'Please look at the image again and reconsider your point with what I told you.')+' If you still think it is right, explain briefly why. If it no longer applies, say so honestly.\n'
    +'You may write a short explanation first. Then give your updated point as exactly one line inside ONE code block (between two lines of three backticks), so I can copy it with a single click:\n'
    +'['+L+(pos?' | x=20 | y=15':'')+' | Priority | Category] your updated point.\n'
    +'- Priority: Essential, Recommended, Optional, Keep (it already works), or Drop (the point no longer applies).\n'
-   +(pos?'- x and y: the spot you mean, in percent from the left and from the top of the image.\n':'')
+   +(pos?'- x and y: the spot you mean, in percent from the left and from the top of '+(ba?'the AFTER image only':'the image')+'.\n':'')
    +'- Category: '+(it.cat||'Readability')+' or another fitting one.'; }
+function drawCrop(x,im,X,Y,W,H){ let sx=0, sy=0, sw=im.width, sh=im.height; const r=im.width/im.height; if(r>0.75){ sw=im.height*0.75; sx=(im.width-sw)/2; } else { sh=im.width/0.75; sy=(im.height-sh)/2; } x.drawImage(im,sx,sy,sw,sh,X,Y,W,H); }
+function drawDot(x,X,Y){ x.beginPath(); x.arc(X,Y,30,0,7); x.fillStyle='#F32383'; x.fill(); x.lineWidth=8; x.strokeStyle='#fff'; x.stroke(); x.fillStyle='#fff'; x.font='700 34px Arial, sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText('1',X,Y+1); }
 async function replyImage(it){
   const p=it.pid?postById(it.pid):null; if(!p) return snapURL || await makeSnapshot();
+  if(replyBA && replyHasBA(it)){ const a=await loadImg(p.prev), b=await loadImg(p.src); if(!a||!b) return null; const W=1080,H=1440,G=40,L=90;
+    const cv=document.createElement('canvas'); cv.width=W*2+G*3; cv.height=H+L+G; const x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height);
+    x.fillStyle='#111'; x.font='700 52px Arial, sans-serif'; x.textBaseline='middle'; x.textAlign='left'; x.fillText('BEFORE',G,L/2+10); x.fillText('AFTER',G*2+W,L/2+10);
+    drawCrop(x,a,G,L,W,H); drawCrop(x,b,G*2+W,L,W,H); if(it.x!=null) drawDot(x,G*2+W+it.x/100*W,L+it.y/100*H); return cv.toDataURL('image/png'); }
   const slide=it.slide!=null&&it.slide>=0 ? allSlides(p)[it.slide] : null; const src=slide?slide.src:p.src; const im=await loadImg(src); if(!im) return null;
   let W=1080, H=1440, sx=0, sy=0, sw=im.width, sh=im.height;
   if(slide){ H=Math.round(W*im.height/im.width); } else { const r=im.width/im.height; if(r>0.75){ sw=im.height*0.75; sx=(im.width-sw)/2; } else { sh=im.width/0.75; sy=(im.height-sh)/2; } }
@@ -1711,6 +1757,7 @@ function replyPanelHTML(it){
    +'<div class="rstep"><b>1. Write your view.</b> Tell your AI what it got wrong or what it didn’t know, for example: <i>“The pink only highlights two words, it isn’t my headline.”</i></div>'
    +'<textarea class="rView" rows="3" placeholder="My view…">'+esc(it.myView||'')+'</textarea>'
    +'<div class="rstep"><b>2. Copy the image</b> and paste it into the same ChatGPT or Claude chat as before.</div>'
+   +(replyHasBA(it)?'<div class="rChoice"><label><input type="radio" name="rba" value="1"'+(replyBA?' checked':'')+'> Before and after, side by side</label><label><input type="radio" name="rba" value="0"'+(replyBA?'':' checked')+'> My new version only</label></div><img class="rPrev" alt="Image for your AI">':'')
    +'<div class="rrow"><button class="btn rImg">Copy image</button><button class="btn rDl">Download image</button><span class="rImgMsg"></span></div>'
    +'<div class="rstep"><b>3. Copy your message</b> and paste it below the image, then send.</div>'
    +'<div class="rCode"><button class="rCopy">⧉ Copy message</button><pre class="rMsg"></pre></div>'
@@ -1721,7 +1768,9 @@ function rFlash(box,cls,t,ok){ const m=box.querySelector(cls); if(m){ m.textCont
 function wireReply(box,it){
   const pre=box.querySelector('.rMsg'); const upd=()=>{ pre.textContent=replyMsg(it); }; upd();
   box.querySelector('.rView').oninput=e=>{ it.myView=e.target.value; upd(); clearTimeout(box._t); box._t=setTimeout(save,500); };
-  const getImg=async()=>{ if(replyImgFor!==it.id){ replyImg=await replyImage(it); replyImgFor=it.id; } return replyImg; };
+  const getImg=async()=>{ const k=it.id+(replyBA?'#ba':''); if(replyImgFor!==k){ replyImg=await replyImage(it); replyImgFor=k; } return replyImg; };
+  const pv=box.querySelector('.rPrev'); const showPrev=async()=>{ if(pv){ pv.src=await getImg()||''; } };
+  box.querySelectorAll('input[name="rba"]').forEach(r=>r.onchange=()=>{ replyBA=r.value==='1'; upd(); showPrev(); }); showPrev();
   box.querySelector('.rImg').onclick=async()=>{ const u=await getImg(); if(!u) return rFlash(box,'.rImgMsg','No image found.'); try{ const blob=await (await fetch(u)).blob(); await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]); rFlash(box,'.rImgMsg','Image copied.',true); }catch(e){ rFlash(box,'.rImgMsg','Your browser blocked copying here. Use Download image instead.'); } };
   box.querySelector('.rDl').onclick=async()=>{ const u=await getImg(); if(!u) return; const a=document.createElement('a'); a.href=u; a.download=replyLabel(it).replace(/\s+/g,'-').toLowerCase()+'-for-my-ai.png'; document.body.appendChild(a); a.click(); a.remove(); };
   box.querySelector('.rCopy').onclick=async()=>{ if(!(it.myView||'').trim()){ box.querySelector('.rCopy').textContent='Write your view first (step 1)'; setTimeout(()=>box.querySelector('.rCopy').textContent='⧉ Copy message',1800); return; }
@@ -1744,6 +1793,85 @@ const _itemText=itemText; itemText=function(it){ const src=it.kind==='ai'&&it.id
 const _renderFocus=renderFocus; renderFocus=function(){ _renderFocus(); injectReply(document.getElementById('focusBody')); };
 const _drawFeedback=drawFeedback; drawFeedback=function(list){ _drawFeedback(list); if(!focusId) injectReply(document.getElementById('fbList')); };
 const _closeFocus=closeFocus; closeFocus=function(){ replyId=null; _closeFocus(); render(); };
+
+// ---- post strip under the phone: jump to any post without scrolling up ----
+function renderStrip(){
+  const el=document.getElementById('pStrip'); if(!el) return;
+  const list = view==='reels' ? posts.filter(x=>x.fmt==='reel') : posts;
+  if(list.length<2){ el.innerHTML=''; el.hidden=true; return; } el.hidden=false;
+  el.innerHTML='<button class="sArr" data-sd="-1" aria-label="Previous post">‹</button><div class="sRow" id="sRow">'+list.map((p,i)=>'<button class="sTile'+(p.id===current?' on':'')+'" data-sid="'+p.id+'" title="Post '+(i+1)+'" style="background-image:url('+p.src+')"><span>'+(i+1)+'</span></button>').join('')+'</div><button class="sArr" data-sd="1" aria-label="Next post">›</button>';
+  const row=el.querySelector('#sRow'), on=row.querySelector('.on');
+  if(on) row.scrollLeft = on.offsetLeft - row.clientWidth/2 + on.offsetWidth/2;
+  el.querySelectorAll('[data-sid]').forEach(b=>b.onclick=()=>{ current=b.dataset.sid; slideIdx=0; renderPhone(); markSel(); });
+  el.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>step(+b.dataset.sd));
+}
+const _renderPhoneS=renderPhone; renderPhone=function(){ _renderPhoneS(); renderStrip(); };
+document.getElementById('replaceHere').onclick=()=>document.getElementById('replaceHereFile').click();
+document.getElementById('replaceHereFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; const p=postById(current); if(!f||!p) return; const r=await shrink(f); p.prev=p.src; p.src=r.src; p.w=r.w; p.h=r.h; p.ver=(p.ver||0)+1; p.sample=false; if(typeof autoCache!=='undefined') delete autoCache[p.id]; render(); save(); };
+renderStrip();
+
+// ---- My layout system: save what works, decide what each layout is for ----
+let layouts=[], layTab='all', layPick=false;
+const LCATS=['Statement','Contrast','Curiosity','Educational','Storytelling','Checklist','Demonstration','Evidence','Offer'];
+function layExportText(L){ const ins=(L.intents||[]).map(k=>{ const i=intentOf(k); return i?i[1]:''; }).filter(Boolean);
+  return ['Layout: '+(L.name||'Unnamed layout'),'Category: '+(L.cat||'—'),'Formats: '+layFmt(L.fmt),'Intentions: '+(ins.join(', ')||'—'),'Pillars: '+((L.pillars||[]).join(', ')||'—'),'Why it works and my rules: '+(L.use||'—'),'Canva template: '+(L.canva||'—'),'Status: Approved'].join('\n'); }
+const _cs=currentState; currentState=function(){ const d=_cs(); d.layouts=layouts; return d; };
+const _as=applyState; applyState=function(d){ _as(d); layouts=Array.isArray(d.layouts)?d.layouts:[]; };
+function layFmt(f){ return f==='reel'?'Reel':f==='carousel'?'Carousel':'Post'; }
+function layIntentSel(L){ return '<select class="lIntent" data-lid="'+L.id+'"><option value="">+ Add an intention…</option>'+INTENT_GROUPS.map(([g,gl])=>'<optgroup label="'+gl+'">'+INTENTS.filter(x=>x[3]===g && !(L.intents||[]).includes(x[0])).map(([k,l])=>'<option value="'+k+'">'+l+'</option>').join('')+'</optgroup>').join('')+'</select>'; }
+function saveLayoutFrom(p){ if(!p) return null; if(layouts.some(L=>L.from===p.id && L.ver===(p.ver||0))){ return 'dup'; }
+  const L={id:'L'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), from:p.id, ver:p.ver||0, src:p.src, w:p.w, h:p.h, fmt:p.fmt||'post', name:'', intents:p.intent?[p.intent]:[], pillars:p.pillar?[p.pillar]:[], use:'', canva:'', brand:brands[active].name||''};
+  layouts.unshift(L); return L; }
+function layGuide(){
+  const rows=[]; INTENT_GROUPS.forEach(([g,gl,gc])=>INTENTS.filter(x=>x[3]===g).forEach(([k,l])=>{ const ls=layouts.filter(L=>(L.intents||[]).includes(k)); if(ls.length) rows.push('<div class="lgRow"><span class="lgI" style="--c:'+gc+'">'+esc(l)+'</span><span class="lgL">'+ls.map(L=>'<button class="lgName" data-jump="'+L.id+'">'+esc(L.name||'Unnamed layout')+' <small>'+layFmt(L.fmt)+'</small></button>').join('')+'</span></div>'); }));
+  const none=layouts.filter(L=>!(L.intents||[]).length).length;
+  return rows.length||none ? '<div class="lGuide"><div class="lgHead">Which layout for what</div>'+rows.join('')+(none?'<div class="fhint">'+none+' layout'+(none>1?'s have':' has')+' no intention yet. Add one so you know when to use it.</div>':'')+'</div>' : ''; }
+function renderLayouts(){
+  const el=document.getElementById('layBody'); if(!el) return; document.getElementById('layCount').textContent=layouts.length?layouts.length+' saved':'';
+  const list=layouts.filter(L=>layTab==='all'||(layTab==='reel'?L.fmt==='reel':L.fmt!=='reel'));
+  const pl=pillarList();
+  let h='<p class="lIntro">Save the designs you want to test, then decide what each one is for. Check them in your grid and on the phone. Once you approve a layout, press <b>Copy for my Layout Library</b> and paste it into My Intentional Layout Library in Step 4, your lasting reference.</p>';
+  h+='<div class="lBar"><button class="btn" id="layAdd">'+(layPick?'Close':'+ Add from my feed')+'</button><span class="lTabs">'+[['all','All'],['post','Posts and carousels'],['reel','Reels']].map(([k,l])=>'<button data-lt="'+k+'" class="'+(layTab===k?'on':'')+'">'+l+'</button>').join('')+'</span></div>';
+  if(layPick) h+='<div class="lPick"><div class="fhint">Click a post to save it as a layout. You can also use ★ Save as layout under the phone.</div><div class="lPickRow">'+posts.map((p,i)=>'<button class="lPT" data-pick="'+p.id+'" style="background-image:url('+p.src+')"><span>'+(i+1)+'</span></button>').join('')+'</div></div>';
+  h+=layGuide();
+  if(!layouts.length) h+='<div class="lEmpty">No layouts saved yet. When a post looks right, save it here with ★ Save as layout under the phone, or use + Add from my feed.</div>';
+  else if(!list.length) h+='<div class="lEmpty">No '+(layTab==='reel'?'Reel':'post or carousel')+' layouts saved yet.</div>';
+  h+='<div class="lCards">'+list.map(L=>'<div class="lCard" id="lc_'+L.id+'"><div class="lImg'+(L.fmt==='reel'?' reel':'')+'" style="background-image:url('+L.src+')"></div><div class="lF">'
+    +'<input class="lName" data-lid="'+L.id+'" placeholder="Name it, e.g. Big hook" value="'+esc(L.name).replace(/"/g,'&quot;')+'">'
+    +'<label class="lLab">Format <select class="lFmt" data-lid="'+L.id+'">'+['post','carousel','reel'].map(f=>'<option value="'+f+'"'+(L.fmt===f?' selected':'')+'>'+layFmt(f)+'</option>').join('')+'</select></label>'
+    +'<label class="lLab">Category <select class="lCat" data-lid="'+L.id+'"><option value="">Choose…</option>'+LCATS.map(c=>'<option'+(L.cat===c?' selected':'')+'>'+c+'</option>').join('')+'</select></label>'
+    +'<div class="lLab">Use it for</div><div class="lChips">'+(L.intents||[]).map(k=>{ const it=intentOf(k), g=groupOf(k); return it?'<button class="chip on" data-lrm="'+k+'" data-lid="'+L.id+'" style="--c:'+(g?g[2]:'#666')+'" title="Remove">'+esc(it[1])+' ✕</button>':''; }).join('')+layIntentSel(L)+'</div>'
+    +(pl.length?'<div class="lLab">Pillar</div><div class="lChips">'+pl.map(x=>'<button class="chip'+((L.pillars||[]).includes(x)?' on':'')+'" data-lpil="'+esc(x).replace(/"/g,'&quot;')+'" data-lid="'+L.id+'" style="--c:#4A5A78">'+esc(x)+'</button>').join('')+'</div>':'')
+    +'<div class="lLab">Why it works and my rules</div><textarea class="lUse" data-lid="'+L.id+'" rows="2" placeholder="e.g. One big statement, max 8 words, key word in pink">'+esc(L.use)+'</textarea>'
+    +'<div class="lLab">My Canva design</div><div class="lCanva"><input class="lLink" data-lid="'+L.id+'" placeholder="Paste the link to this design in Canva" value="'+esc(L.canva).replace(/"/g,'&quot;')+'">'+(/^https?:\/\//.test(L.canva||'')?'<a class="btn" href="'+esc(L.canva).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">Open in Canva</a>':'')+'</div>'
+    +'<div class="lFoot"><small>'+layFmt(L.fmt)+(L.brand?' · from '+esc(L.brand):'')+'</small><span><button class="btn lExp" data-lexp="'+L.id+'">Copy for my Layout Library</button> <button class="linkBtn lDel" data-ldel="'+L.id+'">Remove</button></span></div><div class="msg lExpMsg" id="lem_'+L.id+'"></div>'
+    +'</div></div>').join('')+'</div>';
+  el.innerHTML=h;
+  const byId=id=>layouts.find(L=>L.id===id); const later=()=>{ clearTimeout(renderLayouts._t); renderLayouts._t=setTimeout(save,500); };
+  document.getElementById('layAdd').onclick=()=>{ layPick=!layPick; renderLayouts(); };
+  el.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{ layTab=b.dataset.lt; renderLayouts(); });
+  el.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{ const r=saveLayoutFrom(postById(b.dataset.pick)); if(r==='dup'){ b.classList.add('dup'); b.title='Already saved'; return; } layPick=false; renderLayouts(); save(); });
+  el.querySelectorAll('.lName').forEach(i=>i.oninput=()=>{ byId(i.dataset.lid).name=i.value; later(); });
+  el.querySelectorAll('.lName').forEach(i=>i.onchange=()=>renderLayouts());
+  el.querySelectorAll('.lUse').forEach(i=>i.oninput=()=>{ byId(i.dataset.lid).use=i.value; later(); });
+  el.querySelectorAll('.lLink').forEach(i=>{ i.oninput=()=>{ byId(i.dataset.lid).canva=i.value.trim(); later(); }; i.onchange=()=>renderLayouts(); });
+  el.querySelectorAll('.lFmt').forEach(s=>s.onchange=()=>{ byId(s.dataset.lid).fmt=s.value; renderLayouts(); save(); });
+  el.querySelectorAll('.lCat').forEach(s=>s.onchange=()=>{ byId(s.dataset.lid).cat=s.value; save(); });
+  el.querySelectorAll('[data-lexp]').forEach(b=>b.onclick=async()=>{ const L=byId(b.dataset.lexp); const m=document.getElementById('lem_'+L.id); const txt=layExportText(L);
+    const a=document.createElement('a'); a.href=L.src; a.download=((L.name||'layout').replace(/[^a-z0-9]+/gi,'-').toLowerCase())+'-preview.'+(L.src.startsWith('data:image/png')?'png':'jpg'); document.body.appendChild(a); a.click(); a.remove();
+    let ok=true; try{ await navigator.clipboard.writeText(txt); }catch(e){ ok=false; }
+    m.innerHTML=ok?'✓ Preview image downloaded and details copied. In Notion, open a new entry in My Intentional Layout Library, paste the details, and drop the image into Preview.':'Preview image downloaded. Copy the details below by hand:<pre class="lExpTxt">'+esc(txt)+'</pre>'; });
+  el.querySelectorAll('.lIntent').forEach(s=>s.onchange=()=>{ if(!s.value) return; const L=byId(s.dataset.lid); (L.intents=L.intents||[]).push(s.value); renderLayouts(); save(); });
+  el.querySelectorAll('[data-lrm]').forEach(b=>b.onclick=()=>{ const L=byId(b.dataset.lid); L.intents=L.intents.filter(k=>k!==b.dataset.lrm); renderLayouts(); save(); });
+  el.querySelectorAll('[data-lpil]').forEach(b=>b.onclick=()=>{ const L=byId(b.dataset.lid), v=b.dataset.lpil; L.pillars=L.pillars||[]; L.pillars=L.pillars.includes(v)?L.pillars.filter(x=>x!==v):L.pillars.concat([v]); renderLayouts(); save(); });
+  el.querySelectorAll('[data-ldel]').forEach(b=>b.onclick=()=>{ if(!confirm('Remove this layout from Layouts I’m testing? Your post in the grid stays.')) return; layouts=layouts.filter(L=>L.id!==b.dataset.ldel); renderLayouts(); save(); });
+  el.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{ const L=byId(b.dataset.jump); if(L && L.fmt==='reel'!==(layTab==='reel') && layTab!=='all'){ layTab='all'; renderLayouts(); } const c=document.getElementById('lc_'+b.dataset.jump); if(c){ c.scrollIntoView({block:'center',behavior:'smooth'}); c.classList.add('flash'); setTimeout(()=>c.classList.remove('flash'),1200); } });
+}
+const _renderL=render; render=function(){ _renderL.apply(this,arguments); renderLayouts(); };
+document.getElementById('saveLayout').onclick=()=>{ const p=postById(current); const r=saveLayoutFrom(p); const m=document.getElementById('saveLayoutMsg');
+  if(r==='dup'){ m.textContent='Already in Layouts I’m testing.'; } else if(r){ m.innerHTML='Saved to Layouts I’m testing. <button class="linkBtn" id="goLay">Name it and choose what it’s for ↑</button>'; renderLayouts(); save(); document.getElementById('goLay').onclick=()=>{ const d=document.getElementById('layEl'); d.open=true; d.scrollIntoView({behavior:'smooth'}); }; }
+  setTimeout(()=>{ if(m.textContent==='Already in Layouts I’m testing.') m.textContent=''; },2500); };
+renderLayouts();
 </script>
 </body>
 </html>
