@@ -1813,8 +1813,8 @@ renderStrip();
 // ---- My layout system: save what works, decide what each layout is for ----
 let layouts=[], layTab='all', layPick=false;
 const LCATS=['Statement','Contrast','Curiosity','Educational','Storytelling','Checklist','Demonstration','Evidence','Offer'];
-function layExportText(L){ const ins=(L.intents||[]).map(k=>{ const i=intentOf(k); return i?i[1]:''; }).filter(Boolean);
-  return ['Layout: '+(L.name||'Unnamed layout'),'Category: '+(L.cat||'—'),'Formats: '+layFmt(L.fmt),'Intentions: '+(ins.join(', ')||'—'),'Pillars: '+((L.pillars||[]).join(', ')||'—'),'Why it works and my rules: '+(L.use||'—'),'Canva template: '+(L.canva||'—'),'Status: Approved'].join('\n'); }
+function layName(L){ return (L.own||'').trim()||L.cat||''; }
+function layExportText(L){ return ['Layout: '+(layName(L)||'—'),'Category: '+(L.cat||((L.own||'').trim()?'My own':'—')),'Format: '+layFmt(L.fmt),'Status: Approved'].join('\n'); }
 const _cs=currentState; currentState=function(){ const d=_cs(); d.layouts=layouts; return d; };
 const _as=applyState; applyState=function(d){ _as(d); layouts=Array.isArray(d.layouts)?d.layouts:[]; };
 function layFmt(f){ return f==='reel'?'Reel':f==='carousel'?'Carousel':'Post'; }
@@ -1830,20 +1830,14 @@ function renderLayouts(){
   const el=document.getElementById('layBody'); if(!el) return; document.getElementById('layCount').textContent=layouts.length?layouts.length+' saved':'';
   const list=layouts.filter(L=>layTab==='all'||(layTab==='reel'?L.fmt==='reel':L.fmt!=='reel'));
   const pl=pillarList();
-  let h='<p class="lIntro">Save the designs you want to test, then decide what each one is for. Check them in your grid and on the phone. Once you approve a layout, press <b>Copy for my Layout Library</b> and paste it into My Intentional Layout Library in Step 4, your lasting reference.</p>';
+  let h='<p class="lIntro">Save the designs you want to test and choose which layout each one is. Check them in your grid and on the phone. Once you approve a layout, press <b>Copy for my Layout Library</b> and paste it into My Intentional Layout Library in Step 4, your lasting reference.</p>';
   h+='<div class="lBar"><button class="btn" id="layAdd">'+(layPick?'Close':'+ Add from my feed')+'</button><span class="lTabs">'+[['all','All'],['post','Posts and carousels'],['reel','Reels']].map(([k,l])=>'<button data-lt="'+k+'" class="'+(layTab===k?'on':'')+'">'+l+'</button>').join('')+'</span></div>';
   if(layPick) h+='<div class="lPick"><div class="fhint">Click a post to save it as a layout. You can also use ★ Save as layout under the phone.</div><div class="lPickRow">'+posts.map((p,i)=>'<button class="lPT" data-pick="'+p.id+'" style="background-image:url('+p.src+')"><span>'+(i+1)+'</span></button>').join('')+'</div></div>';
-  h+=layGuide();
   if(!layouts.length) h+='<div class="lEmpty">No layouts saved yet. When a post looks right, save it here with ★ Save as layout under the phone, or use + Add from my feed.</div>';
   else if(!list.length) h+='<div class="lEmpty">No '+(layTab==='reel'?'Reel':'post or carousel')+' layouts saved yet.</div>';
   h+='<div class="lCards">'+list.map(L=>'<div class="lCard" id="lc_'+L.id+'"><div class="lImg'+(L.fmt==='reel'?' reel':'')+'" style="background-image:url('+L.src+')"></div><div class="lF">'
-    +'<input class="lName" data-lid="'+L.id+'" placeholder="Name it, e.g. Big hook" value="'+esc(L.name).replace(/"/g,'&quot;')+'">'
-    +'<label class="lLab">Format <select class="lFmt" data-lid="'+L.id+'">'+['post','carousel','reel'].map(f=>'<option value="'+f+'"'+(L.fmt===f?' selected':'')+'>'+layFmt(f)+'</option>').join('')+'</select></label>'
-    +'<label class="lLab">Category <select class="lCat" data-lid="'+L.id+'"><option value="">Choose…</option>'+LCATS.map(c=>'<option'+(L.cat===c?' selected':'')+'>'+c+'</option>').join('')+'</select></label>'
-    +'<div class="lLab">Use it for</div><div class="lChips">'+(L.intents||[]).map(k=>{ const it=intentOf(k), g=groupOf(k); return it?'<button class="chip on" data-lrm="'+k+'" data-lid="'+L.id+'" style="--c:'+(g?g[2]:'#666')+'" title="Remove">'+esc(it[1])+' ✕</button>':''; }).join('')+layIntentSel(L)+'</div>'
-    +(pl.length?'<div class="lLab">Pillar</div><div class="lChips">'+pl.map(x=>'<button class="chip'+((L.pillars||[]).includes(x)?' on':'')+'" data-lpil="'+esc(x).replace(/"/g,'&quot;')+'" data-lid="'+L.id+'" style="--c:#4A5A78">'+esc(x)+'</button>').join('')+'</div>':'')
-    +'<div class="lLab">Why it works and my rules</div><textarea class="lUse" data-lid="'+L.id+'" rows="2" placeholder="e.g. One big statement, max 8 words, key word in pink">'+esc(L.use)+'</textarea>'
-    +'<div class="lLab">My Canva design</div><div class="lCanva"><input class="lLink" data-lid="'+L.id+'" placeholder="Paste the link to this design in Canva" value="'+esc(L.canva).replace(/"/g,'&quot;')+'">'+(/^https?:\/\//.test(L.canva||'')?'<a class="btn" href="'+esc(L.canva).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">Open in Canva</a>':'')+'</div>'
+    +'<div class="lLab">A · Choose a layout</div><select class="lCat" data-lid="'+L.id+'"><option value="">Choose a layout…</option>'+LCATS.map(c=>'<option'+(L.cat===c?' selected':'')+'>'+c+'</option>').join('')+'</select>'
+    +'<div class="lLab">B · Or write my own layout category</div><input class="lOwn" data-lid="'+L.id+'" placeholder="e.g. Big hook on a photo" value="'+esc(L.own||'').replace(/"/g,'&quot;')+'">'
     +'<div class="lFoot"><small>'+layFmt(L.fmt)+(L.brand?' · from '+esc(L.brand):'')+'</small><span><button class="btn lExp" data-lexp="'+L.id+'">Copy for my Layout Library</button> <button class="linkBtn lDel" data-ldel="'+L.id+'">Remove</button></span></div><div class="msg lExpMsg" id="lem_'+L.id+'"></div>'
     +'</div></div>').join('')+'</div>';
   el.innerHTML=h;
@@ -1857,8 +1851,9 @@ function renderLayouts(){
   el.querySelectorAll('.lLink').forEach(i=>{ i.oninput=()=>{ byId(i.dataset.lid).canva=i.value.trim(); later(); }; i.onchange=()=>renderLayouts(); });
   el.querySelectorAll('.lFmt').forEach(s=>s.onchange=()=>{ byId(s.dataset.lid).fmt=s.value; renderLayouts(); save(); });
   el.querySelectorAll('.lCat').forEach(s=>s.onchange=()=>{ byId(s.dataset.lid).cat=s.value; save(); });
+  el.querySelectorAll('.lOwn').forEach(i=>i.oninput=()=>{ byId(i.dataset.lid).own=i.value; later(); });
   el.querySelectorAll('[data-lexp]').forEach(b=>b.onclick=async()=>{ const L=byId(b.dataset.lexp); const m=document.getElementById('lem_'+L.id); const txt=layExportText(L);
-    const a=document.createElement('a'); a.href=L.src; a.download=((L.name||'layout').replace(/[^a-z0-9]+/gi,'-').toLowerCase())+'-preview.'+(L.src.startsWith('data:image/png')?'png':'jpg'); document.body.appendChild(a); a.click(); a.remove();
+    const a=document.createElement('a'); a.href=L.src; a.download=((layName(L)||'layout').replace(/[^a-z0-9]+/gi,'-').toLowerCase())+'-preview.'+(L.src.startsWith('data:image/png')?'png':'jpg'); document.body.appendChild(a); a.click(); a.remove();
     let ok=true; try{ await navigator.clipboard.writeText(txt); }catch(e){ ok=false; }
     m.innerHTML=ok?'✓ Preview image downloaded and details copied. In Notion, open a new entry in My Intentional Layout Library, paste the details, and drop the image into Preview.':'Preview image downloaded. Copy the details below by hand:<pre class="lExpTxt">'+esc(txt)+'</pre>'; });
   el.querySelectorAll('.lIntent').forEach(s=>s.onchange=()=>{ if(!s.value) return; const L=byId(s.dataset.lid); (L.intents=L.intents||[]).push(s.value); renderLayouts(); save(); });
@@ -1869,7 +1864,7 @@ function renderLayouts(){
 }
 const _renderL=render; render=function(){ _renderL.apply(this,arguments); renderLayouts(); };
 document.getElementById('saveLayout').onclick=()=>{ const p=postById(current); const r=saveLayoutFrom(p); const m=document.getElementById('saveLayoutMsg');
-  if(r==='dup'){ m.textContent='Already in Layouts I’m testing.'; } else if(r){ m.innerHTML='Saved to Layouts I’m testing. <button class="linkBtn" id="goLay">Name it and choose what it’s for ↑</button>'; renderLayouts(); save(); document.getElementById('goLay').onclick=()=>{ const d=document.getElementById('layEl'); d.open=true; d.scrollIntoView({behavior:'smooth'}); }; }
+  if(r==='dup'){ m.textContent='Already in Layouts I’m testing.'; } else if(r){ m.innerHTML='Saved to Layouts I’m testing. <button class="linkBtn" id="goLay">Choose its layout ↑</button>'; renderLayouts(); save(); document.getElementById('goLay').onclick=()=>{ const d=document.getElementById('layEl'); d.open=true; d.scrollIntoView({behavior:'smooth'}); }; }
   setTimeout(()=>{ if(m.textContent==='Already in Layouts I’m testing.') m.textContent=''; },2500); };
 renderLayouts();
 </script>
